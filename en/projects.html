@@ -37,8 +37,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<script src="../site_libs/quarto-listing/list.min.js"></script>
-<script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -76,65 +74,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script>
 
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-projets .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-title','listing-author','listing-image','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-projets'] = new List('listing-projets', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  </script>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -211,155 +151,226 @@ window.Quarto = {
 </header>
 
 
-<section class="projects-intro">
-  <div class="projects-intro-content">
+<div class="portfolio-home">
 
-    <span class="projects-eyebrow">
-      PORTFOLIO · PROJECTS
-    </span>
+  <section class="projects-intro">
 
-    <h1>My <span>projects</span></h1>
+    <div class="projects-intro-content">
 
-    <p>
-      Explore my projects in Data Science,
-      Machine Learning, Artificial Intelligence,
-      Business Intelligence, and Python development.
-    </p>
+      <span class="projects-eyebrow">
+        PORTFOLIO · PROJECTS
+      </span>
 
-    <p>
-      Each project highlights a specific problem,
-      a technical approach, and skills
-      applied to real-world use cases.
-    </p>
+      <h1>My <span>projects</span></h1>
 
-  </div>
-</section>
-<div id="listing-projets" class="quarto-listing quarto-listing-container-grid">
-<div class="listing-actions-group">
-    <div class="input-group input-group-sm quarto-listing-filter">
-      <span class="input-group-text"><i class="bi bi-search"></i></span>
-      <input type="text" class="search form-control" placeholder="Filter">
+      <p>
+        Explore my projects in Data Science,
+        Machine Learning, Artificial Intelligence,
+        Business Intelligence, and Python development.
+      </p>
+
+      <p>
+        Each project highlights a specific problem,
+        a technical approach, and skills
+        applied to real-world use cases.
+      </p>
+
     </div>
-</div>
-<div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="QnVzaW5lc3MlMjBJbnRlbGxpZ2VuY2UlMkNEYXRhJTIwQW5hbHl0aWNzJTJDUG93ZXIlMjBCSQ==" data-listing-file-modified-sort="1795784259943" data-listing-reading-time-sort="6" data-listing-word-count-sort="1015">
-<a href="../en/projects/adventureworks.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left borderless">
-<div class="listing-item-img-placeholder card-img-top" style="height: 190px;">&nbsp;</div>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-AdventureWorks Sales — Sales Performance Analysis
-</h5>
-<div class="card-text listing-description delink">
-<p>Analysis of AdventureWorks sales data using Power BI, Power Query, and DAX to monitor sales performance and discounts.</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
+
+  </section>
+
+
+  <section class="featured-section">
+
+    <div class="featured-grid">
+
+
+      <!-- ADVENTUREWORKS -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          BUSINESS INTELLIGENCE
+        </span>
+
+        <h3 class="anchored">AdventureWorks Sales</h3>
+
+        <p>
+          Sales performance analysis
+          and development of an interactive
+          dashboard using Power BI.
+        </p>
+
+        <div class="skill-tags">
+          <span>Power BI</span>
+          <span>DAX</span>
+          <span>Power Query</span>
+        </div>
+
+        <a href="projects/adventureworks.html" class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+      <!-- ENRON DISCOVERY -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          DATA ENGINEERING
+        </span>
+
+        <h3 class="anchored">Enron Discovery</h3>
+
+        <p>
+          Development of a Django application
+          to import, structure, and explore
+          more than 500,000 emails.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>Django</span>
+          <span>PostgreSQL</span>
+          <span>Docker</span>
+        </div>
+
+        <a href="projects/enron.html" class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+      <!-- REAL ESTATE -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          STATISTICS &amp; MACHINE LEARNING
+        </span>
+
+        <h3 class="anchored">Real Estate Price Prediction</h3>
+
+        <p>
+          Econometric analysis of real estate prices
+          and comparison of classical
+          and regularized regression methods.
+        </p>
+
+        <div class="skill-tags">
+          <span>R</span>
+          <span>OLS</span>
+          <span>PCR / PLS</span>
+          <span>Ridge / Lasso</span>
+        </div>
+
+        <a href="projects/real-estate.html" class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+      <!-- DEEP SEA ADVENTURE -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          PYTHON DEVELOPMENT
+        </span>
+
+        <h3 class="anchored">Deep Sea Adventure</h3>
+
+        <p>
+          Development of a strategy game
+          in Python with an object-oriented
+          game engine and an automated player.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>OOP</span>
+          <span>Algorithms</span>
+          <span>Unit Testing</span>
+        </div>
+
+        <a href="projects/deepsea.html" class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+      <!-- COCKTAIL BAR -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          ASYNCHRONOUS PROGRAMMING
+        </span>
+
+        <h3 class="anchored">Cocktail Bar</h3>
+
+        <p>
+          Simulation of a concurrent service
+          system with multiple employees,
+          order management, and task
+          synchronization in Python.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>asyncio</span>
+          <span>pytest</span>
+          <span>Concurrency</span>
+        </div>
+
+        <a href="projects/cocktail.html" class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+      <!-- PYTHONPEDIA -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          DISTRIBUTED SYSTEMS
+        </span>
+
+        <h3 class="anchored">Pythonpedia</h3>
+
+        <p>
+          Development of a distributed
+          web application using Flask,
+          REST APIs, and data synchronization
+          between multiple servers.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>Flask</span>
+          <span>REST API</span>
+          <span>JSON</span>
+        </div>
+
+        <a href="projects/pythonpedia.html" class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+    </div>
+
+  </section>
 
 </div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="UHl0aG9uJTJDQXN5bmNocm9ub3VzJTIwUHJvZ3JhbW1pbmclMkNTb2Z0d2FyZSUyMERldmVsb3BtZW50" data-listing-file-modified-sort="1795784259943" data-listing-reading-time-sort="6" data-listing-word-count-sort="1172">
-<a href="../en/projects/cocktail.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left borderless">
-<div class="listing-item-img-placeholder card-img-top" style="height: 190px;">&nbsp;</div>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Cocktail Bar — Asynchronous Simulation in Python
-</h5>
-<div class="card-text listing-description delink">
-<p>Simulation of a service system with multiple employees, asynchronous programming, task synchronization, and automated testing.</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="UHl0aG9uJTJDQXJ0aWZpY2lhbCUyMEludGVsbGlnZW5jZSUyQ1NvZnR3YXJlJTIwRGV2ZWxvcG1lbnQ=" data-listing-file-modified-sort="1795784259943" data-listing-reading-time-sort="4" data-listing-word-count-sort="646">
-<a href="../en/projects/deepsea.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left borderless">
-<div class="listing-item-img-placeholder card-img-top" style="height: 190px;">&nbsp;</div>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Deep Sea Adventure — Python Game Development
-</h5>
-<div class="card-text listing-description delink">
-<p>Implementation of a strategy game in Python using object-oriented programming, a game engine, and an automated player.</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="3" data-categories="UHl0aG9uJTJDRGF0YSUyMEVuZ2luZWVyaW5nJTJDUG9zdGdyZVNRTCUyQ1dlYiUyMERldmVsb3BtZW50" data-listing-file-modified-sort="1795784259944" data-listing-reading-time-sort="4" data-listing-word-count-sort="770">
-<a href="../en/projects/enron.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left borderless">
-<div class="listing-item-img-placeholder card-img-top" style="height: 190px;">&nbsp;</div>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Enron Discovery — Exploring an Email Corpus
-</h5>
-<div class="card-text listing-description delink">
-<p>Django application for importing, structuring, and exploring more than 500,000 emails using Python, PostgreSQL, and Docker.</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="4" data-categories="UHl0aG9uJTJDRGF0YSUyMEVuZ2luZWVyaW5nJTJDUkVTVCUyMEFQSSUyQ1dlYiUyMERldmVsb3BtZW50" data-listing-file-modified-sort="1795784259944" data-listing-reading-time-sort="8" data-listing-word-count-sort="1407">
-<a href="../en/projects/pythonpedia.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left borderless">
-<div class="listing-item-img-placeholder card-img-top" style="height: 190px;">&nbsp;</div>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Pythonpedia — Distributed Web Application with Flask
-</h5>
-<div class="card-text listing-description delink">
-<p>Development of a collaborative encyclopedia using Python, Flask, REST APIs, data replication, and a monitoring dashboard.</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="5" data-categories="RGF0YSUyMFNjaWVuY2UlMkNTdGF0aXN0aWNzJTJDTWFjaGluZSUyMExlYXJuaW5nJTJDUg==" data-listing-file-modified-sort="1795784259944" data-listing-reading-time-sort="6" data-listing-word-count-sort="1099">
-<a href="../en/projects/real-estate.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left borderless">
-<div class="listing-item-img-placeholder card-img-top" style="height: 190px;">&nbsp;</div>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Real Estate Price Analysis and Modeling in the United States
-</h5>
-<div class="card-text listing-description delink">
-<p>Econometric analysis and real estate price prediction using R: linear regression, PCR, PLS, Ridge, and Lasso.</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-
-</div>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No matching items</div>
-</div>
-
 
 
 
@@ -579,7 +590,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/jcgeorges\.github\.io\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
