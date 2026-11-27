@@ -1,55 +1,236 @@
 ---
 title: "My Projects"
 description: "My projects in Data Science, Machine Learning, Business Intelligence, and Python development."
-
 page-layout: full
 title-block-style: none
 toc: false
-
-listing:
-  id: projets
-  contents:
-    - projects/adventureworks.qmd
-    - projects/enron.qmd
-    - projects/real-estate.qmd
-    - projects/deepsea.qmd
-    - projects/cocktail.qmd
-    - projects/pythonpedia.qmd
-  type: grid
-  grid-columns: 3
-  grid-item-border: false
-  image-height: 190px
-  page-size: 12
-  categories: false
-  sort-ui: false
-  filter-ui: true
 ---
 
 ```{=html}
-<section class="projects-intro">
-  <div class="projects-intro-content">
+<div class="portfolio-home">
 
-    <span class="projects-eyebrow">
-      PORTFOLIO · PROJECTS
-    </span>
+  <section class="projects-intro">
 
-    <h1>My <span>projects</span></h1>
+    <div class="projects-intro-content">
 
-    <p>
-      Explore my projects in Data Science,
-      Machine Learning, Artificial Intelligence,
-      Business Intelligence, and Python development.
-    </p>
+      <span class="projects-eyebrow">
+        PORTFOLIO · PROJECTS
+      </span>
 
-    <p>
-      Each project highlights a specific problem,
-      a technical approach, and skills
-      applied to real-world use cases.
-    </p>
+      <h1>My <span>projects</span></h1>
 
-  </div>
-</section>
+      <p>
+        Explore my projects in Data Science,
+        Machine Learning, Artificial Intelligence,
+        Business Intelligence, and Python development.
+      </p>
+
+      <p>
+        Each project highlights a specific problem,
+        a technical approach, and skills
+        applied to real-world use cases.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <section class="featured-section">
+
+    <div class="featured-grid">
+
+
+      <!-- ADVENTUREWORKS -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          BUSINESS INTELLIGENCE
+        </span>
+
+        <h3>AdventureWorks Sales</h3>
+
+        <p>
+          Sales performance analysis
+          and development of an interactive
+          dashboard using Power BI.
+        </p>
+
+        <div class="skill-tags">
+          <span>Power BI</span>
+          <span>DAX</span>
+          <span>Power Query</span>
+        </div>
+
+        <a href="projects/adventureworks.html"
+           class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+      <!-- ENRON DISCOVERY -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          DATA ENGINEERING
+        </span>
+
+        <h3>Enron Discovery</h3>
+
+        <p>
+          Development of a Django application
+          to import, structure, and explore
+          more than 500,000 emails.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>Django</span>
+          <span>PostgreSQL</span>
+          <span>Docker</span>
+        </div>
+
+        <a href="projects/enron.html"
+           class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+      <!-- REAL ESTATE -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          STATISTICS & MACHINE LEARNING
+        </span>
+
+        <h3>Real Estate Price Prediction</h3>
+
+        <p>
+          Econometric analysis of real estate prices
+          and comparison of classical
+          and regularized regression methods.
+        </p>
+
+        <div class="skill-tags">
+          <span>R</span>
+          <span>OLS</span>
+          <span>PCR / PLS</span>
+          <span>Ridge / Lasso</span>
+        </div>
+
+        <a href="projects/real-estate.html"
+           class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+      <!-- DEEP SEA ADVENTURE -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          PYTHON DEVELOPMENT
+        </span>
+
+        <h3>Deep Sea Adventure</h3>
+
+        <p>
+          Development of a strategy game
+          in Python with an object-oriented
+          game engine and an automated player.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>OOP</span>
+          <span>Algorithms</span>
+          <span>Unit Testing</span>
+        </div>
+
+        <a href="projects/deepsea.html"
+           class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+      <!-- COCKTAIL BAR -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          ASYNCHRONOUS PROGRAMMING
+        </span>
+
+        <h3>Cocktail Bar</h3>
+
+        <p>
+          Simulation of a concurrent service
+          system with multiple employees,
+          order management, and task
+          synchronization in Python.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>asyncio</span>
+          <span>pytest</span>
+          <span>Concurrency</span>
+        </div>
+
+        <a href="projects/cocktail.html"
+           class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+      <!-- PYTHONPEDIA -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          DISTRIBUTED SYSTEMS
+        </span>
+
+        <h3>Pythonpedia</h3>
+
+        <p>
+          Development of a distributed
+          web application using Flask,
+          REST APIs, and data synchronization
+          between multiple servers.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>Flask</span>
+          <span>REST API</span>
+          <span>JSON</span>
+        </div>
+
+        <a href="projects/pythonpedia.html"
+           class="featured-link">
+          Explore the project →
+        </a>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+</div>
 ```
-
-::: {#projets}
-:::

@@ -1,55 +1,236 @@
 ---
 title: "Mes projets"
 description: "Mes réalisations en Data Science, Machine Learning, Business Intelligence et développement Python."
-
 page-layout: full
 title-block-style: none
 toc: false
-
-listing:
-  id: projets
-  contents:
-    - projets/adventureworks.qmd
-    - projets/enron.qmd
-    - projets/immobilier.qmd
-    - projets/deepsea.qmd
-    - projets/cocktail.qmd
-    - projets/pythonpedia.qmd
-  type: grid
-  grid-columns: 3
-  grid-item-border: false
-  image-height: 190px
-  page-size: 12
-  categories: false
-  sort-ui: false
-  filter-ui: true
 ---
 
 ```{=html}
-<section class="projects-intro">
-  <div class="projects-intro-content">
+<div class="portfolio-home">
 
-    <span class="projects-eyebrow">
-      PORTFOLIO · RÉALISATIONS
-    </span>
+  <section class="projects-intro">
 
-    <h1>Mes <span>projets</span></h1>
+    <div class="projects-intro-content">
 
-    <p>
-      Découvrez mes réalisations en Data Science,
-      Machine Learning, Intelligence Artificielle,
-      Business Intelligence et développement Python.
-    </p>
+      <span class="projects-eyebrow">
+        PORTFOLIO · RÉALISATIONS
+      </span>
 
-    <p>
-      Chaque projet illustre une problématique,
-      une démarche technique et des compétences
-      appliquées à des cas concrets.
-    </p>
+      <h1>Mes <span>projets</span></h1>
 
-  </div>
-</section>
+      <p>
+        Découvrez mes réalisations en Data Science,
+        Machine Learning, Intelligence Artificielle,
+        Business Intelligence et développement Python.
+      </p>
+
+      <p>
+        Chaque projet illustre une problématique,
+        une démarche technique et des compétences
+        appliquées à des cas concrets.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <section class="featured-section">
+
+    <div class="featured-grid">
+
+
+      <!-- ADVENTUREWORKS -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          BUSINESS INTELLIGENCE
+        </span>
+
+        <h3>AdventureWorks Sales</h3>
+
+        <p>
+          Analyse des performances commerciales
+          et conception d'un tableau de bord
+          interactif avec Power BI.
+        </p>
+
+        <div class="skill-tags">
+          <span>Power BI</span>
+          <span>DAX</span>
+          <span>Power Query</span>
+        </div>
+
+        <a href="projets/adventureworks.html"
+           class="featured-link">
+          Découvrir le projet →
+        </a>
+
+      </div>
+
+
+      <!-- ENRON DISCOVERY -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          DATA ENGINEERING
+        </span>
+
+        <h3>Enron Discovery</h3>
+
+        <p>
+          Développement d'une application Django
+          pour importer, structurer et explorer
+          plus de 500 000 courriels.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>Django</span>
+          <span>PostgreSQL</span>
+          <span>Docker</span>
+        </div>
+
+        <a href="projets/enron.html"
+           class="featured-link">
+          Découvrir le projet →
+        </a>
+
+      </div>
+
+
+      <!-- PRIX IMMOBILIERS -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          STATISTIQUES & MACHINE LEARNING
+        </span>
+
+        <h3>Prédiction des prix immobiliers</h3>
+
+        <p>
+          Analyse économétrique des prix immobiliers
+          et comparaison de méthodes de régression
+          classiques et régularisées.
+        </p>
+
+        <div class="skill-tags">
+          <span>R</span>
+          <span>MCO</span>
+          <span>PCR / PLS</span>
+          <span>Ridge / Lasso</span>
+        </div>
+
+        <a href="projets/immobilier.html"
+           class="featured-link">
+          Découvrir le projet →
+        </a>
+
+      </div>
+
+
+      <!-- DEEP SEA ADVENTURE -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          DÉVELOPPEMENT PYTHON
+        </span>
+
+        <h3>Deep Sea Adventure</h3>
+
+        <p>
+          Développement d'un jeu de stratégie
+          en Python avec un moteur de jeu
+          orienté objet et un joueur automatique.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>POO</span>
+          <span>Algorithmique</span>
+          <span>Tests unitaires</span>
+        </div>
+
+        <a href="projets/deepsea.html"
+           class="featured-link">
+          Découvrir le projet →
+        </a>
+
+      </div>
+
+
+      <!-- BAR À COCKTAILS -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          PROGRAMMATION ASYNCHRONE
+        </span>
+
+        <h3>Bar à cocktails</h3>
+
+        <p>
+          Simulation d'un système de service
+          concurrent avec plusieurs employés,
+          gestion des commandes et synchronisation
+          des tâches en Python.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>asyncio</span>
+          <span>pytest</span>
+          <span>Concurrence</span>
+        </div>
+
+        <a href="projets/cocktail.html"
+           class="featured-link">
+          Découvrir le projet →
+        </a>
+
+      </div>
+
+
+      <!-- PYTHONPÉDIA -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          SYSTÈMES DISTRIBUÉS
+        </span>
+
+        <h3>Pythonpédia</h3>
+
+        <p>
+          Développement d'une application web
+          distribuée avec Flask, API REST
+          et synchronisation de données
+          entre plusieurs serveurs.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>Flask</span>
+          <span>API REST</span>
+          <span>JSON</span>
+        </div>
+
+        <a href="projets/pythonpedia.html"
+           class="featured-link">
+          Découvrir le projet →
+        </a>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+</div>
 ```
-
-::: {#projets}
-:::
