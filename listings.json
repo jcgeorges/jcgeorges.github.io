@@ -1,0 +1,24 @@
+[
+  {
+    "listing": "/projects.html",
+    "items": [
+      "/projets/adventureworks.html",
+      "/projets/immobilier.html",
+      "/projets/cocktail.html",
+      "/projets/deepsea.html",
+      "/projets/enron.html",
+      "/projets/pythonpedia.html"
+    ]
+  },
+  {
+    "listing": "/en/projects.html",
+    "items": [
+      "/en/projects/adventureworks.html",
+      "/en/projects/cocktail.html",
+      "/en/projects/deepsea.html",
+      "/en/projects/enron.html",
+      "/en/projects/pythonpedia.html",
+      "/en/projects/real-estate.html"
+    ]
+  }
+]

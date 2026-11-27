@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Étude théorique et expérimentale de l’adaptation de domaine en classification binaire : divergences entre distributions, bornes de généralisation et simulations Python.">
+
+<title>Adaptation de domaine – Jean Georges</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-828cb45ba7a71d693ec929ad8868da20.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Jean Georges</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">À propos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects.html"> 
+<span class="menu-text">Projets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">Recherche</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">FR</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../en/index.html"> 
+<span class="menu-text">EN</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Adaptation de domaine</h1></header>
+
+<header id="title-block-header">
+
+
+</header>
+
+
+<div class="project-detail">
+<p><a href="../research.html" class="project-back">← Retour aux travaux de recherche</a></p>
+<p><strong>TRAVAIL D’ÉTUDE ET DE RECHERCHE · MACHINE LEARNING</strong></p>
+<section id="adaptation-de-domaine" class="level1">
+<h1>Adaptation de domaine</h1>
+<p><em>Étude des fondements théoriques de la généralisation entre domaines source et cible, accompagnée d’expérimentations numériques en Python.</em></p>
+<p><strong>Technologies :</strong> Python · NumPy · Pandas · Matplotlib · Scikit-learn</p>
+<p><strong>Domaines :</strong> Machine Learning · Théorie de l’apprentissage · Statistiques</p>
+<p><strong>Cadre :</strong> Travail d’étude et de recherche — Master 1 Data Science, Université d’Angers</p>
+<p><a href="https://github.com/jcgeorges/Adaptation-de-domaine" class="project-button" target="_blank">Consulter le code, les résultats et le rapport sur GitHub ↗</a></p>
+<section id="présentation-du-projet" class="level2">
+<h2 class="anchored" data-anchor-id="présentation-du-projet">1. Présentation du projet</h2>
+<p>En apprentissage supervisé, les méthodes classiques reposent généralement sur l’hypothèse que les données d’entraînement et les données de test suivent une même distribution.</p>
+<p>Cette hypothèse n’est cependant pas toujours vérifiée dans les applications réelles.</p>
+<p>Un modèle entraîné sur un ensemble de données peut être amené à effectuer des prédictions sur de nouvelles observations présentant des caractéristiques statistiques différentes.</p>
+<p>Ce phénomène apparaît notamment lorsqu’un modèle est entraîné dans un environnement, puis déployé dans un autre.</p>
+<p><strong>L’adaptation de domaine</strong> est une branche du Machine Learning qui étudie les conditions permettant de transférer les connaissances acquises sur un domaine source vers un domaine cible.</p>
+<p>Ce travail de recherche s’intéresse particulièrement aux fondements théoriques de ce problème.</p>
+<p>Il repose sur l’étude des divergences entre distributions, des erreurs de classification et des bornes de généralisation.</p>
+<p>Une partie expérimentale développée en Python permet d’illustrer les résultats théoriques à partir de données synthétiques.</p>
+</section>
+<section id="problématique-scientifique" class="level2">
+<h2 class="anchored" data-anchor-id="problématique-scientifique">2. Problématique scientifique</h2>
+<p>Considérons deux domaines :</p>
+<ul>
+<li>Un domaine source, sur lequel un modèle est entraîné.</li>
+<li>Un domaine cible, sur lequel le modèle doit effectuer des prédictions.</li>
+</ul>
+<p>Les distributions associées à ces domaines peuvent être différentes.</p>
+<p>On note :</p>
+<p><span class="math display">\[
+\mathcal{D}_S=(D_S,f_S)
+\]</span></p>
+<p>et :</p>
+<p><span class="math display">\[
+\mathcal{D}_T=(D_T,f_T)
+\]</span></p>
+<p>où :</p>
+<ul>
+<li><span class="math inline">\(D_S\)</span> représente la distribution des données sources.</li>
+<li><span class="math inline">\(D_T\)</span> représente la distribution des données cibles.</li>
+<li><span class="math inline">\(f_S\)</span> représente la fonction d’étiquetage source.</li>
+<li><span class="math inline">\(f_T\)</span> représente la fonction d’étiquetage cible.</li>
+</ul>
+<p>L’objectif est de comprendre comment les différences entre ces domaines influencent les performances d’un classifieur.</p>
+<p>La problématique centrale du travail est la suivante :</p>
+<p><strong>Dans quelles conditions un modèle entraîné sur un domaine source peut-il conserver une faible erreur de classification sur un domaine cible dont la distribution est différente ?</strong></p>
+<p>Cette question conduit à étudier plusieurs facteurs :</p>
+<ul>
+<li>L’erreur du modèle sur le domaine source.</li>
+<li>Les différences entre les distributions.</li>
+<li>Les différences entre les fonctions d’étiquetage.</li>
+<li>La classe d’hypothèses utilisée.</li>
+<li>L’existence d’une hypothèse performante sur les deux domaines.</li>
+</ul>
+</section>
+<section id="objectifs-du-travail" class="level2">
+<h2 class="anchored" data-anchor-id="objectifs-du-travail">3. Objectifs du travail</h2>
+<p>Le projet poursuit plusieurs objectifs théoriques et expérimentaux.</p>
+<section id="objectifs-théoriques" class="level3">
+<h3 class="anchored" data-anchor-id="objectifs-théoriques">Objectifs théoriques</h3>
+<ul>
+<li>Comprendre les fondements de l’adaptation de domaine.</li>
+<li>Étudier les différentes notions de divergence entre distributions.</li>
+<li>Analyser les bornes permettant de contrôler l’erreur cible.</li>
+<li>Comprendre le rôle de la complexité d’une classe d’hypothèses.</li>
+<li>Étudier l’influence de l’erreur jointe minimale.</li>
+<li>Analyser les conditions favorables au transfert des connaissances.</li>
+</ul>
+</section>
+<section id="objectifs-expérimentaux" class="level3">
+<h3 class="anchored" data-anchor-id="objectifs-expérimentaux">Objectifs expérimentaux</h3>
+<ul>
+<li>Construire deux domaines synthétiques distincts.</li>
+<li>Générer des données de classification binaire.</li>
+<li>Entraîner un modèle sur le domaine source.</li>
+<li>Évaluer ses performances sur les deux domaines.</li>
+<li>Estimer différentes divergences.</li>
+<li>Illustrer numériquement les bornes étudiées.</li>
+<li>Étudier une stratégie d’apprentissage pondéré entre source et cible.</li>
+</ul>
+</section>
+</section>
+<section id="fondements-théoriques" class="level2">
+<h2 class="anchored" data-anchor-id="fondements-théoriques">4. Fondements théoriques</h2>
+<p>L’étude repose sur plusieurs concepts de la théorie de l’apprentissage statistique.</p>
+<section id="erreurs-source-et-cible" class="level3">
+<h3 class="anchored" data-anchor-id="erreurs-source-et-cible">4.1. Erreurs source et cible</h3>
+<p>Soit <span class="math inline">\(h\)</span> un classifieur appartenant à une classe d’hypothèses <span class="math inline">\(\mathcal{H}\)</span>.</p>
+<p>L’erreur de classification sur le domaine source est définie par :</p>
+<p><span class="math display">\[
+\varepsilon_S(h)
+=
+\mathbb{P}_{X\sim D_S}
+\left(h(X)\neq f_S(X)\right)
+\]</span></p>
+<p>De manière analogue, l’erreur sur le domaine cible est :</p>
+<p><span class="math display">\[
+\varepsilon_T(h)
+=
+\mathbb{P}_{X\sim D_T}
+\left(h(X)\neq f_T(X)\right)
+\]</span></p>
+<p>L’objectif de l’adaptation de domaine consiste à obtenir une faible erreur cible, même lorsque le modèle est principalement entraîné sur les données sources.</p>
+<p>Une faible erreur source ne suffit cependant pas à garantir une faible erreur cible.</p>
+</section>
+<section id="divergence-entre-distributions" class="level3">
+<h3 class="anchored" data-anchor-id="divergence-entre-distributions">4.2. Divergence entre distributions</h3>
+<p>Les divergences permettent de quantifier les différences entre les domaines.</p>
+<p>Le travail étudie notamment :</p>
+<ul>
+<li>La distance entre les densités des distributions.</li>
+<li>La <span class="math inline">\(\mathcal{H}\)</span>-divergence.</li>
+<li>La <span class="math inline">\(\mathcal{H}\Delta\mathcal{H}\)</span>-divergence.</li>
+</ul>
+<p>Ces différentes quantités permettent d’analyser les changements de distribution sous des perspectives complémentaires.</p>
+</section>
+<section id="h-divergence" class="level3">
+<h3 class="anchored" data-anchor-id="h-divergence">4.3. H-divergence</h3>
+<p>La <span class="math inline">\(\mathcal{H}\)</span>-divergence mesure la capacité d’une classe d’hypothèses à distinguer les deux distributions.</p>
+<p>Elle est définie par :</p>
+<p><span class="math display">\[
+d_{\mathcal{H}}(D_S,D_T)
+=
+2\sup_{h\in\mathcal{H}}
+\left|
+\mathbb{P}_{D_S}(h(X)=1)
+-
+\mathbb{P}_{D_T}(h(X)=1)
+\right|
+\]</span></p>
+<p>Cette quantité dépend de la classe d’hypothèses considérée.</p>
+<p>Une divergence importante indique que cette classe permet de mettre en évidence des différences entre les domaines.</p>
+</section>
+<section id="divergence-hδh" class="level3">
+<h3 class="anchored" data-anchor-id="divergence-hδh">4.4. Divergence HΔH</h3>
+<p>La divergence <span class="math inline">\(\mathcal{H}\Delta\mathcal{H}\)</span> repose sur les désaccords entre deux hypothèses.</p>
+<p>La classe associée est définie par :</p>
+<p><span class="math display">\[
+\mathcal{H}\Delta\mathcal{H}
+=
+\left\{
+x\mapsto \mathbf{1}[h(x)\neq h'(x)]
+:
+h,h'\in\mathcal{H}
+\right\}
+\]</span></p>
+<p>La divergence correspondante peut s’écrire :</p>
+<p><span class="math display">\[
+d_{\mathcal{H}\Delta\mathcal{H}}(D_S,D_T)
+=
+2\sup_{h,h'\in\mathcal{H}}
+\left|
+\mathbb{P}_{D_S}(h(X)\neq h'(X))
+-
+\mathbb{P}_{D_T}(h(X)\neq h'(X))
+\right|
+\]</span></p>
+<p>Cette notion joue un rôle central dans les travaux théoriques sur l’adaptation de domaine.</p>
+<p>Elle permet de relier les différences de distribution aux désaccords entre classifieurs.</p>
+</section>
+<section id="hypothèse-jointe-idéale" class="level3">
+<h3 class="anchored" data-anchor-id="hypothèse-jointe-idéale">4.5. Hypothèse jointe idéale</h3>
+<p>On considère également la quantité :</p>
+<p><span class="math display">\[
+\lambda
+=
+\min_{h\in\mathcal{H}}
+\left[
+\varepsilon_S(h)+\varepsilon_T(h)
+\right]
+\]</span></p>
+<p>Elle représente l’erreur jointe minimale pouvant être atteinte par une hypothèse de la classe considérée.</p>
+<p>Une valeur faible de <span class="math inline">\(\lambda\)</span> signifie qu’il existe au moins une hypothèse capable d’obtenir simultanément de bonnes performances sur les deux domaines.</p>
+<p>Ce terme est important, car deux distributions proches ne garantissent pas nécessairement un transfert efficace lorsque leurs règles d’étiquetage sont incompatibles.</p>
+</section>
+</section>
+<section id="étude-des-bornes-de-généralisation" class="level2">
+<h2 class="anchored" data-anchor-id="étude-des-bornes-de-généralisation">5. Étude des bornes de généralisation</h2>
+<p>L’un des principaux objectifs théoriques du travail consiste à comprendre comment contrôler l’erreur cible.</p>
+<p>Dans le cadre étudié, une borne classique fondée sur la divergence entre hypothèses s’écrit :</p>
+<p><span class="math display">\[
+\varepsilon_T(h)
+\leq
+\varepsilon_S(h)
++
+\frac{1}{2}
+d_{\mathcal{H}\Delta\mathcal{H}}(D_S,D_T)
++
+\lambda
+\]</span></p>
+<p>Cette relation fait apparaître trois contributions :</p>
+<p><strong>L’erreur source</strong></p>
+<p>Elle représente la performance du modèle sur le domaine d’apprentissage.</p>
+<p><strong>La divergence entre domaines</strong></p>
+<p>Elle mesure les différences entre les distributions source et cible relativement à la classe d’hypothèses.</p>
+<p><strong>L’erreur jointe minimale</strong></p>
+<p>Elle représente la possibilité de trouver un classifieur performant sur les deux domaines.</p>
+<p>Cette borne montre que la généralisation vers le domaine cible dépend simultanément de la qualité du modèle source, de la proximité entre les domaines et de la compatibilité de leurs fonctions d’étiquetage.</p>
+<p>Le travail étudie également des bornes empiriques intégrant des termes de concentration et des paramètres liés à la taille des échantillons.</p>
+</section>
+<section id="construction-du-cadre-expérimental" class="level2">
+<h2 class="anchored" data-anchor-id="construction-du-cadre-expérimental">6. Construction du cadre expérimental</h2>
+<p>Afin d’illustrer les résultats théoriques, une expérience de classification binaire a été développée en Python.</p>
+<p>Elle repose sur deux domaines synthétiques représentant des profils clients fictifs.</p>
+<p>Chaque observation est décrite par deux caractéristiques :</p>
+<p><span class="math display">\[
+X=(x_1,x_2)\in\mathbb{R}^2
+\]</span></p>
+<p>où :</p>
+<ul>
+<li><span class="math inline">\(x_1\)</span> représente un score d’activité.</li>
+<li><span class="math inline">\(x_2\)</span> représente un score de stabilité.</li>
+</ul>
+<p>La variable cible est binaire :</p>
+<p><span class="math display">\[
+Y\in\{0,1\}
+\]</span></p>
+<p>avec :</p>
+<ul>
+<li><span class="math inline">\(Y=0\)</span> : risque faible.</li>
+<li><span class="math inline">\(Y=1\)</span> : risque élevé.</li>
+</ul>
+<section id="génération-du-domaine-source" class="level3">
+<h3 class="anchored" data-anchor-id="génération-du-domaine-source">6.1. Génération du domaine source</h3>
+<p>La distribution source est construite à partir d’un mélange de deux distributions gaussiennes.</p>
+<p>Le score utilisé pour définir la probabilité d’étiquetage est :</p>
+<p><span class="math display">\[
+s_S(x)
+=
+x_1+0.8x_2+0.5\sin(2x_1)
+\]</span></p>
+<p>La probabilité conditionnelle de la classe positive est définie par :</p>
+<p><span class="math display">\[
+g_S(x)
+=
+\sigma\left(\frac{s_S(x)}{\tau}\right)
+\]</span></p>
+<p>où <span class="math inline">\(\sigma\)</span> est la fonction sigmoïde et <span class="math inline">\(\tau\)</span> contrôle le niveau de bruit.</p>
+<p>Les étiquettes observées sont générées à partir d’une loi de Bernoulli.</p>
+</section>
+<section id="génération-du-domaine-cible" class="level3">
+<h3 class="anchored" data-anchor-id="génération-du-domaine-cible">6.2. Génération du domaine cible</h3>
+<p>Le domaine cible est construit à partir d’une transformation géométrique de la distribution source.</p>
+<p>Cette transformation combine :</p>
+<ul>
+<li>Une rotation.</li>
+<li>Un changement d’échelle.</li>
+<li>Une translation.</li>
+</ul>
+<p>La règle d’étiquetage est également modifiée.</p>
+<p>Le score cible est défini par :</p>
+<p><span class="math display">\[
+s_T(x)
+=
+0.9x_1+x_2+0.5\sin(2x_1+0.4)
+\]</span></p>
+<p>Ces modifications permettent de construire deux domaines distincts, tout en conservant certaines caractéristiques communes.</p>
+</section>
+<section id="échantillons-générés" class="level3">
+<h3 class="anchored" data-anchor-id="échantillons-générés">6.3. Échantillons générés</h3>
+<p>Les expériences utilisent les tailles d’échantillons suivantes :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Domaine</th>
+<th style="text-align: right;">Nombre d’observations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source</td>
+<td style="text-align: right;">1 000</td>
+</tr>
+<tr class="even">
+<td>Cible</td>
+<td style="text-align: right;">300</td>
+</tr>
+</tbody>
+</table>
+<p>Cette différence de taille permet d’étudier une situation dans laquelle les données sources sont plus nombreuses que les données cibles.</p>
+</section>
+</section>
+<section id="apprentissage-du-modèle-source" class="level2">
+<h2 class="anchored" data-anchor-id="apprentissage-du-modèle-source">7. Apprentissage du modèle source</h2>
+<p>Un premier classifieur est entraîné uniquement sur les données du domaine source.</p>
+<p>Le modèle utilisé est une régression logistique.</p>
+<p>Afin de tenir compte d’une partie de la non-linéarité présente dans la fonction d’étiquetage, les variables sont transformées selon :</p>
+<p><span class="math display">\[
+\phi(x)
+=
+\left(
+x_1,
+x_2,
+\sin(2x_1)
+\right)
+\]</span></p>
+<p>La procédure d’apprentissage comprend :</p>
+<ul>
+<li>Une transformation des caractéristiques.</li>
+<li>Une standardisation des variables.</li>
+<li>L’entraînement d’une régression logistique.</li>
+<li>L’évaluation des erreurs de classification.</li>
+</ul>
+<p>L’échantillon source est séparé en données d’entraînement et de test.</p>
+<section id="résultats-obtenus" class="level3">
+<h3 class="anchored" data-anchor-id="résultats-obtenus">Résultats obtenus</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Indicateur</th>
+<th style="text-align: right;">Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Observations source d’entraînement</td>
+<td style="text-align: right;">700</td>
+</tr>
+<tr class="even">
+<td>Observations source de test</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="odd">
+<td>Erreur sur l’entraînement source</td>
+<td style="text-align: right;">8,71 %</td>
+</tr>
+<tr class="even">
+<td>Erreur sur le test source</td>
+<td style="text-align: right;">9,33 %</td>
+</tr>
+</tbody>
+</table>
+<p>Le modèle obtient une erreur relativement faible sur les observations sources non utilisées pendant l’apprentissage.</p>
+<p>L’objectif suivant consiste à étudier son comportement lorsqu’il est appliqué au domaine cible.</p>
+</section>
+</section>
+<section id="évaluation-du-transfert-vers-le-domaine-cible" class="level2">
+<h2 class="anchored" data-anchor-id="évaluation-du-transfert-vers-le-domaine-cible">8. Évaluation du transfert vers le domaine cible</h2>
+<p>Le modèle précédemment entraîné est appliqué aux données cibles sans réentraînement.</p>
+<p>L’objectif est de comparer les performances du même classifieur sur les deux domaines.</p>
+<p>Les résultats expérimentaux obtenus sont les suivants :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Évaluation</th>
+<th style="text-align: right;">Erreur empirique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Test source</td>
+<td style="text-align: right;">9,33 %</td>
+</tr>
+<tr class="even">
+<td>Domaine cible</td>
+<td style="text-align: right;">8,33 %</td>
+</tr>
+</tbody>
+</table>
+<p>Dans cette simulation, l’erreur empirique observée sur l’échantillon cible est légèrement inférieure à celle obtenue sur le test source.</p>
+<p>Ce résultat montre que le changement de distribution n’entraîne pas systématiquement une dégradation des performances.</p>
+<p>Il ne signifie toutefois pas que le transfert est toujours favorable.</p>
+<p>Les performances dépendent notamment des distributions, des fonctions d’étiquetage et des caractéristiques de la simulation.</p>
+<p>Cette observation motive l’étude des divergences et des bornes théoriques.</p>
+</section>
+<section id="estimation-expérimentale-des-divergences" class="level2">
+<h2 class="anchored" data-anchor-id="estimation-expérimentale-des-divergences">9. Estimation expérimentale des divergences</h2>
+<p>Une partie du travail consiste à rapprocher les concepts mathématiques d’estimations numériques.</p>
+<section id="estimation-de-la-h-divergence" class="level3">
+<h3 class="anchored" data-anchor-id="estimation-de-la-h-divergence">9.1. Estimation de la H-divergence</h3>
+<p>Une méthode consiste à entraîner un classifieur destiné à distinguer les observations sources des observations cibles.</p>
+<p>Les prédictions de ce classifieur fournissent une approximation de la séparabilité entre les deux domaines.</p>
+<p>Dans l’expérience réalisée, l’estimation obtenue est :</p>
+<p><span class="math display">\[
+\widehat{d}_{\mathcal{H}} \approx 0.8867
+\]</span></p>
+<p>Ce résultat indique que les deux distributions présentent des différences détectables par la méthode utilisée.</p>
+</section>
+<section id="estimation-de-la-hδh-divergence" class="level3">
+<h3 class="anchored" data-anchor-id="estimation-de-la-hδh-divergence">9.2. Estimation de la HΔH-divergence</h3>
+<p>La divergence fondée sur les désaccords entre hypothèses est également étudiée.</p>
+<p>Une approximation numérique a conduit au résultat :</p>
+<p><span class="math display">\[
+\widehat{d}_{\mathcal{H}\Delta\mathcal{H}}
+\approx 0.1807
+\]</span></p>
+<p>Cette valeur correspond à une approximation dépendant de la procédure expérimentale et des hypothèses considérées.</p>
+<p>Elle ne doit pas être interprétée comme la valeur exacte du supremum théorique.</p>
+</section>
+<section id="estimation-de-lerreur-jointe-minimale" class="level3">
+<h3 class="anchored" data-anchor-id="estimation-de-lerreur-jointe-minimale">9.3. Estimation de l’erreur jointe minimale</h3>
+<p>L’erreur jointe minimale a également été approchée expérimentalement.</p>
+<p>Le résultat obtenu est :</p>
+<p><span class="math display">\[
+\widehat{\lambda}\approx 0.1613
+\]</span></p>
+<p>Cette estimation permet d’étudier la possibilité d’obtenir de bonnes performances simultanément sur les deux domaines au sein de la famille de modèles considérée.</p>
+</section>
+</section>
+<section id="application-numérique-des-bornes" class="level2">
+<h2 class="anchored" data-anchor-id="application-numérique-des-bornes">10. Application numérique des bornes</h2>
+<p>Les différentes quantités estimées sont ensuite utilisées pour illustrer les bornes théoriques étudiées.</p>
+<p>Les calculs numériques issus des expérimentations donnent notamment :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quantité étudiée</th>
+<th style="text-align: right;">Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H-divergence empirique estimée</td>
+<td style="text-align: right;">0,8867</td>
+</tr>
+<tr class="even">
+<td>HΔH-divergence approximée</td>
+<td style="text-align: right;">0,1807</td>
+</tr>
+<tr class="odd">
+<td>Erreur jointe minimale estimée</td>
+<td style="text-align: right;">0,1613</td>
+</tr>
+<tr class="even">
+<td>Borne numérique du théorème 2</td>
+<td style="text-align: right;">2,0513</td>
+</tr>
+<tr class="odd">
+<td>Borne minimale calculée pour le théorème 3</td>
+<td style="text-align: right;">2,0573</td>
+</tr>
+</tbody>
+</table>
+<p>Les valeurs numériques des bornes peuvent dépasser 1, alors qu’une erreur de classification est comprise entre 0 et 1.</p>
+<p>Une telle borne reste compatible avec l’inégalité mathématique, mais elle n’apporte pas de garantie informative sur la valeur réelle de l’erreur.</p>
+<p>Ces expériences permettent donc principalement d’illustrer la contribution des différents termes et leurs interactions.</p>
+<p>Elles montrent également que les garanties théoriques peuvent être relativement larges dans certaines configurations expérimentales.</p>
+</section>
+<section id="apprentissage-pondéré-entre-domaines" class="level2">
+<h2 class="anchored" data-anchor-id="apprentissage-pondéré-entre-domaines">11. Apprentissage pondéré entre domaines</h2>
+<p>Le travail étudie également une stratégie combinant les données sources et cibles.</p>
+<p>L’idée consiste à attribuer des poids différents aux erreurs des deux domaines.</p>
+<p>On considère un risque empirique pondéré de la forme :</p>
+<p><span class="math display">\[
+\widehat{\varepsilon}_{\alpha}(h)
+=
+\alpha\widehat{\varepsilon}_T(h)
++
+(1-\alpha)\widehat{\varepsilon}_S(h)
+\]</span></p>
+<p>où :</p>
+<p><span class="math display">\[
+\alpha\in[0,1]
+\]</span></p>
+<p>Le paramètre <span class="math inline">\(\alpha\)</span> permet de contrôler l’importance relative attribuée aux données cibles.</p>
+<p>Lorsque <span class="math inline">\(\alpha\)</span> est proche de 0, l’apprentissage accorde davantage de poids au domaine source.</p>
+<p>Lorsque <span class="math inline">\(\alpha\)</span> est proche de 1, il accorde davantage de poids au domaine cible.</p>
+<p>Cette approche permet d’étudier le compromis entre l’exploitation d’un échantillon source plus important et l’utilisation des données du domaine cible.</p>
+<p>Le travail examine également l’effet de ce paramètre sur les termes intervenant dans les bornes étudiées.</p>
+</section>
+<section id="outils-et-environnement-technique" class="level2">
+<h2 class="anchored" data-anchor-id="outils-et-environnement-technique">12. Outils et environnement technique</h2>
+<p>Les expérimentations ont été réalisées avec Python.</p>
+<p>Les principales bibliothèques utilisées sont :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Technologie</th>
+<th>Utilisation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python</td>
+<td>Implémentation des expériences</td>
+</tr>
+<tr class="even">
+<td>NumPy</td>
+<td>Génération des distributions et calcul numérique</td>
+</tr>
+<tr class="odd">
+<td>Pandas</td>
+<td>Structuration des résultats et tableaux</td>
+</tr>
+<tr class="even">
+<td>Matplotlib</td>
+<td>Visualisation des données et des frontières de décision</td>
+</tr>
+<tr class="odd">
+<td>Scikit-learn</td>
+<td>Régression logistique, standardisation et évaluation</td>
+</tr>
+<tr class="even">
+<td>Jupyter Notebook</td>
+<td>Développement et présentation des expérimentations</td>
+</tr>
+<tr class="odd">
+<td>LaTeX</td>
+<td>Rédaction du rapport scientifique</td>
+</tr>
+</tbody>
+</table>
+<p>Le projet comprend des scripts permettant de reproduire les simulations, les estimations numériques et les visualisations.</p>
+</section>
+<section id="difficultés-et-limites-de-létude" class="level2">
+<h2 class="anchored" data-anchor-id="difficultés-et-limites-de-létude">13. Difficultés et limites de l’étude</h2>
+<p>Le travail a nécessité de relier des résultats théoriques abstraits à des expériences numériques.</p>
+<p>Plusieurs difficultés apparaissent dans cette démarche.</p>
+<section id="estimation-des-divergences" class="level3">
+<h3 class="anchored" data-anchor-id="estimation-des-divergences">Estimation des divergences</h3>
+<p>Les définitions théoriques font intervenir des suprema sur des classes d’hypothèses.</p>
+<p>Ces quantités ne sont pas nécessairement calculables exactement en pratique.</p>
+<p>Leur estimation nécessite donc de choisir des procédures d’approximation.</p>
+</section>
+<section id="influence-des-classes-dhypothèses" class="level3">
+<h3 class="anchored" data-anchor-id="influence-des-classes-dhypothèses">Influence des classes d’hypothèses</h3>
+<p>Les divergences dépendent de la famille de modèles étudiée.</p>
+<p>Les résultats obtenus ne sont donc pas indépendants des hypothèses retenues.</p>
+</section>
+<section id="différence-entre-erreur-empirique-et-erreur-théorique" class="level3">
+<h3 class="anchored" data-anchor-id="différence-entre-erreur-empirique-et-erreur-théorique">Différence entre erreur empirique et erreur théorique</h3>
+<p>Les erreurs observées sur des échantillons finis ne correspondent pas exactement aux erreurs définies sur les distributions.</p>
+<p>Cette distinction intervient notamment dans les termes de concentration des bornes.</p>
+</section>
+<section id="limites-des-données-synthétiques" class="level3">
+<h3 class="anchored" data-anchor-id="limites-des-données-synthétiques">Limites des données synthétiques</h3>
+<p>Les expériences reposent sur des distributions artificielles dont les propriétés sont connues.</p>
+<p>Ce cadre permet d’illustrer les concepts étudiés, mais ne suffit pas à établir les performances d’une méthode sur des données réelles.</p>
+</section>
+<section id="interprétation-des-bornes" class="level3">
+<h3 class="anchored" data-anchor-id="interprétation-des-bornes">Interprétation des bornes</h3>
+<p>Certaines bornes calculées numériquement sont supérieures à 1.</p>
+<p>Elles restent mathématiquement valables dans le cadre des inégalités considérées, mais deviennent peu informatives pour contrôler une erreur de classification.</p>
+</section>
+</section>
+<section id="compétences-mobilisées" class="level2">
+<h2 class="anchored" data-anchor-id="compétences-mobilisées">14. Compétences mobilisées</h2>
+<section id="théorie-de-lapprentissage-statistique" class="level3">
+<h3 class="anchored" data-anchor-id="théorie-de-lapprentissage-statistique">Théorie de l’apprentissage statistique</h3>
+<p>Compréhension des erreurs de généralisation et des hypothèses nécessaires au transfert entre domaines.</p>
+</section>
+<section id="machine-learning" class="level3">
+<h3 class="anchored" data-anchor-id="machine-learning">Machine Learning</h3>
+<p>Construction et évaluation de modèles de classification supervisée.</p>
+</section>
+<section id="raisonnement-mathématique" class="level3">
+<h3 class="anchored" data-anchor-id="raisonnement-mathématique">Raisonnement mathématique</h3>
+<p>Étude des divergences, des espaces d’hypothèses et des bornes théoriques.</p>
+</section>
+<section id="statistiques" class="level3">
+<h3 class="anchored" data-anchor-id="statistiques">Statistiques</h3>
+<p>Analyse des distributions, estimation de quantités empiriques et interprétation des résultats.</p>
+</section>
+<section id="programmation-python" class="level3">
+<h3 class="anchored" data-anchor-id="programmation-python">Programmation Python</h3>
+<p>Développement des simulations numériques, entraînement des modèles et automatisation des calculs.</p>
+</section>
+<section id="visualisation-scientifique" class="level3">
+<h3 class="anchored" data-anchor-id="visualisation-scientifique">Visualisation scientifique</h3>
+<p>Représentation des distributions, des probabilités d’étiquetage et des frontières de décision.</p>
+</section>
+<section id="analyse-critique" class="level3">
+<h3 class="anchored" data-anchor-id="analyse-critique">Analyse critique</h3>
+<p>Distinction entre résultats théoriques, approximations numériques et performances empiriques.</p>
+</section>
+</section>
+<section id="bilan-du-travail" class="level2">
+<h2 class="anchored" data-anchor-id="bilan-du-travail">15. Bilan du travail</h2>
+<p>Ce travail d’étude et de recherche m’a permis d’approfondir les fondements mathématiques de l’apprentissage automatique.</p>
+<p>Il m’a notamment permis de comprendre que la performance d’un modèle sur son domaine d’entraînement ne suffit pas à garantir sa capacité de généralisation vers un domaine différent.</p>
+<p>L’étude des divergences et des bornes théoriques m’a aidé à identifier les différents facteurs susceptibles d’intervenir dans le transfert des connaissances.</p>
+<p>La mise en œuvre des expériences Python a également constitué une étape importante du travail.</p>
+<p>Elle m’a permis de confronter les résultats théoriques à des observations numériques et de mieux comprendre les limites des approximations utilisées.</p>
+<p>Ce projet illustre ainsi mon intérêt pour les aspects théoriques et expérimentaux du Machine Learning, ainsi que ma capacité à mobiliser les mathématiques, les statistiques et la programmation pour étudier un problème de Data Science.</p>
+</section>
+<section id="ressources" class="level2">
+<h2 class="anchored" data-anchor-id="ressources">16. Ressources</h2>
+<p><strong>Projet :</strong> Adaptation de domaine — Travail d’étude et de recherche.</p>
+<p><strong>Formation :</strong> Master 1 Mathématiques et Applications, parcours Data Science.</p>
+<p><strong>Établissement :</strong> Université d’Angers.</p>
+<p><strong>Technologies :</strong> Python, NumPy, Pandas, Matplotlib, Scikit-learn et LaTeX.</p>
+<p><strong>Ressources disponibles sur GitHub :</strong></p>
+<ul>
+<li>Rapport scientifique.</li>
+<li>Présentation du travail.</li>
+<li>Code Python commenté.</li>
+<li>Notebook Jupyter.</li>
+<li>Graphiques des expérimentations.</li>
+<li>Résultats numériques.</li>
+</ul>
+<p><a href="https://github.com/jcgeorges/Adaptation-de-domaine" class="project-button" target="_blank">Accéder au dépôt GitHub ↗</a></p>
+</section>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Racine du site, déterminée par Quarto
+  const offset =
+    document.querySelector('meta[name="quarto:offset"]')
+      ?.getAttribute("content") || "./";
+
+  const siteRoot = new URL(offset, window.location.href);
+
+  // Correspondance entre les pages françaises et anglaises
+  const pages = {
+
+    "index.html": "en/index.html",
+    "about.html": "en/about.html",
+    "projects.html": "en/projects.html",
+    "research.html": "en/research.html",
+    "cv.html": "en/cv.html",
+    "contact.html": "en/contact.html",
+
+    "projets/adventureworks.html":
+      "en/projects/adventureworks.html",
+
+    "projets/enron.html":
+      "en/projects/enron.html",
+
+    "projets/immobilier.html":
+      "en/projects/real-estate.html",
+
+    "projets/deepsea.html":
+      "en/projects/deepsea.html",
+
+    "projets/cocktail.html":
+      "en/projects/cocktail.html",
+
+    "projets/pythonpedia.html":
+      "en/projects/pythonpedia.html",
+
+    "recherche/adaptation-domaine.html":
+      "en/research/domain-adaptation.html",
+
+    "recherche/graphes-parcimonieux.html":
+      "en/research/sparse-graph-inference.html",
+
+    "recherche/fractales.html":
+      "en/research/fractals.html"
+  };
+
+  // Chemin de la page actuellement affichée
+  let currentPage = decodeURIComponent(
+    window.location.pathname.slice(siteRoot.pathname.length)
+  );
+
+  if (!currentPage) {
+    currentPage = "index.html";
+  }
+
+  const isEnglish = currentPage.startsWith("en/");
+
+  // Correspondance inverse : anglais vers français
+  const reversePages = Object.fromEntries(
+    Object.entries(pages).map(([fr, en]) => [en, fr])
+  );
+
+  const frenchPage = isEnglish
+    ? (reversePages[currentPage] || "index.html")
+    : currentPage;
+
+  const englishPage = pages[frenchPage] || "en/index.html";
+
+  // Textes de navigation
+  const menu = [
+    ["Accueil", "Home", "index.html"],
+    ["À propos", "About", "about.html"],
+    ["Projets", "Projects", "projects.html"],
+    ["Recherche", "Research", "research.html"],
+    ["CV", "CV", "cv.html"],
+    ["Contact", "Contact", "contact.html"]
+  ];
+
+  // Mise à jour des liens dans la barre de navigation
+  const navLinks = document.querySelectorAll(
+    "#quarto-header .navbar-nav a.nav-link"
+  );
+
+  navLinks.forEach(function (link) {
+
+    const text = link.textContent.trim();
+
+    // Sélecteur français
+    if (text === "FR") {
+
+      link.href = new URL(frenchPage, siteRoot).href;
+
+      link.classList.toggle("active", !isEnglish);
+
+      if (!isEnglish) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+
+      return;
+    }
+
+    // Sélecteur anglais
+    if (text === "EN") {
+
+      link.href = new URL(englishPage, siteRoot).href;
+
+      link.classList.toggle("active", isEnglish);
+
+      if (isEnglish) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+
+      return;
+    }
+
+    // Traduction et redirection des menus principaux
+    menu.forEach(function ([fr, en, file]) {
+
+      if (text === fr || text === en) {
+
+        link.textContent = isEnglish ? en : fr;
+
+        const target = isEnglish
+          ? "en/" + file
+          : file;
+
+        link.href = new URL(target, siteRoot).href;
+
+      }
+
+    });
+
+  });
+
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Jean Georges</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Réalisé avec Quarto</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
