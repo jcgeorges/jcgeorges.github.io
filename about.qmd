@@ -1,0 +1,487 @@
+---
+title: "À propos"
+description: "Découvrez mon parcours académique, mes compétences et mon évolution vers les métiers de la Data Science."
+page-layout: full
+title-block-style: none
+toc: false
+---
+
+```{=html}
+<div class="about-page">
+
+  <section class="about-hero">
+    <div class="about-container">
+
+      <span class="about-label">
+        MON PARCOURS
+      </span>
+
+      <h1>À propos de <span>moi</span></h1>
+
+      <p class="about-lead">
+        Étudiant en Master 2 Mathématiques et Applications,
+        parcours Data Science, à l'Université d'Angers,
+        je construis mon parcours à l'intersection des
+        mathématiques appliquées, des statistiques,
+        de la programmation et de l'intelligence artificielle.
+      </p>
+
+      <p>
+        Ma formation m'a permis d'acquérir des bases solides
+        en modélisation mathématique, puis de les approfondir
+        à travers l'analyse de données, le Machine Learning,
+        les réseaux de neurones et le développement
+        d'applications Python.
+      </p>
+
+      <p>
+        Mon objectif professionnel est d'évoluer vers des
+        fonctions de Data Scientist ou de Data Analyst,
+        en contribuant à des projets qui associent
+        rigueur scientifique, programmation et exploitation
+        concrète des données.
+      </p>
+
+      <div class="about-buttons">
+        <a href="projects.html" class="btn-main">
+          Découvrir mes projets →
+        </a>
+
+        <a href="documents/cv.pdf"
+           class="btn-outline"
+           target="_blank">
+          Consulter mon CV ↓
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="about-journey">
+
+    <div class="about-container">
+
+      <div class="section-heading">
+        <span class="section-label">FORMATION</span>
+        <h2>Mon parcours <span>académique</span></h2>
+        <p>
+          Une progression des sciences de l'ingénieur
+          vers les mathématiques appliquées,
+          la statistique et l'intelligence artificielle.
+        </p>
+      </div>
+
+      <div class="about-timeline">
+
+        <!-- MASTER 2 -->
+
+        <article class="timeline-card">
+
+          <div class="timeline-date">2026 — 2027</div>
+
+          <div class="timeline-content">
+
+            <span class="timeline-badge">EN COURS · BAC +5</span>
+
+            <h3>Master 2 — Data Science</h3>
+
+            <p class="timeline-school">
+              Université d'Angers · Angers, France
+            </p>
+
+            <p>
+              Approfondissement des méthodes avancées
+              d'apprentissage statistique et d'intelligence
+              artificielle, avec une attention particulière
+              à la modélisation, aux données de grande
+              dimension et aux systèmes informatiques.
+            </p>
+
+            <h4>Enseignements principaux</h4>
+
+            <div class="timeline-tags">
+              <span>Statistique en grande dimension</span>
+              <span>Machine Learning</span>
+              <span>Séries chronologiques</span>
+              <span>Traitement du signal</span>
+              <span>Informatique pour le Big Data</span>
+              <span>Apprentissage par renforcement</span>
+              <span>Réseaux de neurones</span>
+              <span>PyTorch</span>
+            </div>
+
+            <h4>Compétences développées</h4>
+
+            <p>
+              Modélisation et évaluation de modèles,
+              traitement de données complexes,
+              apprentissage profond avec PyTorch,
+              conception d'agents intelligents et
+              programmation de méthodes d'apprentissage
+              par renforcement, notamment DQN.
+            </p>
+
+          </div>
+        </article>
+
+
+        <!-- MASTER 1 -->
+
+        <article class="timeline-card">
+
+          <div class="timeline-date">2025 — 2026</div>
+
+          <div class="timeline-content">
+
+            <span class="timeline-badge">BAC +4</span>
+
+            <h3>Master 1 — Data Science</h3>
+
+            <p class="timeline-school">
+              Université d'Angers · Angers, France
+            </p>
+
+            <p>
+              Acquisition de méthodes avancées
+              en statistique, optimisation et
+              apprentissage automatique, complétées
+              par une formation approfondie en Python
+              et en traitement des données.
+            </p>
+
+            <h4>Enseignements principaux</h4>
+
+            <div class="timeline-tags">
+              <span>Data Mining</span>
+              <span>Classification</span>
+              <span>Modèles de régression</span>
+              <span>Optimisation non linéaire</span>
+              <span>Statistiques</span>
+              <span>Modélisation stochastique</span>
+              <span>Analyse numérique matricielle</span>
+              <span>Python et POO</span>
+              <span>CSV · JSON · XML</span>
+            </div>
+
+            <h4>Compétences développées</h4>
+
+            <p>
+              Analyse et modélisation de données,
+              utilisation des méthodes statistiques
+              et de classification, développement Python,
+              programmation orientée objet,
+              structuration des données et
+              résolution numérique de problèmes.
+            </p>
+
+          </div>
+        </article>
+
+
+        <!-- LICENCE 3 -->
+
+        <article class="timeline-card">
+
+          <div class="timeline-date">2024 — 2025</div>
+
+          <div class="timeline-content">
+
+            <span class="timeline-badge">DIPLÔME OBTENU · BAC +3</span>
+
+            <h3>Licence 3 — Mathématiques appliquées</h3>
+
+            <p class="timeline-school">
+              Université d'Angers · Angers, France
+            </p>
+
+            <p>
+              Approfondissement des mathématiques
+              appliquées et découverte de méthodes
+              statistiques et économétriques
+              utilisées pour analyser des données
+              et étudier des phénomènes quantitatifs.
+            </p>
+
+            <h4>Enseignements principaux</h4>
+
+            <div class="timeline-tags">
+              <span>Économétrie</span>
+              <span>Statistique inférentielle</span>
+              <span>Probabilités</span>
+              <span>Analyse numérique</span>
+              <span>Logiciels statistiques</span>
+              <span>R</span>
+              <span>Python</span>
+              <span>Calcul différentiel</span>
+            </div>
+
+            <h4>Compétences développées</h4>
+
+            <p>
+              Estimation statistique, tests d'hypothèses,
+              modélisation économétrique,
+              analyse quantitative et utilisation
+              d'outils de programmation pour
+              résoudre des problèmes mathématiques.
+            </p>
+
+          </div>
+        </article>
+
+
+        <!-- LICENCE 2 -->
+
+        <article class="timeline-card">
+
+          <div class="timeline-date">2023 — 2024</div>
+
+          <div class="timeline-content">
+
+            <span class="timeline-badge">BAC +2</span>
+
+            <h3>Licence 2 — Mathématiques appliquées</h3>
+
+            <p class="timeline-school">
+              Université d'Angers · Angers, France
+            </p>
+
+            <p>
+              Consolidation des fondamentaux
+              mathématiques nécessaires aux
+              études en statistique, informatique
+              et modélisation.
+            </p>
+
+            <h4>Enseignements principaux</h4>
+
+            <div class="timeline-tags">
+              <span>Algèbre linéaire</span>
+              <span>Diagonalisation</span>
+              <span>Analyse</span>
+              <span>Probabilités discrètes</span>
+              <span>Programmation Python</span>
+              <span>Mathématiques pour l'ingénierie</span>
+              <span>Microéconomie</span>
+              <span>Macroéconomie</span>
+            </div>
+
+            <h4>Compétences développées</h4>
+
+            <p>
+              Raisonnement mathématique,
+              manipulation des matrices,
+              résolution de problèmes analytiques,
+              probabilités et premiers développements
+              algorithmiques avec Python.
+            </p>
+
+          </div>
+        </article>
+
+
+        <!-- PRÉPARATION INGÉNIEUR — MPCI -->
+
+        <article class="timeline-card">
+
+          <div class="timeline-date">2019 — 2023</div>
+
+          <div class="timeline-content">
+
+            <span class="timeline-badge">
+              FORMATION SCIENTIFIQUE INITIALE
+            </span>
+
+            <h3>
+              Cycle préparatoire en ingénierie — MPCI
+            </h3>
+
+            <p class="timeline-school">
+              Faculté des Sciences — Université d'État d'Haïti
+              <br>
+              Port-au-Prince, Haïti
+            </p>
+
+            <!-- PRÉSENTATION -->
+
+            <p>
+              Mon parcours dans l'enseignement supérieur a débuté
+              à la Faculté des Sciences de l'Université d'État d'Haïti,
+              dans le cadre d'un cycle préparatoire en ingénierie.
+            </p>
+
+            <p>
+              Cette formation pluridisciplinaire associait
+              les mathématiques, la physique, la chimie,
+              l'algorithmique et les sciences de l'ingénieur.
+              Elle m'a permis d'acquérir des bases scientifiques
+              et de développer une méthode de raisonnement
+              fondée sur l'analyse et la résolution de problèmes.
+            </p>
+
+            <!-- PREMIÈRE ANNÉE -->
+
+            <h4>
+              Première année — MPCI 1
+            </h4>
+
+            <p>
+              La première année était consacrée à l'acquisition
+              des fondamentaux scientifiques et à une première
+              approche de la logique de programmation.
+            </p>
+
+            <div class="timeline-tags">
+              <span>Analyse mathématique 1</span>
+              <span>Algèbre 1</span>
+              <span>Géométrie</span>
+              <span>Physique conceptuelle</span>
+              <span>Chimie 1</span>
+              <span>Dessin 1</span>
+              <span>Algorithmique</span>
+              <span>Logique de programmation</span>
+              <span>Français 1</span>
+            </div>
+
+            <!-- DEUXIÈME ANNÉE -->
+
+            <h4>
+              Deuxième année — MPCI 2
+            </h4>
+
+            <p>
+              La deuxième année permettait d'approfondir
+              les connaissances mathématiques et scientifiques,
+              tout en introduisant la programmation en langage C
+              et des enseignements plus spécialisés
+              en physique et en sciences de l'ingénieur.
+            </p>
+
+            <div class="timeline-tags">
+              <span>Analyse mathématique 2</span>
+              <span>Algèbre 2</span>
+              <span>Chimie générale 2</span>
+              <span>Électromagnétisme</span>
+              <span>Mécanique</span>
+              <span>Thermodynamique</span>
+              <span>Thermochimie</span>
+              <span>Langage C</span>
+              <span>Dessin technique 2</span>
+              <span>Travaux pratiques de chimie</span>
+              <span>Français 2</span>
+            </div>
+
+            <!-- COMPÉTENCES -->
+
+            <h4>Compétences développées</h4>
+
+            <p>
+              Cette formation m'a permis de développer
+              des compétences en raisonnement mathématique,
+              en analyse de problèmes scientifiques,
+              en algorithmique et en programmation structurée.
+            </p>
+
+            <p>
+              Les enseignements de physique et de chimie
+              m'ont également familiarisé avec la modélisation
+              des phénomènes scientifiques et
+              la démarche expérimentale.
+            </p>
+
+            <!-- RÉORIENTATION -->
+
+            <h4>Évolution de mon parcours</h4>
+
+            <p>
+              Après cette formation, j'ai poursuivi mon parcours
+              universitaire en France en intégrant une Licence 2
+              de Mathématiques appliquées à l'Université d'Angers
+              en 2023.
+            </p>
+
+            <p>
+              Cette réorientation m'a permis de consolider
+              mes compétences mathématiques et de les orienter
+              progressivement vers les statistiques,
+              la modélisation et l'analyse de données,
+              avant de poursuivre en Master Data Science.
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="about-skills">
+
+    <div class="about-container">
+
+      <div class="section-heading">
+        <span class="section-label">COMPÉTENCES</span>
+
+        <h2>Une approche <span>pluridisciplinaire</span></h2>
+
+        <p>
+          Mon parcours associe des compétences
+          mathématiques, statistiques et informatiques,
+          mises en pratique dans des projets académiques
+          et personnels.
+        </p>
+      </div>
+
+      <div class="about-skill-grid">
+
+        <div class="about-skill-box">
+          <h3>Mathématiques & statistiques</h3>
+          <p>
+            Probabilités, inférence statistique,
+            régression, économétrie,
+            optimisation et séries temporelles.
+          </p>
+        </div>
+
+        <div class="about-skill-box">
+          <h3>Machine Learning & IA</h3>
+          <p>
+            Classification, apprentissage supervisé,
+            réseaux de neurones, PyTorch
+            et apprentissage par renforcement.
+          </p>
+        </div>
+
+        <div class="about-skill-box">
+          <h3>Programmation & données</h3>
+          <p>
+            Python, R, SQL, traitement des données,
+            Django, Flask et PostgreSQL.
+          </p>
+        </div>
+
+        <div class="about-skill-box">
+          <h3>Business Intelligence</h3>
+          <p>
+            Power BI, Power Query, DAX,
+            construction d'indicateurs et
+            visualisation de données.
+          </p>
+        </div>
+
+      </div>
+
+      <p class="about-learning-note">
+        Mes compétences en réseaux de neurones et en
+        apprentissage par renforcement sont actuellement
+        approfondies dans le cadre de mon Master 2.
+      </p>
+
+    </div>
+  </section>
+
+</div>
+```

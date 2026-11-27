@@ -1,0 +1,90 @@
+---
+title: "Curriculum Vitae"
+description: "Consultez et téléchargez mon CV en Data Science, Machine Learning et Data Analytics."
+page-layout: full
+title-block-style: none
+toc: false
+---
+
+```{=html}
+<div class="cv-page">
+
+  <section class="cv-hero">
+    <div class="cv-container">
+
+      <span class="cv-label">
+        MON PROFIL PROFESSIONNEL
+      </span>
+
+      <h1>Mon <span>Curriculum Vitae</span></h1>
+
+      <p>
+        Étudiant en Master 2 Data Science à l'Université
+        d'Angers, je développe des compétences
+        en statistiques, Machine Learning, intelligence
+        artificielle et analyse de données.
+      </p>
+
+      <p>
+        Retrouvez dans mon CV mon parcours académique,
+        mes compétences techniques et mes expériences
+        à travers les projets réalisés.
+      </p>
+
+      <div class="cv-actions">
+
+        <a href="documents/cv.pdf"
+           class="btn-main"
+           download="CV_Jean_Georges.pdf">
+          Télécharger mon CV ↓
+        </a>
+
+        <a href="about.html" class="btn-outline">
+          Découvrir mon parcours →
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cv-preview">
+
+    <div class="cv-container">
+
+      <div class="section-heading">
+        <span class="section-label">
+          DOCUMENT PROFESSIONNEL
+        </span>
+
+        <h2>Consulter mon <span>CV</span></h2>
+
+        <p>
+          Vous pouvez parcourir directement le document
+          ou le télécharger au format PDF.
+        </p>
+      </div>
+
+      <div class="cv-document">
+
+        <iframe
+          src="documents/cv.pdf"
+          title="CV de Jean Georges"
+          loading="lazy">
+        </iframe>
+
+      </div>
+
+      <p class="cv-fallback">
+        Le document ne s'affiche pas ?
+        <a href="documents/cv.pdf" target="_blank">
+          Ouvrir le CV dans un nouvel onglet ↗
+        </a>
+      </p>
+
+    </div>
+
+  </section>
+
+</div>
+```

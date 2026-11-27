@@ -1,0 +1,47 @@
+---
+title: "Inférence de graphes parcimonieux"
+description: "Étude de méthodes statistiques pour l'estimation de structures de dépendance parcimonieuses."
+title-block-style: none
+toc: true
+---
+
+::: {.project-detail}
+
+[← Retour aux travaux de recherche](../research.qmd){.project-back}
+
+**TRAVAIL DE RECHERCHE · STATISTIQUES**
+
+# Inférence de graphes parcimonieux
+
+*Étude de l'estimation de structures de dépendance à partir de données.*
+
+## 1. Présentation
+
+L'inférence de graphes consiste à rechercher une structure permettant de représenter les relations entre plusieurs variables.
+
+Dans un graphe statistique, les sommets peuvent représenter des variables et les arêtes certaines relations de dépendance.
+
+La notion de parcimonie consiste à privilégier une structure comportant un nombre limité de connexions.
+
+## 2. Problématique scientifique
+
+Lorsque le nombre de variables augmente, l'identification des relations pertinentes devient plus complexe.
+
+L'objectif général est de comprendre comment estimer une structure de dépendance informative tout en limitant les connexions superflues.
+
+## 3. Approche statistique
+
+Les méthodes d'inférence de graphes font intervenir des notions de modélisation multivariée, d'estimation statistique et de parcimonie.
+
+Les méthodes effectivement étudiées dans ce travail seront détaillées à partir du rapport correspondant.
+
+## 4. Compétences mobilisées
+
+- Statistique multivariée.
+- Modélisation des dépendances.
+- Analyse de structures de graphes.
+- Raisonnement mathématique.
+
+*Présentation scientifique détaillée à compléter à partir du travail réalisé.*
+
+:::

@@ -1,0 +1,261 @@
+---
+title: "Analyse et modélisation des prix immobiliers aux États-Unis"
+description: "Analyse économétrique et prédiction des prix immobiliers avec R : régression linéaire, PCR, PLS, Ridge et Lasso."
+title-block-style: none
+categories:
+  - Data Science
+  - Statistiques
+  - Machine Learning
+  - R
+toc: true
+---
+
+::: {.project-detail}
+
+[← Retour aux projets](../projects.qmd){.project-back}
+
+**PROJET UNIVERSITAIRE · DATA SCIENCE & ÉCONOMÉTRIE**
+
+# Analyse et modélisation des prix immobiliers
+
+*Étude des déterminants des prix immobiliers et comparaison de plusieurs méthodes de régression statistique.*
+
+**Technologies :** R · Statistiques · Économétrie · Machine Learning
+
+**Méthodes :** MCO · PCR · PLS · Ridge · Lasso
+
+**Cadre :** Projet universitaire réalisé en binôme — Université d'Angers
+
+[Consulter le code et le rapport sur GitHub ↗](https://github.com/jcgeorges/analyse-prix-immobilier){.project-button target="_blank"}
+
+## 1. Présentation du projet
+
+Ce projet porte sur l'analyse et la prédiction des prix immobiliers dans l'État de Washington, aux États-Unis.
+
+L'objectif était d'identifier les caractéristiques influençant les prix des logements, puis de comparer différentes approches statistiques et de Machine Learning afin de construire des modèles prédictifs.
+
+L'étude repose sur un jeu de données de **4 600 observations et 18 variables**, décrivant notamment :
+
+- Le prix des logements.
+- La surface habitable.
+- Le nombre de chambres et de salles de bains.
+- L'année de construction et l'état du logement.
+- La présence d'une vue sur l'eau.
+- La localisation géographique.
+
+Le travail combine **analyse exploratoire, modélisation économétrique, diagnostics statistiques et comparaison prédictive**.
+
+## 2. Problématique et objectifs
+
+Le prix d'un logement dépend de nombreuses caractéristiques physiques et géographiques.
+
+Si la superficie constitue un facteur important, elle ne suffit pas à expliquer l'ensemble des variations observées.
+
+La problématique étudiée est donc :
+
+**Dans quelle mesure les caractéristiques des logements permettent-elles d'expliquer et de prédire leur prix, et quelles méthodes offrent les meilleures performances ?**
+
+Pour répondre à cette question, plusieurs étapes ont été réalisées :
+
+- Explorer et préparer les données.
+- Identifier les variables associées aux prix.
+- Construire des modèles de régression linéaire.
+- Vérifier leurs principales hypothèses statistiques.
+- Étudier les méthodes PCR et PLS.
+- Comparer les performances des modèles MCO, Ridge et Lasso.
+
+## 3. Exploration et préparation des données
+
+### Analyse descriptive
+
+L'exploration initiale a permis d'étudier la distribution des prix et les principales caractéristiques des logements.
+
+Quelques résultats descriptifs :
+
+| Indicateur | Valeur |
+|---|---:|
+| Nombre d'observations initiales | 4 600 |
+| Nombre de variables | 18 |
+| Prix moyen | 551 963 $ |
+| Prix médian | 460 943 $ |
+| Surface habitable moyenne | 2 139 pieds² |
+
+La différence entre le prix moyen et la médiane met en évidence une distribution asymétrique, influencée par des logements particulièrement coûteux.
+
+### Prétraitement
+
+Le jeu de données contient notamment 49 observations dont le prix est nul.
+
+Ces observations doivent être prises en compte lors de la préparation des données, notamment avant toute transformation logarithmique.
+
+Pour réduire l'asymétrie des prix, la variable cible a été transformée selon :
+
+$$
+Y_i = \log(Prix_i)
+$$
+
+Cette transformation permet notamment d'étudier les variations relatives des prix et de limiter l'influence des valeurs extrêmes.
+
+### Analyse des corrélations
+
+L'étude a mis en évidence plusieurs relations positives avec le logarithme du prix :
+
+| Variable | Corrélation |
+|---|---:|
+| Surface habitable | 0,67 |
+| Nombre de salles de bains | 0,55 |
+| Nombre de chambres | 0,36 |
+
+La surface habitable apparaît ainsi comme l'une des caractéristiques les plus fortement associées au prix.
+
+Ces relations restent toutefois descriptives et ne permettent pas, à elles seules, de conclure à un effet causal.
+
+## 4. Modélisation économétrique
+
+### Régression linéaire simple
+
+Un premier modèle a été estimé afin d'étudier la relation entre la surface habitable et le logarithme du prix.
+
+$$
+\log(Prix_i)
+=
+\beta_0
++
+\beta_1 Surface_i
++
+\varepsilon_i
+$$
+
+Le modèle présente un coefficient de détermination ajusté d'environ :
+
+$$
+R^2_{ajusté} = 0{,}4505
+$$
+
+La surface habitable explique donc approximativement **45 % de la variabilité du logarithme du prix** dans ce modèle.
+
+### Régression linéaire multiple
+
+Le modèle a ensuite été enrichi avec plusieurs caractéristiques :
+
+- Surface habitable.
+- Nombre de chambres et de salles de bains.
+- Nombre d'étages.
+- Année de construction.
+- État du logement.
+- Vue sur l'eau.
+- Localisation géographique.
+
+Cette approche permet d'étudier les associations entre le prix et chaque variable en tenant compte des autres caractéristiques intégrées au modèle.
+
+## 5. Diagnostics statistiques
+
+Des diagnostics ont été réalisés afin d'évaluer les hypothèses des modèles linéaires.
+
+### Hétéroscédasticité
+
+Le test de Breusch-Pagan a notamment donné :
+
+$$
+BP = 132{,}7,
+\qquad
+p < 2{,}2 \times 10^{-16}
+$$
+
+L'hypothèse d'homoscédasticité est donc rejetée pour le modèle étudié.
+
+Ce résultat indique que la variance des erreurs n'est pas constante selon ce test, ce qui nécessite de la prudence dans l'inférence statistique classique.
+
+### Multicolinéarité
+
+Les facteurs d'inflation de variance (VIF) ont également été examinés.
+
+Les indicateurs observés ne révèlent pas de problème majeur de multicolinéarité pour les principales variables étudiées.
+
+Ces analyses permettent d'identifier les limites des modèles MCO avant d'envisager d'autres approches.
+
+## 6. Comparaison des méthodes prédictives
+
+Afin d'aller au-delà de la régression linéaire classique, plusieurs méthodes ont été étudiées.
+
+| Méthode | Principe |
+|---|---|
+| **MCO** | Estimation des coefficients par minimisation des carrés des résidus |
+| **PCR** | Régression à partir de composantes principales |
+| **PLS** | Construction de composantes tenant compte de la variable cible |
+| **Ridge** | Régularisation L2 pour limiter l'amplitude des coefficients |
+| **Lasso** | Régularisation L1 permettant notamment la sélection de variables |
+
+### PCR et PLS
+
+Ces approches permettent de construire des modèles à partir de composantes synthétiques.
+
+La PCR utilise des composantes issues de l'analyse en composantes principales, tandis que la PLS tient également compte de leur relation avec la variable à prédire.
+
+### Ridge et Lasso
+
+Les modèles Ridge et Lasso introduisent une pénalisation des coefficients afin de contrôler la complexité du modèle.
+
+Lasso présente également l'intérêt de pouvoir annuler certains coefficients et réaliser ainsi une sélection automatique de variables.
+
+### Évaluation
+
+La comparaison prédictive repose notamment sur :
+
+- Une séparation entraînement/test.
+- La validation croisée pour le choix de certains paramètres.
+- Le calcul de la RMSE sur le logarithme du prix.
+
+Cette démarche permet d'évaluer les modèles sur des données distinctes de celles utilisées pour les ajuster.
+
+## 7. Résultats et interprétation
+
+L'étude a permis de dégager plusieurs enseignements.
+
+**Importance de la surface habitable :** elle présente une relation positive importante avec le prix et constitue une variable explicative centrale.
+
+**Apport des variables complémentaires :** les caractéristiques physiques et géographiques permettent d'enrichir les modèles de régression.
+
+**Limites des MCO :** les diagnostics mettent notamment en évidence une hétéroscédasticité significative.
+
+**Intérêt de la régularisation :** les méthodes Ridge et Lasso permettent de contrôler la complexité du modèle et d'étudier différentes stratégies prédictives.
+
+Dans la comparaison réalisée, **Lasso a présenté le meilleur compromis prédictif parmi les modèles étudiés**, selon les conclusions du rapport.
+
+Ces résultats soulignent l'intérêt de combiner interprétation statistique et évaluation prédictive.
+
+## 8. Compétences mobilisées
+
+Ce projet m'a permis de développer et de mettre en pratique plusieurs compétences :
+
+- **Analyse de données :** exploration, nettoyage, transformation et visualisation.
+- **Économétrie :** estimation et interprétation de modèles de régression.
+- **Statistiques :** tests d'hypothèses et diagnostics des modèles.
+- **Machine Learning :** PCR, PLS et méthodes de régularisation.
+- **Évaluation prédictive :** séparation entraînement/test, validation croisée et RMSE.
+- **Programmation R :** développement et automatisation des analyses.
+- **Travail collaboratif :** réalisation et documentation d'une étude statistique en binôme.
+
+## 9. Bilan du projet
+
+Ce projet m'a permis de mettre en pratique une démarche complète d'analyse et de modélisation statistique.
+
+L'étude des modèles MCO a renforcé ma compréhension des relations entre variables et de l'importance des diagnostics économétriques.
+
+La comparaison avec les approches PCR, PLS, Ridge et Lasso m'a également permis d'approfondir les méthodes de prédiction et de régularisation.
+
+Ce travail illustre ainsi ma capacité à **explorer des données, construire plusieurs modèles, interpréter leurs résultats et comparer leurs performances** dans le cadre d'une problématique concrète.
+
+## 10. Ressources
+
+**Projet :** Analyse et modélisation des prix immobiliers aux États-Unis.
+
+**Cadre :** Projet universitaire — Université d'Angers.
+
+**Technologies :** R, statistiques, économétrie et Machine Learning.
+
+Le dépôt GitHub contient les données, le code R, le rapport scientifique et les résultats des expérimentations.
+
+[Consulter le projet sur GitHub ↗](https://github.com/jcgeorges/analyse-prix-immobilier){.project-button target="_blank"}
+
+:::

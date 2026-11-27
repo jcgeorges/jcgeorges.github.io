@@ -1,0 +1,627 @@
+---
+title: "Adaptation de domaine"
+description: "Étude théorique et expérimentale de l'adaptation de domaine en classification binaire : divergences entre distributions, bornes de généralisation et simulations Python."
+title-block-style: none
+toc: true
+---
+
+::: {.project-detail}
+
+[← Retour aux travaux de recherche](../research.qmd){.project-back}
+
+**TRAVAIL D'ÉTUDE ET DE RECHERCHE · MACHINE LEARNING**
+
+# Adaptation de domaine
+
+*Étude des fondements théoriques de la généralisation entre domaines source et cible, accompagnée d'expérimentations numériques en Python.*
+
+**Technologies :** Python · NumPy · Pandas · Matplotlib · Scikit-learn
+
+**Domaines :** Machine Learning · Théorie de l'apprentissage · Statistiques
+
+**Cadre :** Travail d'étude et de recherche — Master 1 Data Science, Université d'Angers
+
+[Consulter le code, les résultats et le rapport sur GitHub ↗](https://github.com/jcgeorges/Adaptation-de-domaine){.project-button target="_blank"}
+
+## 1. Présentation du projet
+
+En apprentissage supervisé, les méthodes classiques reposent généralement sur l'hypothèse que les données d'entraînement et les données de test suivent une même distribution.
+
+Cette hypothèse n'est cependant pas toujours vérifiée dans les applications réelles.
+
+Un modèle entraîné sur un ensemble de données peut être amené à effectuer des prédictions sur de nouvelles observations présentant des caractéristiques statistiques différentes.
+
+Ce phénomène apparaît notamment lorsqu'un modèle est entraîné dans un environnement, puis déployé dans un autre.
+
+**L'adaptation de domaine** est une branche du Machine Learning qui étudie les conditions permettant de transférer les connaissances acquises sur un domaine source vers un domaine cible.
+
+Ce travail de recherche s'intéresse particulièrement aux fondements théoriques de ce problème.
+
+Il repose sur l'étude des divergences entre distributions, des erreurs de classification et des bornes de généralisation.
+
+Une partie expérimentale développée en Python permet d'illustrer les résultats théoriques à partir de données synthétiques.
+
+## 2. Problématique scientifique
+
+Considérons deux domaines :
+
+- Un domaine source, sur lequel un modèle est entraîné.
+- Un domaine cible, sur lequel le modèle doit effectuer des prédictions.
+
+Les distributions associées à ces domaines peuvent être différentes.
+
+On note :
+
+$$
+\mathcal{D}_S=(D_S,f_S)
+$$
+
+et :
+
+$$
+\mathcal{D}_T=(D_T,f_T)
+$$
+
+où :
+
+- $D_S$ représente la distribution des données sources.
+- $D_T$ représente la distribution des données cibles.
+- $f_S$ représente la fonction d'étiquetage source.
+- $f_T$ représente la fonction d'étiquetage cible.
+
+L'objectif est de comprendre comment les différences entre ces domaines influencent les performances d'un classifieur.
+
+La problématique centrale du travail est la suivante :
+
+**Dans quelles conditions un modèle entraîné sur un domaine source peut-il conserver une faible erreur de classification sur un domaine cible dont la distribution est différente ?**
+
+Cette question conduit à étudier plusieurs facteurs :
+
+- L'erreur du modèle sur le domaine source.
+- Les différences entre les distributions.
+- Les différences entre les fonctions d'étiquetage.
+- La classe d'hypothèses utilisée.
+- L'existence d'une hypothèse performante sur les deux domaines.
+
+## 3. Objectifs du travail
+
+Le projet poursuit plusieurs objectifs théoriques et expérimentaux.
+
+### Objectifs théoriques
+
+- Comprendre les fondements de l'adaptation de domaine.
+- Étudier les différentes notions de divergence entre distributions.
+- Analyser les bornes permettant de contrôler l'erreur cible.
+- Comprendre le rôle de la complexité d'une classe d'hypothèses.
+- Étudier l'influence de l'erreur jointe minimale.
+- Analyser les conditions favorables au transfert des connaissances.
+
+### Objectifs expérimentaux
+
+- Construire deux domaines synthétiques distincts.
+- Générer des données de classification binaire.
+- Entraîner un modèle sur le domaine source.
+- Évaluer ses performances sur les deux domaines.
+- Estimer différentes divergences.
+- Illustrer numériquement les bornes étudiées.
+- Étudier une stratégie d'apprentissage pondéré entre source et cible.
+
+## 4. Fondements théoriques
+
+L'étude repose sur plusieurs concepts de la théorie de l'apprentissage statistique.
+
+### 4.1. Erreurs source et cible
+
+Soit $h$ un classifieur appartenant à une classe d'hypothèses $\mathcal{H}$.
+
+L'erreur de classification sur le domaine source est définie par :
+
+$$
+\varepsilon_S(h)
+=
+\mathbb{P}_{X\sim D_S}
+\left(h(X)\neq f_S(X)\right)
+$$
+
+De manière analogue, l'erreur sur le domaine cible est :
+
+$$
+\varepsilon_T(h)
+=
+\mathbb{P}_{X\sim D_T}
+\left(h(X)\neq f_T(X)\right)
+$$
+
+L'objectif de l'adaptation de domaine consiste à obtenir une faible erreur cible, même lorsque le modèle est principalement entraîné sur les données sources.
+
+Une faible erreur source ne suffit cependant pas à garantir une faible erreur cible.
+
+### 4.2. Divergence entre distributions
+
+Les divergences permettent de quantifier les différences entre les domaines.
+
+Le travail étudie notamment :
+
+- La distance entre les densités des distributions.
+- La $\mathcal{H}$-divergence.
+- La $\mathcal{H}\Delta\mathcal{H}$-divergence.
+
+Ces différentes quantités permettent d'analyser les changements de distribution sous des perspectives complémentaires.
+
+### 4.3. H-divergence
+
+La $\mathcal{H}$-divergence mesure la capacité d'une classe d'hypothèses à distinguer les deux distributions.
+
+Elle est définie par :
+
+$$
+d_{\mathcal{H}}(D_S,D_T)
+=
+2\sup_{h\in\mathcal{H}}
+\left|
+\mathbb{P}_{D_S}(h(X)=1)
+-
+\mathbb{P}_{D_T}(h(X)=1)
+\right|
+$$
+
+Cette quantité dépend de la classe d'hypothèses considérée.
+
+Une divergence importante indique que cette classe permet de mettre en évidence des différences entre les domaines.
+
+### 4.4. Divergence HΔH
+
+La divergence $\mathcal{H}\Delta\mathcal{H}$ repose sur les désaccords entre deux hypothèses.
+
+La classe associée est définie par :
+
+$$
+\mathcal{H}\Delta\mathcal{H}
+=
+\left\{
+x\mapsto \mathbf{1}[h(x)\neq h'(x)]
+:
+h,h'\in\mathcal{H}
+\right\}
+$$
+
+La divergence correspondante peut s'écrire :
+
+$$
+d_{\mathcal{H}\Delta\mathcal{H}}(D_S,D_T)
+=
+2\sup_{h,h'\in\mathcal{H}}
+\left|
+\mathbb{P}_{D_S}(h(X)\neq h'(X))
+-
+\mathbb{P}_{D_T}(h(X)\neq h'(X))
+\right|
+$$
+
+Cette notion joue un rôle central dans les travaux théoriques sur l'adaptation de domaine.
+
+Elle permet de relier les différences de distribution aux désaccords entre classifieurs.
+
+### 4.5. Hypothèse jointe idéale
+
+On considère également la quantité :
+
+$$
+\lambda
+=
+\min_{h\in\mathcal{H}}
+\left[
+\varepsilon_S(h)+\varepsilon_T(h)
+\right]
+$$
+
+Elle représente l'erreur jointe minimale pouvant être atteinte par une hypothèse de la classe considérée.
+
+Une valeur faible de $\lambda$ signifie qu'il existe au moins une hypothèse capable d'obtenir simultanément de bonnes performances sur les deux domaines.
+
+Ce terme est important, car deux distributions proches ne garantissent pas nécessairement un transfert efficace lorsque leurs règles d'étiquetage sont incompatibles.
+
+## 5. Étude des bornes de généralisation
+
+L'un des principaux objectifs théoriques du travail consiste à comprendre comment contrôler l'erreur cible.
+
+Dans le cadre étudié, une borne classique fondée sur la divergence entre hypothèses s'écrit :
+
+$$
+\varepsilon_T(h)
+\leq
+\varepsilon_S(h)
++
+\frac{1}{2}
+d_{\mathcal{H}\Delta\mathcal{H}}(D_S,D_T)
++
+\lambda
+$$
+
+Cette relation fait apparaître trois contributions :
+
+**L'erreur source**
+
+Elle représente la performance du modèle sur le domaine d'apprentissage.
+
+**La divergence entre domaines**
+
+Elle mesure les différences entre les distributions source et cible relativement à la classe d'hypothèses.
+
+**L'erreur jointe minimale**
+
+Elle représente la possibilité de trouver un classifieur performant sur les deux domaines.
+
+Cette borne montre que la généralisation vers le domaine cible dépend simultanément de la qualité du modèle source, de la proximité entre les domaines et de la compatibilité de leurs fonctions d'étiquetage.
+
+Le travail étudie également des bornes empiriques intégrant des termes de concentration et des paramètres liés à la taille des échantillons.
+
+## 6. Construction du cadre expérimental
+
+Afin d'illustrer les résultats théoriques, une expérience de classification binaire a été développée en Python.
+
+Elle repose sur deux domaines synthétiques représentant des profils clients fictifs.
+
+Chaque observation est décrite par deux caractéristiques :
+
+$$
+X=(x_1,x_2)\in\mathbb{R}^2
+$$
+
+où :
+
+- $x_1$ représente un score d'activité.
+- $x_2$ représente un score de stabilité.
+
+La variable cible est binaire :
+
+$$
+Y\in\{0,1\}
+$$
+
+avec :
+
+- $Y=0$ : risque faible.
+- $Y=1$ : risque élevé.
+
+### 6.1. Génération du domaine source
+
+La distribution source est construite à partir d'un mélange de deux distributions gaussiennes.
+
+Le score utilisé pour définir la probabilité d'étiquetage est :
+
+$$
+s_S(x)
+=
+x_1+0.8x_2+0.5\sin(2x_1)
+$$
+
+La probabilité conditionnelle de la classe positive est définie par :
+
+$$
+g_S(x)
+=
+\sigma\left(\frac{s_S(x)}{\tau}\right)
+$$
+
+où $\sigma$ est la fonction sigmoïde et $\tau$ contrôle le niveau de bruit.
+
+Les étiquettes observées sont générées à partir d'une loi de Bernoulli.
+
+### 6.2. Génération du domaine cible
+
+Le domaine cible est construit à partir d'une transformation géométrique de la distribution source.
+
+Cette transformation combine :
+
+- Une rotation.
+- Un changement d'échelle.
+- Une translation.
+
+La règle d'étiquetage est également modifiée.
+
+Le score cible est défini par :
+
+$$
+s_T(x)
+=
+0.9x_1+x_2+0.5\sin(2x_1+0.4)
+$$
+
+Ces modifications permettent de construire deux domaines distincts, tout en conservant certaines caractéristiques communes.
+
+### 6.3. Échantillons générés
+
+Les expériences utilisent les tailles d'échantillons suivantes :
+
+| Domaine | Nombre d'observations |
+|---|---:|
+| Source | 1 000 |
+| Cible | 300 |
+
+Cette différence de taille permet d'étudier une situation dans laquelle les données sources sont plus nombreuses que les données cibles.
+
+## 7. Apprentissage du modèle source
+
+Un premier classifieur est entraîné uniquement sur les données du domaine source.
+
+Le modèle utilisé est une régression logistique.
+
+Afin de tenir compte d'une partie de la non-linéarité présente dans la fonction d'étiquetage, les variables sont transformées selon :
+
+$$
+\phi(x)
+=
+\left(
+x_1,
+x_2,
+\sin(2x_1)
+\right)
+$$
+
+La procédure d'apprentissage comprend :
+
+- Une transformation des caractéristiques.
+- Une standardisation des variables.
+- L'entraînement d'une régression logistique.
+- L'évaluation des erreurs de classification.
+
+L'échantillon source est séparé en données d'entraînement et de test.
+
+### Résultats obtenus
+
+| Indicateur | Résultat |
+|---|---:|
+| Observations source d'entraînement | 700 |
+| Observations source de test | 300 |
+| Erreur sur l'entraînement source | 8,71 % |
+| Erreur sur le test source | 9,33 % |
+
+Le modèle obtient une erreur relativement faible sur les observations sources non utilisées pendant l'apprentissage.
+
+L'objectif suivant consiste à étudier son comportement lorsqu'il est appliqué au domaine cible.
+
+## 8. Évaluation du transfert vers le domaine cible
+
+Le modèle précédemment entraîné est appliqué aux données cibles sans réentraînement.
+
+L'objectif est de comparer les performances du même classifieur sur les deux domaines.
+
+Les résultats expérimentaux obtenus sont les suivants :
+
+| Évaluation | Erreur empirique |
+|---|---:|
+| Test source | 9,33 % |
+| Domaine cible | 8,33 % |
+
+Dans cette simulation, l'erreur empirique observée sur l'échantillon cible est légèrement inférieure à celle obtenue sur le test source.
+
+Ce résultat montre que le changement de distribution n'entraîne pas systématiquement une dégradation des performances.
+
+Il ne signifie toutefois pas que le transfert est toujours favorable.
+
+Les performances dépendent notamment des distributions, des fonctions d'étiquetage et des caractéristiques de la simulation.
+
+Cette observation motive l'étude des divergences et des bornes théoriques.
+
+## 9. Estimation expérimentale des divergences
+
+Une partie du travail consiste à rapprocher les concepts mathématiques d'estimations numériques.
+
+### 9.1. Estimation de la H-divergence
+
+Une méthode consiste à entraîner un classifieur destiné à distinguer les observations sources des observations cibles.
+
+Les prédictions de ce classifieur fournissent une approximation de la séparabilité entre les deux domaines.
+
+Dans l'expérience réalisée, l'estimation obtenue est :
+
+$$
+\widehat{d}_{\mathcal{H}} \approx 0.8867
+$$
+
+Ce résultat indique que les deux distributions présentent des différences détectables par la méthode utilisée.
+
+### 9.2. Estimation de la HΔH-divergence
+
+La divergence fondée sur les désaccords entre hypothèses est également étudiée.
+
+Une approximation numérique a conduit au résultat :
+
+$$
+\widehat{d}_{\mathcal{H}\Delta\mathcal{H}}
+\approx 0.1807
+$$
+
+Cette valeur correspond à une approximation dépendant de la procédure expérimentale et des hypothèses considérées.
+
+Elle ne doit pas être interprétée comme la valeur exacte du supremum théorique.
+
+### 9.3. Estimation de l'erreur jointe minimale
+
+L'erreur jointe minimale a également été approchée expérimentalement.
+
+Le résultat obtenu est :
+
+$$
+\widehat{\lambda}\approx 0.1613
+$$
+
+Cette estimation permet d'étudier la possibilité d'obtenir de bonnes performances simultanément sur les deux domaines au sein de la famille de modèles considérée.
+
+## 10. Application numérique des bornes
+
+Les différentes quantités estimées sont ensuite utilisées pour illustrer les bornes théoriques étudiées.
+
+Les calculs numériques issus des expérimentations donnent notamment :
+
+| Quantité étudiée | Résultat |
+|---|---:|
+| H-divergence empirique estimée | 0,8867 |
+| HΔH-divergence approximée | 0,1807 |
+| Erreur jointe minimale estimée | 0,1613 |
+| Borne numérique du théorème 2 | 2,0513 |
+| Borne minimale calculée pour le théorème 3 | 2,0573 |
+
+Les valeurs numériques des bornes peuvent dépasser 1, alors qu'une erreur de classification est comprise entre 0 et 1.
+
+Une telle borne reste compatible avec l'inégalité mathématique, mais elle n'apporte pas de garantie informative sur la valeur réelle de l'erreur.
+
+Ces expériences permettent donc principalement d'illustrer la contribution des différents termes et leurs interactions.
+
+Elles montrent également que les garanties théoriques peuvent être relativement larges dans certaines configurations expérimentales.
+
+## 11. Apprentissage pondéré entre domaines
+
+Le travail étudie également une stratégie combinant les données sources et cibles.
+
+L'idée consiste à attribuer des poids différents aux erreurs des deux domaines.
+
+On considère un risque empirique pondéré de la forme :
+
+$$
+\widehat{\varepsilon}_{\alpha}(h)
+=
+\alpha\widehat{\varepsilon}_T(h)
++
+(1-\alpha)\widehat{\varepsilon}_S(h)
+$$
+
+où :
+
+$$
+\alpha\in[0,1]
+$$
+
+Le paramètre $\alpha$ permet de contrôler l'importance relative attribuée aux données cibles.
+
+Lorsque $\alpha$ est proche de 0, l'apprentissage accorde davantage de poids au domaine source.
+
+Lorsque $\alpha$ est proche de 1, il accorde davantage de poids au domaine cible.
+
+Cette approche permet d'étudier le compromis entre l'exploitation d'un échantillon source plus important et l'utilisation des données du domaine cible.
+
+Le travail examine également l'effet de ce paramètre sur les termes intervenant dans les bornes étudiées.
+
+## 12. Outils et environnement technique
+
+Les expérimentations ont été réalisées avec Python.
+
+Les principales bibliothèques utilisées sont :
+
+| Technologie | Utilisation |
+|---|---|
+| Python | Implémentation des expériences |
+| NumPy | Génération des distributions et calcul numérique |
+| Pandas | Structuration des résultats et tableaux |
+| Matplotlib | Visualisation des données et des frontières de décision |
+| Scikit-learn | Régression logistique, standardisation et évaluation |
+| Jupyter Notebook | Développement et présentation des expérimentations |
+| LaTeX | Rédaction du rapport scientifique |
+
+Le projet comprend des scripts permettant de reproduire les simulations, les estimations numériques et les visualisations.
+
+## 13. Difficultés et limites de l'étude
+
+Le travail a nécessité de relier des résultats théoriques abstraits à des expériences numériques.
+
+Plusieurs difficultés apparaissent dans cette démarche.
+
+### Estimation des divergences
+
+Les définitions théoriques font intervenir des suprema sur des classes d'hypothèses.
+
+Ces quantités ne sont pas nécessairement calculables exactement en pratique.
+
+Leur estimation nécessite donc de choisir des procédures d'approximation.
+
+### Influence des classes d'hypothèses
+
+Les divergences dépendent de la famille de modèles étudiée.
+
+Les résultats obtenus ne sont donc pas indépendants des hypothèses retenues.
+
+### Différence entre erreur empirique et erreur théorique
+
+Les erreurs observées sur des échantillons finis ne correspondent pas exactement aux erreurs définies sur les distributions.
+
+Cette distinction intervient notamment dans les termes de concentration des bornes.
+
+### Limites des données synthétiques
+
+Les expériences reposent sur des distributions artificielles dont les propriétés sont connues.
+
+Ce cadre permet d'illustrer les concepts étudiés, mais ne suffit pas à établir les performances d'une méthode sur des données réelles.
+
+### Interprétation des bornes
+
+Certaines bornes calculées numériquement sont supérieures à 1.
+
+Elles restent mathématiquement valables dans le cadre des inégalités considérées, mais deviennent peu informatives pour contrôler une erreur de classification.
+
+## 14. Compétences mobilisées
+
+### Théorie de l'apprentissage statistique
+
+Compréhension des erreurs de généralisation et des hypothèses nécessaires au transfert entre domaines.
+
+### Machine Learning
+
+Construction et évaluation de modèles de classification supervisée.
+
+### Raisonnement mathématique
+
+Étude des divergences, des espaces d'hypothèses et des bornes théoriques.
+
+### Statistiques
+
+Analyse des distributions, estimation de quantités empiriques et interprétation des résultats.
+
+### Programmation Python
+
+Développement des simulations numériques, entraînement des modèles et automatisation des calculs.
+
+### Visualisation scientifique
+
+Représentation des distributions, des probabilités d'étiquetage et des frontières de décision.
+
+### Analyse critique
+
+Distinction entre résultats théoriques, approximations numériques et performances empiriques.
+
+## 15. Bilan du travail
+
+Ce travail d'étude et de recherche m'a permis d'approfondir les fondements mathématiques de l'apprentissage automatique.
+
+Il m'a notamment permis de comprendre que la performance d'un modèle sur son domaine d'entraînement ne suffit pas à garantir sa capacité de généralisation vers un domaine différent.
+
+L'étude des divergences et des bornes théoriques m'a aidé à identifier les différents facteurs susceptibles d'intervenir dans le transfert des connaissances.
+
+La mise en œuvre des expériences Python a également constitué une étape importante du travail.
+
+Elle m'a permis de confronter les résultats théoriques à des observations numériques et de mieux comprendre les limites des approximations utilisées.
+
+Ce projet illustre ainsi mon intérêt pour les aspects théoriques et expérimentaux du Machine Learning, ainsi que ma capacité à mobiliser les mathématiques, les statistiques et la programmation pour étudier un problème de Data Science.
+
+## 16. Ressources
+
+**Projet :** Adaptation de domaine — Travail d'étude et de recherche.
+
+**Formation :** Master 1 Mathématiques et Applications, parcours Data Science.
+
+**Établissement :** Université d'Angers.
+
+**Technologies :** Python, NumPy, Pandas, Matplotlib, Scikit-learn et LaTeX.
+
+**Ressources disponibles sur GitHub :**
+
+- Rapport scientifique.
+- Présentation du travail.
+- Code Python commenté.
+- Notebook Jupyter.
+- Graphiques des expérimentations.
+- Résultats numériques.
+
+[Accéder au dépôt GitHub ↗](https://github.com/jcgeorges/Adaptation-de-domaine){.project-button target="_blank"}
+
+:::

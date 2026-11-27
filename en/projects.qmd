@@ -1,0 +1,55 @@
+---
+title: "My Projects"
+description: "My projects in Data Science, Machine Learning, Business Intelligence, and Python development."
+
+page-layout: full
+title-block-style: none
+toc: false
+
+listing:
+  id: projets
+  contents:
+    - projects/adventureworks.qmd
+    - projects/enron.qmd
+    - projects/real-estate.qmd
+    - projects/deepsea.qmd
+    - projects/cocktail.qmd
+    - projects/pythonpedia.qmd
+  type: grid
+  grid-columns: 3
+  grid-item-border: false
+  image-height: 190px
+  page-size: 12
+  categories: false
+  sort-ui: false
+  filter-ui: true
+---
+
+```{=html}
+<section class="projects-intro">
+  <div class="projects-intro-content">
+
+    <span class="projects-eyebrow">
+      PORTFOLIO · PROJECTS
+    </span>
+
+    <h1>My <span>projects</span></h1>
+
+    <p>
+      Explore my projects in Data Science,
+      Machine Learning, Artificial Intelligence,
+      Business Intelligence, and Python development.
+    </p>
+
+    <p>
+      Each project highlights a specific problem,
+      a technical approach, and skills
+      applied to real-world use cases.
+    </p>
+
+  </div>
+</section>
+```
+
+::: {#projets}
+:::

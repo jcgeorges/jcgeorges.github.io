@@ -1,0 +1,161 @@
+---
+title: "Enron Discovery — Exploring an Email Corpus"
+description: "Django application for importing, structuring, and exploring more than 500,000 emails using Python, PostgreSQL, and Docker."
+title-block-style: none
+categories:
+  - Python
+  - Data Engineering
+  - PostgreSQL
+  - Web Development
+toc: true
+---
+
+::: {.project-detail}
+
+[← Back to projects](../projects.qmd){.project-back}
+
+**UNIVERSITY PROJECT · DATA ENGINEERING & WEB DEVELOPMENT**
+
+# Enron Discovery
+
+*Development of a web application for processing, storing, and exploring a corpus of more than 500,000 emails.*
+
+**Technologies:** Python · Django · PostgreSQL · SQL · Docker · Git
+
+**Fields:** Data Engineering · Databases · Web Development
+
+**Context:** University project completed in a team of two — University of Angers
+
+[View the code and dashboard on GitHub ↗](https://github.com/Taipan11/enron_email_exploration/tree/Jean){.project-button target="_blank"}
+
+## 1. Project Overview
+
+Enron Discovery is a web application developed to analyze the email corpus of the American company Enron.
+
+The objective was to build a **complete data processing pipeline**, from importing raw files to exploring the resulting data through a web interface.
+
+The project is based on three main components:
+
+- **Data pipeline:** extraction, parsing, and normalization of emails.
+- **Relational database:** storage of messages, email addresses, and collaborators in PostgreSQL.
+- **Web application:** email exploration and statistical visualization using Django.
+
+This project combines skills in Python programming, database management, and data application development.
+
+## 2. Architecture and Technologies
+
+The application is based on an architecture combining several complementary technologies.
+
+| Technology | Purpose |
+|---|---|
+| **Python** | Extraction, parsing, and processing of messages |
+| **Django** | Data models, application logic, and web interface |
+| **PostgreSQL** | Relational storage of emails and collaborators |
+| **SQL** | Queries and exploration of relationships between tables |
+| **Docker** | Containerization and application execution |
+| **Git** | Version control and collaborative development |
+
+Django models and migrations are used to manage the database schema, while Docker facilitates the execution of the different components of the project.
+
+## 3. Email Processing Pipeline
+
+One of the main challenges of the project was the automated processing of several hundred thousand files with sometimes heterogeneous structures.
+
+The developed pipeline consists of four stages:
+
+**1. Data Extraction**
+
+Traversing the Enron corpus and extracting key information: sender, recipients, date, subject, content, and message identifiers.
+
+**2. Parsing and Normalization**
+
+Cleaning text fields, interpreting dates, handling missing fields, and preparing data for storage.
+
+**3. Storage in PostgreSQL**
+
+Storing the data in a relational database that represents the relationships between messages, email addresses, folders, and collaborators.
+
+**4. Data Enrichment**
+
+Identifying collaborators and detecting potential aliases to associate multiple email addresses with the same person.
+
+These processes transform a collection of raw files into structured and usable data.
+
+## 4. Web Application and Dashboard
+
+A web interface was developed using Django to allow users to explore the corpus without writing SQL queries directly.
+
+Its main features include:
+
+- An **overview dashboard** displaying key statistics.
+- Visualizations of email activity over time.
+- Multi-criteria search by content, sender, date, or subject.
+- An interface for exploring collaborators and their associated email addresses.
+- Indicators for assessing data quality and completeness.
+
+Screenshots of the dashboard and search functionalities are available in the GitHub repository's README.
+
+[View application screenshots ↗](https://github.com/Taipan11/enron_email_exploration/tree/Jean#aperçu-de-lapplication){.project-button target="_blank"}
+
+## 5. Results
+
+Running the import pipeline and data enrichment processes produced the following results:
+
+| Indicator | Result |
+|---|---:|
+| **Emails discovered** | 517,402 |
+| **Emails stored** | 517,401 |
+| **Email addresses stored** | 85,869 |
+| **Collaborators indexed in the dashboard** | 150 |
+| **Mailboxes indexed** | 150 |
+| **Potential aliases detected** | 8,647 |
+
+Processing the corpus resulted in a PostgreSQL database containing more than **517,000 emails**, accessible through the Django application.
+
+Alias detection is a data enrichment step: the identified matches are candidates and should not necessarily be considered confirmed associations.
+
+## 6. Technical Challenges and Solutions
+
+The project required addressing several challenges related to processing real-world data.
+
+### Email Heterogeneity
+
+Messages could contain dates in different formats, missing fields, or incomplete information.
+
+Parsing and error-handling mechanisms were used to prevent problematic files from interrupting the processing of the entire corpus.
+
+### Data Persistence and Quality
+
+The import process had to do more than process files: it also needed to ensure that data was correctly stored in PostgreSQL.
+
+Checks were performed using Django models, SQL queries, and dashboard indicators.
+
+### Collaborator Identification
+
+The same person could appear under several email addresses.
+
+Inference processes were developed to identify collaborators and detect potential relationships between their addresses.
+
+## 7. Skills Applied
+
+This project allowed me to develop several technical skills:
+
+- **Data Engineering:** designing a pipeline for data import and transformation.
+- **Python:** file processing, parsing, normalization, and error handling.
+- **Django:** backend development, ORM models, migrations, and web interfaces.
+- **PostgreSQL / SQL:** relational modeling, data storage, and querying.
+- **Data Quality:** checking data completeness and consistency.
+- **Docker:** running and managing a containerized application.
+- **Collaborative Work:** developing the project in a team of two using Git and GitHub.
+
+## 8. Project Summary
+
+Enron Discovery allowed me to work on the different stages of a data processing pipeline, from extracting raw information to exploring it through a web application.
+
+This project strengthened my skills in **Python, Data Engineering, PostgreSQL, and Django**, while exposing me to practical challenges involving data quality, structuring, and persistence.
+
+It demonstrates my ability to develop a solution combining **automated data processing, relational storage, and interactive visualization**.
+
+---
+
+:::

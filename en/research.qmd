@@ -1,0 +1,181 @@
+---
+title: "Research Projects"
+description: "My research projects in Machine Learning, statistics, and applied mathematics."
+page-layout: full
+title-block-style: none
+toc: false
+---
+
+```{=html}
+<div class="portfolio-home">
+
+  <section class="projects-intro">
+
+    <div class="projects-intro-content">
+
+      <span class="projects-eyebrow">
+        PORTFOLIO · SCIENTIFIC RESEARCH
+      </span>
+
+      <h1>My <span>research projects</span></h1>
+
+      <p>
+        During my studies in Applied Mathematics and Data Science
+        at the University of Angers, I have worked on various
+        problems involving mathematical modeling, statistics,
+        and Machine Learning.
+      </p>
+
+      <p>
+        These projects combine theoretical analysis,
+        mathematical reasoning, and computational implementation.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <section class="featured-section">
+
+    <div class="section-heading">
+
+      <span class="section-label">
+        MATHEMATICS · STATISTICS · MACHINE LEARNING
+      </span>
+
+      <h2>Explore my <span>scientific work</span></h2>
+
+      <p>
+        Three complementary research areas illustrating
+        my interest in the mathematical foundations
+        of Data Science.
+      </p>
+
+    </div>
+
+
+    <div class="featured-grid">
+
+      <!-- DOMAIN ADAPTATION -->
+
+      <article class="featured-card">
+
+        <img
+          src="../images/recherche/02_comparaison_domaines.png"
+          alt="Comparison of source and target distributions in domain adaptation"
+          class="research-card-image"
+          loading="lazy"
+        >
+
+        <span class="featured-category">
+          MACHINE LEARNING · THEORY
+        </span>
+
+        <h3>Domain Adaptation</h3>
+
+        <p>
+          Study of the theoretical foundations of domain
+          adaptation and the conditions under which
+          a model trained on a source distribution
+          can generalize to a target distribution.
+        </p>
+
+        <div class="skill-tags">
+          <span>Machine Learning</span>
+          <span>Generalization</span>
+          <span>Python</span>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <a href="research/domain-adaptation.html"
+             class="btn-main">
+            Explore the project →
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- SPARSE GRAPH INFERENCE -->
+
+      <article class="featured-card">
+
+        <span class="featured-category">
+          STATISTICS · MODELING
+        </span>
+
+        <span class="timeline-badge">
+          IN PROGRESS
+        </span>
+
+        <h3>Sparse Graph Inference</h3>
+
+        <p>
+          Study of methods for representing
+          and estimating dependency structures
+          between variables using graphs
+          with a limited number of connections.
+        </p>
+
+        <div class="skill-tags">
+          <span>Statistics</span>
+          <span>Graphs</span>
+          <span>Sparsity</span>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <a href="research/sparse-graph-inference.html"
+             class="btn-main">
+            Explore the project →
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- FRACTALS -->
+
+      <article class="featured-card">
+
+        <img
+          src="../images/recherche/fougere.png"
+          alt="Barnsley fern generated using an iterated function system"
+          class="research-card-image"
+          loading="lazy"
+        >
+
+        <span class="featured-category">
+          APPLIED MATHEMATICS
+        </span>
+
+        <h3>Fractal Image Generation Using IFS</h3>
+
+        <p>
+          Study of iterated function systems
+          and application of the fixed-point theorem
+          to the algorithmic generation of fractal
+          patterns using Python.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>NumPy</span>
+          <span>Matplotlib</span>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <a href="research/fractals.html"
+             class="btn-main">
+            Explore the project →
+          </a>
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</div>
+```

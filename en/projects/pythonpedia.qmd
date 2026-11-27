@@ -1,0 +1,346 @@
+---
+title: "Pythonpedia — Distributed Web Application with Flask"
+description: "Development of a collaborative encyclopedia using Python, Flask, REST APIs, data replication, and a monitoring dashboard."
+title-block-style: none
+categories:
+  - Python
+  - Data Engineering
+  - REST API
+  - Web Development
+toc: true
+---
+
+::: {.project-detail}
+
+[← Back to projects](../projects.qmd){.project-back}
+
+**UNIVERSITY PROJECT · PYTHON DEVELOPMENT & DISTRIBUTED SYSTEMS**
+
+# Pythonpedia
+
+*Design and development of a distributed web application for sharing, synchronizing, and monitoring documentation resources related to Python.*
+
+**Technologies:** Python · Flask · REST API · Requests · JSON · HTML · CSS · Jinja2 · pytest
+
+**Fields:** Web Development · REST APIs · Distributed Systems · Data Engineering
+
+[View the code on GitHub ↗](https://github.com/jcgeorges/pythonpedia){.project-button target="_blank"}
+
+## 1. Project Overview
+
+Pythonpedia is a distributed web application designed to centralize, organize, and share documentation resources related to the Python programming language.
+
+The project is based on an architecture in which several independent servers each have their own database and communicate through REST APIs.
+
+Unlike a centralized application, no single database necessarily contains all the resources.
+
+Each server can progressively expand its catalog by retrieving references available on other instances.
+
+The objective is to build a collaborative system that allows information to be shared and synchronized while preserving the autonomy of each server.
+
+The application also includes a web interface for managing references, monitoring servers, and tracking synchronization operations.
+
+## 2. Project Objectives
+
+The main objectives were:
+
+- Develop a web application using Python and Flask.
+- Design a REST API to expose documentation resources.
+- Organize information in a hierarchical structure.
+- Enable communication between multiple independent servers.
+- Implement a data synchronization mechanism.
+- Avoid duplicating references during exchanges.
+- Develop a web interface for management and monitoring.
+- Ensure reliable storage and communication operations.
+- Validate functionalities through automated tests.
+
+## 3. Documentation Resource Management
+
+The application organizes information according to a hierarchical structure:
+
+**Topics → Items → URLs**
+
+This organization distinguishes three levels.
+
+### Topics: Documentation Categories
+
+Topics represent the main subject areas of the encyclopedia.
+
+They allow resources to be grouped according to their field.
+
+### Items: Specific Subjects
+
+Each topic contains several items corresponding to Python concepts, libraries, or tools.
+
+### URLs: Documentation References
+
+Each item is associated with a list of links to resources available on the Internet.
+
+This structure facilitates the classification, consultation, and sharing of information.
+
+### Management Features
+
+The application provides the following functionalities:
+
+- Viewing references.
+- Adding new resources.
+- Deleting references.
+- Searching and filtering.
+- Storing local data in JSON format.
+
+## 4. Technical Architecture
+
+The application is based on a distributed client-server architecture.
+
+Each Pythonpedia instance operates independently and contains several components.
+
+| Component | Role |
+|---|---|
+| Flask Application | Management of the web server and routes |
+| REST API | Exposure of data to other instances |
+| JSON Storage | Storage of references and the server directory |
+| Synchronization Module | Communication and merging of remote data |
+| Web Interface | Resource management and monitoring |
+| Testing Module | Verification of functionalities |
+
+Servers communicate through HTTP requests using the Python `requests` library.
+
+This organization separates the application's different responsibilities: storage, processing, communication, and presentation.
+
+It also facilitates system maintenance and future development.
+
+## 5. REST API Development
+
+A REST API was developed to enable different instances to exchange information.
+
+Data is transmitted in JSON format, making it easier for client applications to process.
+
+### Main Endpoints
+
+| Method | Endpoint | Function |
+|---|---|---|
+| GET | `/ws/topics` | Retrieve available topics |
+| GET | `/ws/topic/<topic>` | Retrieve references associated with a topic |
+| GET | `/ws/annuaire` | Retrieve the list of known servers |
+
+These endpoints allow servers to discover resources available on other instances.
+
+They also form the basis of the data replication mechanism.
+
+### Communication Between Applications
+
+HTTP requests are performed using the `requests` library.
+
+The JSON responses are then processed to identify information that needs to be added to the local database.
+
+This approach enables interoperability between different instances, regardless of their initial content.
+
+## 6. Distributed Architecture and Synchronization
+
+One of Pythonpedia's core functionalities is the synchronization of resources between multiple servers.
+
+Each instance has its own database and a directory containing the addresses of known servers.
+
+### How Synchronization Works
+
+The synchronization mechanism follows several steps:
+
+1. Consult the local server directory.
+2. Send HTTP requests to known servers.
+3. Retrieve available topics and references.
+4. Compare remote information with local data.
+5. Add missing references.
+6. Preserve references that are already stored.
+7. Update the directory with newly discovered servers.
+
+### Data Merging
+
+Synchronization is based on an additive merging strategy.
+
+Missing references are added, while URLs that already exist are not duplicated.
+
+This approach makes it possible to progressively enrich the catalog without deleting existing local data.
+
+### Discovery of New Servers
+
+Each server can also retrieve the directories of remote instances.
+
+This mechanism allows additional participants in the network to be discovered progressively.
+
+The application therefore does not depend solely on an initial list of servers.
+
+### Communication Management
+
+Communication between servers must also account for network issues.
+
+The project includes:
+
+- HTTP error handling.
+- Timeout management.
+- Handling unavailable servers.
+- Preserving local information when synchronization fails.
+
+These mechanisms contribute to the application's robustness.
+
+## 7. Web Interface and Dashboard
+
+In addition to the REST API, a web interface was developed using HTML, CSS, and Jinja2.
+
+It allows users to interact with the data without directly accessing the API endpoints.
+
+### Resource Management
+
+The interface allows users to view, search, add, and delete documentation references.
+
+### Dashboard
+
+A dashboard provides an overview of the application's content and status.
+
+The displayed indicators include:
+
+- Number of topics.
+- Number of items.
+- Number of references.
+- Number of known servers.
+
+### Server Monitoring
+
+The application also allows users to check the availability of remote servers.
+
+This feature facilitates network monitoring and the identification of unavailable instances.
+
+### Synchronization Tracking
+
+The interface allows users to manually trigger synchronization operations and view the associated reports.
+
+An operation history makes it possible to track exchanges between different instances.
+
+This part of the project combines backend development with data visualization and monitoring skills.
+
+## 8. Reliability and Concurrent Access Management
+
+Storing data in JSON files requires certain precautions, particularly when multiple operations may access the same files.
+
+### Access Synchronization
+
+A locking mechanism was implemented to coordinate concurrent access.
+
+It helps reduce the risk of conflicts between multiple read or write operations.
+
+### Atomic Writes
+
+The application also uses an atomic file-writing mechanism for JSON files.
+
+The objective is to reduce the risk of data corruption if a write operation is interrupted.
+
+### Error Handling
+
+HTTP communications include exception handling and timeout management.
+
+These precautions help manage situations in which a remote server does not respond correctly.
+
+## 9. Testing and Validation
+
+An automated test suite was developed using `pytest`.
+
+The tests cover several aspects of the application's functionality:
+
+- Documentation resource management.
+- REST endpoint behavior.
+- Communication between instances.
+- The synchronization mechanism.
+- Reference merging.
+- Error handling.
+- Web interface functionalities.
+
+### Simulation of Multiple Servers
+
+The distributed system was tested by running multiple Pythonpedia instances on the same machine.
+
+This configuration makes it possible to simulate a network of independent servers.
+
+It facilitates the observation of HTTP exchanges and synchronization operations.
+
+The tests help verify that references are correctly retrieved and integrated into local data.
+
+## 10. Technical Environment
+
+| Technology | Purpose |
+|---|---|
+| Python | Development of business logic |
+| Flask | Web server and HTTP routes |
+| REST API | Communication between instances |
+| Requests | HTTP requests to remote servers |
+| JSON | Data storage and exchange |
+| HTML5 / CSS3 | User interface |
+| Jinja2 | Dynamic page generation |
+| pytest | Unit and integration testing |
+| Git / GitHub | Version control and code management |
+| Linux / Ubuntu | Development and server simulation |
+
+## 11. Results
+
+The project resulted in a functional web application for managing and sharing documentation resources between multiple independent Pythonpedia servers.
+
+The main achievements include:
+
+- A web application developed with Flask.
+- A REST API providing access to resources.
+- A hierarchical data organization.
+- A synchronization mechanism between servers.
+- Reference merging without duplicating existing URLs.
+- Progressive discovery of new servers.
+- A monitoring dashboard.
+- Network error handling.
+- File-writing protection mechanisms.
+- An automated test suite.
+
+Simulating multiple instances on the same machine made it possible to verify the communication and synchronization mechanisms.
+
+The project is accompanied by technical documentation and an illustrated presentation of its functionality.
+
+## 12. Skills Developed
+
+### Python and Web Development
+
+Designing a modular application, developing Flask routes, and manipulating JSON data.
+
+### REST APIs
+
+Defining HTTP endpoints and exchanging data between independent applications.
+
+### Distributed Systems
+
+Implementing a replication mechanism, synchronizing references, and discovering servers.
+
+### Data Management
+
+Structuring, storing, merging, and validating information.
+
+### Software Reliability
+
+HTTP error handling, access synchronization, atomic writes, and automated testing.
+
+### Interfaces and Visualization
+
+Developing a web interface and a dashboard displaying indicators related to the application's operation.
+
+## 13. Project Summary
+
+Pythonpedia allowed me to apply several concepts related to web development, data engineering, and distributed architectures.
+
+One of the main aspects of the project was designing a system in which several independent applications must communicate and keep their information up to date.
+
+Working on reference synchronization, network error handling, and file-writing protection also deepened my understanding of application reliability challenges.
+
+Finally, developing the dashboard provides an interesting connection between my skills in Python programming, data management, and visualization.
+
+## 14. Resources
+
+**Source Code:** [Pythonpedia — GitHub](https://github.com/jcgeorges/pythonpedia)
+
+**Technologies:** Python, Flask, REST API, Requests, JSON, HTML, CSS, Jinja2, pytest.
+
+**Environment:** Linux / Ubuntu.
+
+:::

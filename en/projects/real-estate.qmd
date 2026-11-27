@@ -1,0 +1,261 @@
+---
+title: "Real Estate Price Analysis and Modeling in the United States"
+description: "Econometric analysis and real estate price prediction using R: linear regression, PCR, PLS, Ridge, and Lasso."
+title-block-style: none
+categories:
+  - Data Science
+  - Statistics
+  - Machine Learning
+  - R
+toc: true
+---
+
+::: {.project-detail}
+
+[← Back to projects](../projects.qmd){.project-back}
+
+**UNIVERSITY PROJECT · DATA SCIENCE & ECONOMETRICS**
+
+# Real Estate Price Analysis and Modeling
+
+*Study of the determinants of real estate prices and comparison of several statistical regression methods.*
+
+**Technologies:** R · Statistics · Econometrics · Machine Learning
+
+**Methods:** OLS · PCR · PLS · Ridge · Lasso
+
+**Context:** University project completed in a team of two — University of Angers
+
+[View the code and report on GitHub ↗](https://github.com/jcgeorges/analyse-prix-immobilier){.project-button target="_blank"}
+
+## 1. Project Overview
+
+This project focuses on the analysis and prediction of real estate prices in Washington State, United States.
+
+The objective was to identify the characteristics influencing housing prices and compare different statistical and Machine Learning approaches to develop predictive models.
+
+The study is based on a dataset containing **4,600 observations and 18 variables**, including:
+
+- Housing prices.
+- Living area.
+- Number of bedrooms and bathrooms.
+- Year of construction and property condition.
+- Presence of a waterfront view.
+- Geographic location.
+
+The project combines **exploratory data analysis, econometric modeling, statistical diagnostics, and predictive model comparison**.
+
+## 2. Problem Statement and Objectives
+
+The price of a property depends on numerous physical and geographical characteristics.
+
+Although living area is an important factor, it is not sufficient to explain all observed price variations.
+
+The research question is therefore:
+
+**To what extent can housing characteristics explain and predict property prices, and which methods provide the best performance?**
+
+To address this question, several steps were carried out:
+
+- Explore and prepare the data.
+- Identify variables associated with housing prices.
+- Develop linear regression models.
+- Verify their main statistical assumptions.
+- Study PCR and PLS methods.
+- Compare the performance of OLS, Ridge, and Lasso models.
+
+## 3. Data Exploration and Preparation
+
+### Descriptive Analysis
+
+The initial exploration focused on the distribution of housing prices and the main characteristics of the properties.
+
+Some descriptive results are presented below:
+
+| Indicator | Value |
+|---|---:|
+| Initial number of observations | 4,600 |
+| Number of variables | 18 |
+| Average price | $551,963 |
+| Median price | $460,943 |
+| Average living area | 2,139 sq. ft. |
+
+The difference between the mean and median prices highlights a skewed distribution influenced by particularly expensive properties.
+
+### Data Preprocessing
+
+The dataset contains 49 observations with a price equal to zero.
+
+These observations must be taken into account during data preparation, particularly before applying any logarithmic transformation.
+
+To reduce the skewness of housing prices, the target variable was transformed as follows:
+
+$$
+Y_i = \log(Price_i)
+$$
+
+This transformation makes it possible to study relative price variations and reduce the influence of extreme values.
+
+### Correlation Analysis
+
+The study identified several positive relationships with the logarithm of housing prices:
+
+| Variable | Correlation |
+|---|---:|
+| Living area | 0.67 |
+| Number of bathrooms | 0.55 |
+| Number of bedrooms | 0.36 |
+
+Living area therefore appears to be one of the characteristics most strongly associated with housing prices.
+
+However, these relationships remain descriptive and do not, on their own, establish a causal effect.
+
+## 4. Econometric Modeling
+
+### Simple Linear Regression
+
+An initial model was estimated to study the relationship between living area and the logarithm of housing prices.
+
+$$
+\log(Price_i)
+=
+\beta_0
++
+\beta_1 Area_i
++
+\varepsilon_i
+$$
+
+The model achieved an adjusted coefficient of determination of approximately:
+
+$$
+R^2_{\text{adjusted}} = 0.4505
+$$
+
+Living area therefore explains approximately **45% of the variability in the logarithm of housing prices** in this model.
+
+### Multiple Linear Regression
+
+The model was then extended to include several additional characteristics:
+
+- Living area.
+- Number of bedrooms and bathrooms.
+- Number of floors.
+- Year of construction.
+- Property condition.
+- Waterfront view.
+- Geographic location.
+
+This approach makes it possible to study the associations between housing prices and each variable while accounting for the other characteristics included in the model.
+
+## 5. Statistical Diagnostics
+
+Statistical diagnostics were performed to assess the assumptions underlying the linear regression models.
+
+### Heteroscedasticity
+
+The Breusch–Pagan test produced the following result:
+
+$$
+BP = 132.7,
+\qquad
+p < 2.2 \times 10^{-16}
+$$
+
+The null hypothesis of homoscedasticity was therefore rejected for the model considered.
+
+According to this test, the variance of the errors is not constant, which calls for caution when applying classical statistical inference.
+
+### Multicollinearity
+
+Variance Inflation Factors (VIFs) were also examined.
+
+The observed indicators did not reveal any major multicollinearity issues among the main variables studied.
+
+These analyses help identify the limitations of OLS models before considering alternative approaches.
+
+## 6. Comparison of Predictive Methods
+
+To go beyond classical linear regression, several methods were investigated.
+
+| Method | Principle |
+|---|---|
+| **OLS** | Estimates coefficients by minimizing the sum of squared residuals |
+| **PCR** | Regression based on principal components |
+| **PLS** | Construction of components that take the target variable into account |
+| **Ridge** | L2 regularization to limit coefficient magnitudes |
+| **Lasso** | L1 regularization, which can also perform variable selection |
+
+### PCR and PLS
+
+These approaches make it possible to build models using synthetic components.
+
+PCR uses components derived from principal component analysis, whereas PLS also considers their relationship with the target variable.
+
+### Ridge and Lasso
+
+Ridge and Lasso introduce a penalty on the coefficients to control model complexity.
+
+Lasso also has the advantage of being able to set certain coefficients to zero, thereby performing automatic variable selection.
+
+### Evaluation
+
+The predictive comparison is based in particular on:
+
+- A training/test split.
+- Cross-validation to select certain parameters.
+- Calculation of the RMSE on the logarithm of housing prices.
+
+This approach makes it possible to evaluate models using data separate from those used for fitting.
+
+## 7. Results and Interpretation
+
+The study highlighted several key findings.
+
+**Importance of living area:** it shows a strong positive relationship with housing prices and represents a central explanatory variable.
+
+**Contribution of additional variables:** physical and geographical characteristics provide additional information that improves the specification of regression models.
+
+**Limitations of OLS:** statistical diagnostics notably reveal significant heteroscedasticity.
+
+**Benefits of regularization:** Ridge and Lasso help control model complexity and explore different predictive strategies.
+
+In the comparison performed, **Lasso provided the best trade-off in predictive performance among the models studied**, according to the report's conclusions.
+
+These results highlight the importance of combining statistical interpretation with predictive evaluation.
+
+## 8. Skills Applied
+
+This project allowed me to develop and apply several skills:
+
+- **Data Analysis:** exploration, cleaning, transformation, and visualization.
+- **Econometrics:** estimation and interpretation of regression models.
+- **Statistics:** hypothesis testing and model diagnostics.
+- **Machine Learning:** PCR, PLS, and regularization methods.
+- **Predictive Evaluation:** training/test split, cross-validation, and RMSE.
+- **R Programming:** development and automation of analyses.
+- **Collaborative Work:** conducting and documenting a statistical study in a team of two.
+
+## 9. Project Summary
+
+This project allowed me to apply a complete approach to statistical analysis and modeling.
+
+Studying OLS models strengthened my understanding of the relationships between variables and the importance of econometric diagnostics.
+
+Comparing these models with PCR, PLS, Ridge, and Lasso also helped me deepen my knowledge of prediction and regularization methods.
+
+This work demonstrates my ability to **explore data, develop multiple models, interpret their results, and compare their performance** in the context of a practical problem.
+
+## 10. Resources
+
+**Project:** Real Estate Price Analysis and Modeling in the United States.
+
+**Context:** University project — University of Angers.
+
+**Technologies:** R, Statistics, Econometrics, and Machine Learning.
+
+The GitHub repository contains the dataset, R code, scientific report, and experimental results.
+
+[View the project on GitHub ↗](https://github.com/jcgeorges/analyse-prix-immobilier){.project-button target="_blank"}
+
+:::

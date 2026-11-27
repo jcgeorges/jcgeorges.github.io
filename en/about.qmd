@@ -1,0 +1,507 @@
+---
+title: "About"
+description: "Discover my academic background, skills, and journey toward a career in Data Science."
+page-layout: full
+title-block-style: none
+toc: false
+---
+
+```{=html}
+<div class="about-page">
+
+  <section class="about-hero">
+    <div class="about-container">
+
+      <span class="about-label">
+        MY JOURNEY
+      </span>
+
+      <h1>About <span>me</span></h1>
+
+      <p class="about-lead">
+        As a second-year Master's student in Mathematics
+        and Applications, specializing in Data Science
+        at the University of Angers, I am building
+        my academic and professional path at the intersection
+        of applied mathematics, statistics,
+        programming, and artificial intelligence.
+      </p>
+
+      <p>
+        My education has provided me with a solid foundation
+        in mathematical modeling, which I have further developed
+        through data analysis, Machine Learning,
+        neural networks, and Python application development.
+      </p>
+
+      <p>
+        My professional goal is to pursue a career
+        as a Data Scientist or Data Analyst,
+        contributing to projects that combine
+        scientific rigor, programming,
+        and practical applications of data.
+      </p>
+
+      <div class="about-buttons">
+        <a href="projects.html" class="btn-main">
+          Explore my projects →
+        </a>
+
+        <a href="../documents/cv.pdf"
+           class="btn-outline"
+           target="_blank">
+          View my CV ↓
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="about-journey">
+
+    <div class="about-container">
+
+      <div class="section-heading">
+        <span class="section-label">EDUCATION</span>
+        <h2>My academic <span>background</span></h2>
+        <p>
+          A progression from engineering sciences
+          to applied mathematics,
+          statistics, and artificial intelligence.
+        </p>
+      </div>
+
+      <div class="about-timeline">
+
+        <!-- MASTER 2 -->
+
+        <article class="timeline-card">
+
+          <div class="timeline-date">2026 — 2027</div>
+
+          <div class="timeline-content">
+
+            <span class="timeline-badge">
+              IN PROGRESS · MASTER'S LEVEL
+            </span>
+
+            <h3>Master's Degree — Year 2, Data Science</h3>
+
+            <p class="timeline-school">
+              University of Angers · Angers, France
+            </p>
+
+            <p>
+              Advanced study of statistical learning
+              and artificial intelligence methods,
+              with particular emphasis on modeling,
+              high-dimensional data,
+              and computer systems.
+            </p>
+
+            <h4>Main courses</h4>
+
+            <div class="timeline-tags">
+              <span>High-Dimensional Statistics</span>
+              <span>Machine Learning</span>
+              <span>Time Series Analysis</span>
+              <span>Signal Processing</span>
+              <span>Computing for Big Data</span>
+              <span>Reinforcement Learning</span>
+              <span>Neural Networks</span>
+              <span>PyTorch</span>
+            </div>
+
+            <h4>Skills developed</h4>
+
+            <p>
+              Model development and evaluation,
+              complex data processing,
+              deep learning with PyTorch,
+              intelligent agent design,
+              and implementation of reinforcement
+              learning methods, particularly DQN.
+            </p>
+
+          </div>
+        </article>
+
+
+        <!-- MASTER 1 -->
+
+        <article class="timeline-card">
+
+          <div class="timeline-date">2025 — 2026</div>
+
+          <div class="timeline-content">
+
+            <span class="timeline-badge">
+              FIRST YEAR OF MASTER'S DEGREE
+            </span>
+
+            <h3>Master's Degree — Year 1, Data Science</h3>
+
+            <p class="timeline-school">
+              University of Angers · Angers, France
+            </p>
+
+            <p>
+              Acquisition of advanced methods
+              in statistics, optimization,
+              and Machine Learning, complemented
+              by extensive training in Python
+              and data processing.
+            </p>
+
+            <h4>Main courses</h4>
+
+            <div class="timeline-tags">
+              <span>Data Mining</span>
+              <span>Classification</span>
+              <span>Regression Models</span>
+              <span>Nonlinear Optimization</span>
+              <span>Statistics</span>
+              <span>Stochastic Modeling</span>
+              <span>Numerical Matrix Analysis</span>
+              <span>Python and OOP</span>
+              <span>CSV · JSON · XML</span>
+            </div>
+
+            <h4>Skills developed</h4>
+
+            <p>
+              Data analysis and modeling,
+              application of statistical
+              and classification methods,
+              Python development,
+              object-oriented programming,
+              data structuring,
+              and numerical problem-solving.
+            </p>
+
+          </div>
+        </article>
+
+
+        <!-- LICENCE 3 -->
+
+        <article class="timeline-card">
+
+          <div class="timeline-date">2024 — 2025</div>
+
+          <div class="timeline-content">
+
+            <span class="timeline-badge">
+              DEGREE COMPLETED · BACHELOR'S LEVEL
+            </span>
+
+            <h3>Bachelor's Degree — Year 3, Applied Mathematics</h3>
+
+            <p class="timeline-school">
+              University of Angers · Angers, France
+            </p>
+
+            <p>
+              Advanced study of applied mathematics
+              and introduction to statistical
+              and econometric methods used
+              to analyze data and investigate
+              quantitative phenomena.
+            </p>
+
+            <h4>Main courses</h4>
+
+            <div class="timeline-tags">
+              <span>Econometrics</span>
+              <span>Statistical Inference</span>
+              <span>Probability</span>
+              <span>Numerical Analysis</span>
+              <span>Statistical Software</span>
+              <span>R</span>
+              <span>Python</span>
+              <span>Differential Calculus</span>
+            </div>
+
+            <h4>Skills developed</h4>
+
+            <p>
+              Statistical estimation,
+              hypothesis testing,
+              econometric modeling,
+              quantitative analysis,
+              and use of programming tools
+              to solve mathematical problems.
+            </p>
+
+          </div>
+        </article>
+
+
+        <!-- LICENCE 2 -->
+
+        <article class="timeline-card">
+
+          <div class="timeline-date">2023 — 2024</div>
+
+          <div class="timeline-content">
+
+            <span class="timeline-badge">
+              SECOND YEAR OF BACHELOR'S DEGREE
+            </span>
+
+            <h3>Bachelor's Degree — Year 2, Applied Mathematics</h3>
+
+            <p class="timeline-school">
+              University of Angers · Angers, France
+            </p>
+
+            <p>
+              Consolidation of the mathematical
+              foundations required for studies
+              in statistics, computer science,
+              and modeling.
+            </p>
+
+            <h4>Main courses</h4>
+
+            <div class="timeline-tags">
+              <span>Linear Algebra</span>
+              <span>Diagonalization</span>
+              <span>Mathematical Analysis</span>
+              <span>Discrete Probability</span>
+              <span>Python Programming</span>
+              <span>Engineering Mathematics</span>
+              <span>Microeconomics</span>
+              <span>Macroeconomics</span>
+            </div>
+
+            <h4>Skills developed</h4>
+
+            <p>
+              Mathematical reasoning,
+              matrix manipulation,
+              analytical problem-solving,
+              probability,
+              and initial algorithmic
+              development with Python.
+            </p>
+
+          </div>
+        </article>
+
+
+        <!-- ENGINEERING PREPARATORY PROGRAM — MPCI -->
+
+        <article class="timeline-card">
+
+          <div class="timeline-date">2019 — 2023</div>
+
+          <div class="timeline-content">
+
+            <span class="timeline-badge">
+              INITIAL SCIENTIFIC EDUCATION
+            </span>
+
+            <h3>
+              Engineering Preparatory Program — MPCI
+            </h3>
+
+            <p class="timeline-school">
+              Faculty of Sciences — State University of Haiti
+              <br>
+              Port-au-Prince, Haiti
+            </p>
+
+            <!-- INTRODUCTION -->
+
+            <p>
+              My higher education journey began
+              at the Faculty of Sciences
+              of the State University of Haiti,
+              where I enrolled in an engineering
+              preparatory program.
+            </p>
+
+            <p>
+              This multidisciplinary program combined
+              mathematics, physics, chemistry,
+              algorithms, and engineering sciences.
+              It allowed me to build a scientific
+              foundation and develop an approach
+              to reasoning based on analysis
+              and problem-solving.
+            </p>
+
+            <!-- FIRST YEAR -->
+
+            <h4>
+              First Year — MPCI 1
+            </h4>
+
+            <p>
+              The first year focused on acquiring
+              fundamental scientific knowledge
+              and an initial introduction
+              to programming logic.
+            </p>
+
+            <div class="timeline-tags">
+              <span>Mathematical Analysis 1</span>
+              <span>Algebra 1</span>
+              <span>Geometry</span>
+              <span>Conceptual Physics</span>
+              <span>Chemistry 1</span>
+              <span>Technical Drawing 1</span>
+              <span>Algorithms</span>
+              <span>Programming Logic</span>
+              <span>French 1</span>
+            </div>
+
+            <!-- SECOND YEAR -->
+
+            <h4>
+              Second Year — MPCI 2
+            </h4>
+
+            <p>
+              The second year provided deeper
+              mathematical and scientific knowledge,
+              while introducing C programming
+              and more specialized courses
+              in physics and engineering sciences.
+            </p>
+
+            <div class="timeline-tags">
+              <span>Mathematical Analysis 2</span>
+              <span>Algebra 2</span>
+              <span>General Chemistry 2</span>
+              <span>Electromagnetism</span>
+              <span>Mechanics</span>
+              <span>Thermodynamics</span>
+              <span>Thermochemistry</span>
+              <span>C Programming</span>
+              <span>Technical Drawing 2</span>
+              <span>Chemistry Laboratory Work</span>
+              <span>French 2</span>
+            </div>
+
+            <!-- SKILLS -->
+
+            <h4>Skills developed</h4>
+
+            <p>
+              This program helped me develop
+              skills in mathematical reasoning,
+              scientific problem analysis,
+              algorithms, and structured programming.
+            </p>
+
+            <p>
+              Courses in physics and chemistry
+              also introduced me to the modeling
+              of scientific phenomena
+              and experimental methods.
+            </p>
+
+            <!-- ACADEMIC TRANSITION -->
+
+            <h4>Evolution of my academic path</h4>
+
+            <p>
+              After this program, I continued
+              my university studies in France,
+              entering the second year
+              of a Bachelor's degree in Applied Mathematics
+              at the University of Angers in 2023.
+            </p>
+
+            <p>
+              This transition allowed me to strengthen
+              my mathematical skills and progressively
+              focus them on statistics,
+              modeling, and data analysis,
+              before pursuing a Master's degree
+              in Data Science.
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="about-skills">
+
+    <div class="about-container">
+
+      <div class="section-heading">
+        <span class="section-label">SKILLS</span>
+
+        <h2>A <span>multidisciplinary</span> approach</h2>
+
+        <p>
+          My academic background combines
+          mathematical, statistical,
+          and computing skills,
+          applied in academic
+          and personal projects.
+        </p>
+      </div>
+
+      <div class="about-skill-grid">
+
+        <div class="about-skill-box">
+          <h3>Mathematics & Statistics</h3>
+          <p>
+            Probability, statistical inference,
+            regression, econometrics,
+            optimization, and time series.
+          </p>
+        </div>
+
+        <div class="about-skill-box">
+          <h3>Machine Learning & AI</h3>
+          <p>
+            Classification, supervised learning,
+            neural networks, PyTorch,
+            and reinforcement learning.
+          </p>
+        </div>
+
+        <div class="about-skill-box">
+          <h3>Programming & Data</h3>
+          <p>
+            Python, R, SQL, data processing,
+            Django, Flask, and PostgreSQL.
+          </p>
+        </div>
+
+        <div class="about-skill-box">
+          <h3>Business Intelligence</h3>
+          <p>
+            Power BI, Power Query, DAX,
+            KPI development,
+            and data visualization.
+          </p>
+        </div>
+
+      </div>
+
+      <p class="about-learning-note">
+        I am currently further developing
+        my skills in neural networks
+        and reinforcement learning
+        as part of my second year
+        of the Master's program.
+      </p>
+
+    </div>
+  </section>
+
+</div>
+```

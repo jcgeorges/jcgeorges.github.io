@@ -1,0 +1,142 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Racine du site, déterminée par Quarto
+  const offset =
+    document.querySelector('meta[name="quarto:offset"]')
+      ?.getAttribute("content") || "./";
+
+  const siteRoot = new URL(offset, window.location.href);
+
+  // Correspondance entre les pages françaises et anglaises
+  const pages = {
+
+    "index.html": "en/index.html",
+    "about.html": "en/about.html",
+    "projects.html": "en/projects.html",
+    "research.html": "en/research.html",
+    "cv.html": "en/cv.html",
+    "contact.html": "en/contact.html",
+
+    "projets/adventureworks.html":
+      "en/projects/adventureworks.html",
+
+    "projets/enron.html":
+      "en/projects/enron.html",
+
+    "projets/immobilier.html":
+      "en/projects/real-estate.html",
+
+    "projets/deepsea.html":
+      "en/projects/deepsea.html",
+
+    "projets/cocktail.html":
+      "en/projects/cocktail.html",
+
+    "projets/pythonpedia.html":
+      "en/projects/pythonpedia.html",
+
+    "recherche/adaptation-domaine.html":
+      "en/research/domain-adaptation.html",
+
+    "recherche/graphes-parcimonieux.html":
+      "en/research/sparse-graph-inference.html",
+
+    "recherche/fractales.html":
+      "en/research/fractals.html"
+  };
+
+  // Chemin de la page actuellement affichée
+  let currentPage = decodeURIComponent(
+    window.location.pathname.slice(siteRoot.pathname.length)
+  );
+
+  if (!currentPage) {
+    currentPage = "index.html";
+  }
+
+  const isEnglish = currentPage.startsWith("en/");
+
+  // Correspondance inverse : anglais vers français
+  const reversePages = Object.fromEntries(
+    Object.entries(pages).map(([fr, en]) => [en, fr])
+  );
+
+  const frenchPage = isEnglish
+    ? (reversePages[currentPage] || "index.html")
+    : currentPage;
+
+  const englishPage = pages[frenchPage] || "en/index.html";
+
+  // Textes de navigation
+  const menu = [
+    ["Accueil", "Home", "index.html"],
+    ["À propos", "About", "about.html"],
+    ["Projets", "Projects", "projects.html"],
+    ["Recherche", "Research", "research.html"],
+    ["CV", "CV", "cv.html"],
+    ["Contact", "Contact", "contact.html"]
+  ];
+
+  // Mise à jour des liens dans la barre de navigation
+  const navLinks = document.querySelectorAll(
+    "#quarto-header .navbar-nav a.nav-link"
+  );
+
+  navLinks.forEach(function (link) {
+
+    const text = link.textContent.trim();
+
+    // Sélecteur français
+    if (text === "FR") {
+
+      link.href = new URL(frenchPage, siteRoot).href;
+
+      link.classList.toggle("active", !isEnglish);
+
+      if (!isEnglish) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+
+      return;
+    }
+
+    // Sélecteur anglais
+    if (text === "EN") {
+
+      link.href = new URL(englishPage, siteRoot).href;
+
+      link.classList.toggle("active", isEnglish);
+
+      if (isEnglish) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+
+      return;
+    }
+
+    // Traduction et redirection des menus principaux
+    menu.forEach(function ([fr, en, file]) {
+
+      if (text === fr || text === en) {
+
+        link.textContent = isEnglish ? en : fr;
+
+        const target = isEnglish
+          ? "en/" + file
+          : file;
+
+        link.href = new URL(target, siteRoot).href;
+
+      }
+
+    });
+
+  });
+
+});
+</script>

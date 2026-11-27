@@ -1,0 +1,269 @@
+---
+title: "Bar à cocktails — Simulation asynchrone en Python"
+description: "Simulation d'un système de service avec plusieurs employés, programmation asynchrone, synchronisation des tâches et tests automatisés."
+title-block-style: none
+categories:
+  - Python
+  - Programmation asynchrone
+  - Développement logiciel
+toc: true
+---
+
+::: {.project-detail}
+
+[← Retour aux projets](../projects.qmd){.project-back}
+
+**PROJET UNIVERSITAIRE · PROGRAMMATION ASYNCHRONE**
+
+# Bar à cocktails
+
+*Simulation d'un système de service concurrent avec Python et asyncio.*
+
+**Technologies :** Python · asyncio · pytest · Git · GitHub
+
+**Type de projet :** Projet académique réalisé en binôme
+
+[Consulter le code sur GitHub ↗](https://github.com/jcgeorges/bar-a-cocktails){.project-button target="_blank"}
+
+## 1. Présentation du projet
+
+Ce projet consiste à développer une simulation informatique du fonctionnement d'un bar à cocktails dans lequel plusieurs employés interagissent pour prendre les commandes, préparer les boissons et les servir aux clients.
+
+L'objectif principal était de concevoir progressivement une application Python capable de gérer plusieurs activités simultanément, tout en garantissant une circulation cohérente des commandes entre les différents acteurs.
+
+La simulation repose sur trois types d'acteurs :
+
+- **Les clients**, qui transmettent leurs commandes.
+- **Les serveurs**, qui prennent les commandes et servent les cocktails.
+- **Le bariste**, qui prépare les boissons.
+
+Deux accessoires permettent de coordonner les activités :
+
+- **Le pic**, qui reçoit les commandes en attente de préparation.
+- **Le bar**, qui accueille les plateaux prêts à être servis.
+
+Le projet a évolué d'une première version séquentielle vers un système asynchrone intégrant plusieurs employés, des files d'attente et des mécanismes de synchronisation.
+
+## 2. Objectifs du projet
+
+Les objectifs étaient les suivants :
+
+- Modéliser le fonctionnement du bar avec la programmation orientée objet.
+- Simuler les différentes étapes du traitement d'une commande.
+- Organiser les échanges entre les employés.
+- Passer d'une exécution séquentielle à une exécution asynchrone.
+- Gérer plusieurs employés travaillant simultanément.
+- Garantir la cohérence des opérations sur les ressources partagées.
+- Développer des tests permettant de vérifier le fonctionnement de la simulation.
+
+## 3. Architecture et programmation orientée objet
+
+La première étape a consisté à concevoir une architecture reposant sur plusieurs classes Python.
+
+| Classe | Responsabilité |
+|---|---|
+| `Employé` | Regrouper les comportements communs aux employés |
+| `Serveur` | Prendre les commandes et servir les boissons |
+| `Bariste` | Préparer les cocktails |
+| `Accessoire` | Représenter les ressources utilisées dans le bar |
+| `Pic` | Stocker les commandes en attente |
+| `Bar` | Recevoir les commandes préparées |
+| `Logable` | Assurer la journalisation des événements |
+
+L'utilisation de l'héritage a permis de factoriser les comportements communs et de limiter les répétitions dans le code.
+
+J'ai également participé à la gestion des interactions entre les différents objets et à la lecture des commandes depuis des fichiers contenant des informations de temporisation.
+
+Cette organisation facilite la séparation des responsabilités et l'évolution du programme.
+
+## 4. Gestion des événements et journalisation
+
+Un système de journalisation a été mis en place à l'aide d'une classe `Logable`.
+
+Chaque employé et accessoire peut produire des messages décrivant ses actions pendant l'exécution.
+
+Ces messages sont associés au nom de chaque instance, ce qui facilite l'identification des acteurs responsables des événements.
+
+L'affichage des messages peut être activé ou désactivé individuellement à l'aide du paramètre `verbose`.
+
+Les journaux sont enregistrés dans :
+
+```text
+/tmp/borabora.log
+```
+
+Ce mécanisme permet de suivre le déroulement d'une simulation, de vérifier l'ordre des opérations et d'identifier les comportements inattendus.
+
+## 5. Passage à la programmation asynchrone
+
+L'une des principales évolutions du projet a consisté à transformer la simulation séquentielle initiale en un système asynchrone utilisant la bibliothèque Python `asyncio`.
+
+### 5.1. Transformation des activités en coroutines
+
+Les activités des employés ont été adaptées pour fonctionner sous forme de coroutines.
+
+Ces coroutines permettent à plusieurs tâches de progresser de manière coopérative au sein d'une même boucle d'événements.
+
+L'utilisation d'`asyncio.sleep()` permet notamment de simuler les temps nécessaires à la préparation et au service des cocktails sans bloquer l'ensemble de l'application.
+
+### 5.2. Gestion des files d'attente
+
+Les listes initialement utilisées pour échanger les commandes ont été remplacées par des objets `asyncio.Queue`.
+
+Ces files permettent de gérer les commandes en attente et les plateaux préparés.
+
+Lorsqu'une file est vide, une coroutine peut attendre qu'un nouvel élément soit disponible, sans empêcher les autres tâches de poursuivre leur exécution.
+
+Cette approche facilite la coordination des différents acteurs.
+
+### 5.3. Coordination des tâches
+
+Les différentes activités sont exécutées dans la boucle d'événements, notamment à l'aide d'`asyncio.gather()`.
+
+Cette organisation permet de simuler plusieurs employés dont les activités se déroulent de façon concurrente.
+
+La programmation asynchrone ne signifie pas nécessairement que les opérations s'exécutent sur plusieurs processeurs : les coroutines coopèrent en cédant le contrôle à certains moments de leur exécution.
+
+## 6. Synchronisation des ressources partagées
+
+La gestion de la concurrence a constitué une difficulté importante du projet.
+
+Lors des premiers essais, nous avons observé qu'Alice, l'une des serveuses, pouvait commencer à servir un plateau, interrompre cette activité pour prendre une nouvelle commande, puis revenir terminer le service.
+
+Ce comportement n'était pas conforme au fonctionnement attendu.
+
+### Identification du problème
+
+L'analyse des journaux d'exécution a permis de comprendre que les deux coroutines associées à Alice pouvaient progresser alternativement sans mécanisme de synchronisation.
+
+### Solution mise en œuvre
+
+Nous avons introduit un verrou asynchrone avec `asyncio.Lock()`.
+
+Le verrou est partagé entre les activités de prise de commande et de service d'un même employé.
+
+Il permet de garantir qu'une activité incompatible avec une opération en cours ne puisse pas commencer avant sa fin.
+
+Cette correction assure un déroulement cohérent des opérations tout en permettant aux autres employés de poursuivre leurs activités.
+
+### Enseignements
+
+Cette difficulté a permis d'approfondir plusieurs notions :
+
+- La différence entre programmation séquentielle et asynchrone.
+- La coopération entre coroutines.
+- Les problèmes liés aux opérations concurrentes.
+- Le rôle des verrous dans la synchronisation.
+- L'intérêt de la journalisation pour diagnostiquer des anomalies.
+
+## 7. Extensions fonctionnelles
+
+Le projet a ensuite été enrichi avec trois extensions développées en binôme.
+
+### Extension 1 — Ajout d'un deuxième serveur
+
+Un deuxième serveur, Charlie, a été intégré à la simulation.
+
+Il partage les ressources du bar avec Alice.
+
+Cette extension permet d'étudier le fonctionnement d'un système dans lequel plusieurs serveurs accèdent aux mêmes files de commandes et de plateaux.
+
+### Extension 2 — Productivité des employés
+
+Un paramètre de productivité a été introduit afin de définir des délais de travail propres à chaque employé.
+
+Cette fonctionnalité permet de simuler des comportements différents selon les employés.
+
+### Extension 3 — Participation du bariste au service
+
+Le comportement du bariste Bob a été étendu.
+
+Lorsque le pic est vide, Bob peut participer directement au service de certaines commandes sans passer par le circuit habituel des post-it.
+
+Cette extension introduit davantage de flexibilité dans la répartition des tâches.
+
+Les différentes versions ont été organisées séparément dans le dépôt GitHub afin de conserver une progression lisible.
+
+## 8. Tests et validation
+
+Une suite de tests automatisés a été développée avec `pytest`.
+
+Les vérifications concernent notamment :
+
+- Le fonctionnement des accessoires.
+- La circulation des commandes.
+- La lecture des fichiers d'entrée.
+- Le comportement des coroutines.
+- La synchronisation des activités.
+- Les trois extensions fonctionnelles.
+
+Deux fichiers ont été utilisés pour les scénarios de validation :
+
+| Fichier | Nombre de cocktails |
+|---|---:|
+| `lundi.txt` | 4 |
+| `mardi.txt` | 16 |
+
+Lors de la vérification de la troisième partie du projet, **les huit tests automatisés ont réussi**.
+
+Les trois extensions ont également traité les commandes sans perte de cocktail observée dans les scénarios examinés.
+
+Ces résultats valident les comportements testés, sans constituer une garantie d'absence de défaut dans tous les scénarios possibles.
+
+## 9. Résultats obtenus
+
+Le projet a permis de développer une simulation Python évoluant progressivement d'un fonctionnement séquentiel vers une architecture asynchrone.
+
+Les principales réalisations comprennent :
+
+- Une modélisation orientée objet des acteurs et des accessoires.
+- Un système de journalisation des événements.
+- Une gestion asynchrone des commandes avec `asyncio.Queue`.
+- Une coordination des activités avec des coroutines.
+- Une synchronisation des opérations avec `asyncio.Lock`.
+- L'intégration d'un deuxième serveur.
+- La prise en compte de la productivité des employés.
+- Une extension du rôle du bariste.
+- Une suite de tests automatisés.
+
+## 10. Compétences développées
+
+**Programmation Python**
+
+Conception de classes, utilisation de l'héritage, manipulation de fichiers et organisation du code.
+
+**Programmation asynchrone**
+
+Utilisation de `asyncio`, des coroutines, de la boucle d'événements et des mécanismes d'attente.
+
+**Gestion de la concurrence**
+
+Coordination des tâches, utilisation des files asynchrones et synchronisation avec des verrous.
+
+**Tests et débogage**
+
+Écriture de tests avec `pytest`, analyse des journaux et correction de problèmes de synchronisation.
+
+**Développement collaboratif**
+
+Organisation du travail en binôme, documentation et suivi du code avec Git et GitHub.
+
+## 11. Bilan du projet
+
+Ce projet m'a permis de mieux comprendre le fonctionnement des systèmes asynchrones en Python et les difficultés associées à la coordination de plusieurs activités.
+
+La résolution du problème de synchronisation rencontré lors du service des cocktails a été particulièrement formatrice.
+
+Elle a montré l'importance de concevoir des mécanismes de coordination adaptés et de s'appuyer sur des tests et des journaux pour vérifier le comportement d'une application.
+
+Ce travail constitue également une expérience concrète en conception logicielle, en structuration de code et en développement collaboratif.
+
+## 12. Ressources
+
+**Dépôt GitHub :** [Bar à cocktails — Code source](https://github.com/jcgeorges/bar-a-cocktails)
+
+**Technologies :** Python, asyncio, pytest, Git, GitHub.
+
+**Cadre :** Projet académique réalisé en binôme.
+
+:::

@@ -1,0 +1,269 @@
+---
+title: "Cocktail Bar — Asynchronous Simulation in Python"
+description: "Simulation of a service system with multiple employees, asynchronous programming, task synchronization, and automated testing."
+title-block-style: none
+categories:
+  - Python
+  - Asynchronous Programming
+  - Software Development
+toc: true
+---
+
+::: {.project-detail}
+
+[← Back to projects](../projects.qmd){.project-back}
+
+**UNIVERSITY PROJECT · ASYNCHRONOUS PROGRAMMING**
+
+# Cocktail Bar
+
+*Simulation of a concurrent service system using Python and asyncio.*
+
+**Technologies:** Python · asyncio · pytest · Git · GitHub
+
+**Project type:** Academic project completed in a team of two
+
+[View the code on GitHub ↗](https://github.com/jcgeorges/bar-a-cocktails){.project-button target="_blank"}
+
+## 1. Project Overview
+
+This project involves developing a computer simulation of a cocktail bar in which several employees interact to take orders, prepare drinks, and serve customers.
+
+The main objective was to progressively design a Python application capable of managing several activities simultaneously while ensuring a consistent flow of orders between the different participants.
+
+The simulation is based on three types of participants:
+
+- **Customers**, who place their orders.
+- **Waiters**, who take orders and serve cocktails.
+- **The bartender**, who prepares the drinks.
+
+Two accessories are used to coordinate activities:
+
+- **The order spike**, which holds orders waiting to be prepared.
+- **The bar counter**, which holds trays ready to be served.
+
+The project evolved from an initial sequential version into an asynchronous system integrating multiple employees, queues, and synchronization mechanisms.
+
+## 2. Project Objectives
+
+The objectives were:
+
+- Model the operation of the bar using object-oriented programming.
+- Simulate the different stages of order processing.
+- Organize interactions between employees.
+- Move from sequential execution to asynchronous execution.
+- Manage multiple employees working simultaneously.
+- Ensure consistency when accessing shared resources.
+- Develop tests to verify the simulation's behavior.
+
+## 3. Architecture and Object-Oriented Programming
+
+The first stage involved designing an architecture based on several Python classes.
+
+| Class | Responsibility |
+|---|---|
+| `Employé` | Group common employee behaviors |
+| `Serveur` | Take orders and serve drinks |
+| `Bariste` | Prepare cocktails |
+| `Accessoire` | Represent resources used in the bar |
+| `Pic` | Store pending orders |
+| `Bar` | Receive prepared orders |
+| `Logable` | Handle event logging |
+
+The use of inheritance made it possible to reuse common behaviors and reduce code duplication.
+
+I also contributed to managing interactions between the different objects and reading orders from files containing timing information.
+
+This organization facilitates separation of responsibilities and future development of the program.
+
+## 4. Event Management and Logging
+
+A logging system was implemented using a `Logable` class.
+
+Each employee and accessory can generate messages describing its actions during execution.
+
+These messages are associated with the name of each instance, making it easier to identify the participants responsible for specific events.
+
+Message output can be enabled or disabled individually using the `verbose` parameter.
+
+Logs are stored in:
+
+```text
+/tmp/borabora.log
+```
+
+This mechanism makes it possible to monitor the execution of a simulation, verify the order of operations, and identify unexpected behaviors.
+
+## 5. Transition to Asynchronous Programming
+
+One of the main developments in the project involved transforming the initial sequential simulation into an asynchronous system using Python's `asyncio` library.
+
+### 5.1. Converting Activities into Coroutines
+
+Employee activities were adapted to operate as coroutines.
+
+These coroutines allow multiple tasks to make progress cooperatively within the same event loop.
+
+Using `asyncio.sleep()` makes it possible to simulate the time required to prepare and serve cocktails without blocking the entire application.
+
+### 5.2. Queue Management
+
+The lists initially used to exchange orders were replaced with `asyncio.Queue` objects.
+
+These queues manage pending orders and prepared trays.
+
+When a queue is empty, a coroutine can wait for a new item to become available without preventing other tasks from continuing their execution.
+
+This approach facilitates coordination between the different participants.
+
+### 5.3. Task Coordination
+
+The different activities are executed within the event loop, particularly using `asyncio.gather()`.
+
+This organization makes it possible to simulate multiple employees whose activities run concurrently.
+
+Asynchronous programming does not necessarily mean that operations execute on multiple processors: coroutines cooperate by yielding control at specific points during execution.
+
+## 6. Synchronization of Shared Resources
+
+Managing concurrency was an important challenge in the project.
+
+During the initial tests, we observed that Alice, one of the waitresses, could begin serving a tray, interrupt that activity to take a new order, and then return to finish serving.
+
+This behavior did not match the expected operation of the system.
+
+### Identifying the Problem
+
+Analyzing the execution logs revealed that Alice's two coroutines could progress alternately without any synchronization mechanism.
+
+### Implemented Solution
+
+We introduced an asynchronous lock using `asyncio.Lock()`.
+
+The lock is shared between the order-taking and serving activities of the same employee.
+
+It ensures that an activity incompatible with an ongoing operation cannot begin until that operation has finished.
+
+This correction ensures consistent execution of operations while allowing other employees to continue their activities.
+
+### Lessons Learned
+
+This challenge helped deepen my understanding of several concepts:
+
+- The difference between sequential and asynchronous programming.
+- Cooperation between coroutines.
+- Problems associated with concurrent operations.
+- The role of locks in synchronization.
+- The importance of logging for diagnosing unexpected behavior.
+
+## 7. Functional Extensions
+
+The project was subsequently enhanced with three extensions developed in a team of two.
+
+### Extension 1 — Adding a Second Waiter
+
+A second waiter, Charlie, was added to the simulation.
+
+He shares the bar's resources with Alice.
+
+This extension makes it possible to study a system in which multiple waiters access the same order and tray queues.
+
+### Extension 2 — Employee Productivity
+
+A productivity parameter was introduced to define individual working times for each employee.
+
+This feature makes it possible to simulate different behaviors depending on the employee.
+
+### Extension 3 — Bartender Participation in Serving
+
+The behavior of Bob, the bartender, was extended.
+
+When the order spike is empty, Bob can directly participate in serving certain orders without following the usual sticky-note workflow.
+
+This extension introduces greater flexibility in task allocation.
+
+The different versions were organized separately in the GitHub repository to preserve a clear development progression.
+
+## 8. Testing and Validation
+
+An automated test suite was developed using `pytest`.
+
+The tests cover:
+
+- The operation of accessories.
+- The flow of orders.
+- Reading input files.
+- Coroutine behavior.
+- Activity synchronization.
+- The three functional extensions.
+
+Two files were used for validation scenarios:
+
+| File | Number of cocktails |
+|---|---:|
+| `lundi.txt` | 4 |
+| `mardi.txt` | 16 |
+
+During validation of the third part of the project, **all eight automated tests passed**.
+
+The three extensions also processed orders without any observed cocktail loss in the scenarios examined.
+
+These results validate the tested behaviors but do not guarantee the absence of defects in every possible scenario.
+
+## 9. Results
+
+The project resulted in a Python simulation that progressively evolved from sequential operation to an asynchronous architecture.
+
+The main achievements include:
+
+- Object-oriented modeling of participants and accessories.
+- An event logging system.
+- Asynchronous order management using `asyncio.Queue`.
+- Activity coordination using coroutines.
+- Operation synchronization using `asyncio.Lock`.
+- Integration of a second waiter.
+- Consideration of employee productivity.
+- Extension of the bartender's role.
+- An automated test suite.
+
+## 10. Skills Developed
+
+**Python Programming**
+
+Class design, inheritance, file manipulation, and code organization.
+
+**Asynchronous Programming**
+
+Use of `asyncio`, coroutines, the event loop, and asynchronous waiting mechanisms.
+
+**Concurrency Management**
+
+Task coordination, asynchronous queues, and synchronization using locks.
+
+**Testing and Debugging**
+
+Writing tests with `pytest`, analyzing logs, and resolving synchronization issues.
+
+**Collaborative Development**
+
+Organizing work in a team of two, documentation, and code version control using Git and GitHub.
+
+## 11. Project Summary
+
+This project allowed me to gain a deeper understanding of asynchronous systems in Python and the challenges associated with coordinating multiple activities.
+
+Resolving the synchronization issue encountered during cocktail service was particularly valuable.
+
+It demonstrated the importance of designing appropriate coordination mechanisms and relying on tests and logs to verify an application's behavior.
+
+This project also provided practical experience in software design, code organization, and collaborative development.
+
+## 12. Resources
+
+**GitHub repository:** [Cocktail Bar — Source Code](https://github.com/jcgeorges/bar-a-cocktails)
+
+**Technologies:** Python, asyncio, pytest, Git, GitHub.
+
+**Context:** Academic project completed in a team of two.
+
+:::

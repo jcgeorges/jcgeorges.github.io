@@ -1,0 +1,270 @@
+---
+title: "AdventureWorks Sales — Analyse des performances commerciales"
+description: "Analyse des données commerciales d'AdventureWorks avec Power BI, Power Query et DAX pour le suivi des ventes et des remises."
+title-block-style: none
+categories:
+  - Business Intelligence
+  - Data Analytics
+  - Power BI
+toc: true
+---
+
+::: {.project-detail}
+
+[← Retour aux projets](../projects.qmd){.project-back}
+
+**PROJET DATA ANALYTICS · BUSINESS INTELLIGENCE**
+
+# AdventureWorks Sales
+
+*Analyse des performances commerciales et conception d'un tableau de bord interactif avec Power BI.*
+
+**Technologies :** Power BI · Power Query · DAX · Modélisation de données
+
+**Domaines :** Business Intelligence · Data Analytics · Visualisation de données
+
+**Type :** Projet d'analyse de données
+
+[Consulter le tableau de bord sur GitHub ↗](https://github.com/jcgeorges/adventureworks-sales-powerbi){.project-button target="_blank"}
+
+## 1. Présentation du projet
+
+AdventureWorks Sales est un projet d'analyse de données commerciales réalisé avec Microsoft Power BI.
+
+Il s'appuie sur les données de l'entreprise fictive AdventureWorks, utilisées pour étudier les performances commerciales et développer des outils d'aide à la décision.
+
+L'objectif principal est de transformer des données de ventes en informations exploitables afin de mieux comprendre l'activité commerciale.
+
+Le projet couvre plusieurs étapes d'un processus de Business Intelligence : exploration des données, préparation, modélisation, création d'indicateurs et conception de visualisations.
+
+Une attention particulière a été portée au chiffre d'affaires et à l'analyse des remises commerciales.
+
+
+
+## 2. Problématique et objectifs
+
+L'analyse des performances commerciales nécessite de disposer d'indicateurs fiables et facilement interprétables.
+
+Les données transactionnelles contiennent de nombreuses informations, mais leur exploitation directe ne permet pas toujours d'identifier rapidement les tendances et les principaux facteurs de performance.
+
+Le projet vise donc à répondre à plusieurs questions :
+
+- Quel est le chiffre d'affaires généré par l'activité commerciale ?
+- Quel serait le chiffre d'affaires théorique en l'absence de remises ?
+- Quel est le montant des remises accordées ?
+- Quelle proportion du chiffre d'affaires théorique représentent ces remises ?
+- Comment présenter ces informations dans un tableau de bord compréhensible ?
+
+Les objectifs techniques sont les suivants :
+
+- Explorer les données et identifier les variables utiles.
+- Préparer les données pour leur analyse.
+- Construire un modèle permettant de calculer les indicateurs.
+- Développer des mesures avec DAX.
+- Concevoir des visualisations adaptées aux besoins d'analyse.
+- Faciliter l'exploration interactive des performances.
+
+## 3. Exploration et préparation des données
+
+La première étape a consisté à examiner les données disponibles afin de comprendre leur structure et leur signification.
+
+Ce travail permet notamment d'identifier les informations nécessaires au calcul des indicateurs commerciaux.
+
+### Compréhension des données
+
+L'exploration porte sur les informations associées aux ventes, aux prix et aux remises.
+
+Elle permet de distinguer les variables directement présentes dans les données des indicateurs qui doivent être calculés.
+
+### Préparation avec Power Query
+
+Power Query est utilisé dans le processus de préparation des données avant leur exploitation dans Power BI.
+
+Cette étape vise à obtenir des données cohérentes et adaptées aux analyses.
+
+### Vérification de la cohérence
+
+Une attention particulière est portée à la signification des champs commerciaux.
+
+Par exemple, un taux de remise nul ne signifie pas nécessairement une anomalie : il peut simplement correspondre à une vente réalisée sans remise.
+
+Cette distinction est importante pour éviter les erreurs d'interprétation.
+
+## 4. Modélisation des données
+
+La modélisation constitue une étape importante dans la conception d'un rapport Power BI.
+
+Elle permet d'organiser les informations et de définir les relations nécessaires à leur exploitation.
+
+L'objectif est de disposer d'un modèle facilitant :
+
+- Le calcul des indicateurs.
+- L'utilisation de filtres.
+- L'exploration des données.
+- La cohérence des résultats affichés.
+
+La compréhension de la structure des données est également essentielle pour éviter les erreurs lors de la création des mesures DAX.
+
+## 5. Construction des indicateurs avec DAX
+
+Une partie importante du projet concerne la création d'indicateurs permettant de mesurer les performances commerciales.
+
+### 5.1. Chiffre d'affaires total
+
+Le chiffre d'affaires total représente le montant des ventes réalisées.
+
+Il constitue l'un des principaux indicateurs de performance commerciale.
+
+### 5.2. Chiffre d'affaires théorique sans remise
+
+Cet indicateur correspond au montant qui aurait été obtenu si les ventes avaient été réalisées sans réduction de prix.
+
+Il permet de mesurer l'effet global des remises sur les revenus.
+
+### 5.3. Montant des remises effectives
+
+Le montant des remises est calculé à partir de la différence entre le chiffre d'affaires théorique et le chiffre d'affaires effectivement réalisé.
+
+$$
+\text{Remises}
+=
+\text{CA théorique}
+-
+\text{CA réel}
+$$
+
+### 5.4. Taux de remise global
+
+Le taux de remise global permet de rapporter le montant total des remises au chiffre d'affaires théorique.
+
+$$
+\text{Taux de remise}
+=
+\frac{\text{Remises effectives}}
+{\text{CA théorique sans remise}}
+\times 100
+$$
+
+Cet indicateur facilite l'évaluation du poids des remises dans l'activité commerciale.
+
+## 6. Résultats de l'analyse
+
+Les calculs réalisés dans Power BI ont permis d'obtenir les résultats suivants :
+
+| Indicateur | Valeur |
+|---|---:|
+| Chiffre d'affaires total | 109 809 274,20 € |
+| Chiffre d'affaires théorique sans remise | 110 336 782,09 € |
+| Montant des remises effectives | 527 507,89 € |
+| Taux de remise global | 0,48 % |
+
+### Interprétation
+
+Le chiffre d'affaires réalisé s'élève à environ 109,81 millions d'euros.
+
+En l'absence de remises, le chiffre d'affaires théorique aurait atteint environ 110,34 millions d'euros.
+
+La différence entre ces deux montants représente environ 527 508 euros.
+
+Le taux de remise global obtenu est de 0,48 %.
+
+Cela signifie que les remises représentent une faible proportion du chiffre d'affaires théorique sur les données analysées.
+
+Ces résultats fournissent une première lecture de l'impact financier global des remises commerciales.
+
+Ils ne permettent toutefois pas, à eux seuls, de déterminer si la politique de remise est optimale.
+
+## 7. Conception du tableau de bord
+
+L'objectif de la phase de visualisation est de transformer les indicateurs calculés en informations rapidement accessibles.
+
+Le tableau de bord Power BI doit faciliter le suivi des performances et l'exploration des données.
+
+### Principes de conception
+
+Plusieurs principes guident l'organisation des visualisations :
+
+- Mettre en évidence les principaux indicateurs.
+- Utiliser des graphiques adaptés aux données.
+- Faciliter les comparaisons.
+- Conserver une présentation claire et lisible.
+- Permettre une exploration interactive.
+
+### Indicateurs à mettre en valeur
+
+Les principaux indicateurs commerciaux comprennent :
+
+- Le chiffre d'affaires total.
+- Le chiffre d'affaires théorique.
+- Le montant des remises.
+- Le taux de remise global.
+
+Les visualisations complémentaires permettront d'approfondir l'analyse selon les dimensions disponibles dans le modèle.
+
+*Les captures d'écran du tableau de bord seront intégrées dans une prochaine étape.*
+
+## 8. Difficultés techniques et points d'attention
+
+Le travail avec Power BI nécessite de bien comprendre la différence entre les colonnes calculées et les mesures.
+
+### Contexte d'évaluation DAX
+
+Lors de la création de certaines mesures, une difficulté peut apparaître lorsqu'une formule fait directement référence à une colonne contenant plusieurs valeurs.
+
+Power BI peut alors indiquer qu'il est impossible de déterminer une valeur unique pour cette colonne.
+
+La résolution de ce type de problème nécessite de comprendre le contexte d'évaluation de DAX et de choisir une expression adaptée au résultat recherché.
+
+### Interprétation des valeurs nulles
+
+L'analyse des remises a également nécessité de distinguer les valeurs nulles correspondant à des ventes sans remise des éventuelles anomalies de données.
+
+Ce travail est important pour interpréter correctement les indicateurs.
+
+## 9. Compétences mobilisées
+
+### Business Intelligence
+
+Compréhension des besoins d'analyse et construction d'indicateurs de performance.
+
+### Power BI
+
+Exploitation de données commerciales et conception de rapports interactifs.
+
+### Power Query
+
+Préparation et structuration des données avant leur analyse.
+
+### DAX
+
+Création de mesures, calcul d'indicateurs et compréhension des contextes d'évaluation.
+
+### Analyse de données
+
+Exploration, comparaison et interprétation des indicateurs commerciaux.
+
+### Visualisation
+
+Sélection et organisation de graphiques pour faciliter la compréhension des résultats.
+
+## 10. Bilan du projet
+
+AdventureWorks Sales m'a permis d'approfondir les différentes étapes d'un projet de Business Intelligence.
+
+Au-delà de la création de visualisations, ce travail met en évidence l'importance de la compréhension des données, de la définition des indicateurs et de la validation des calculs.
+
+L'analyse des remises illustre notamment la manière dont plusieurs mesures peuvent être combinées pour obtenir une information commerciale pertinente.
+
+Ce projet constitue une application concrète de mes compétences en Data Analytics et en visualisation de données.
+
+## 11. Ressources
+
+[Consulter le tableau de bord sur GitHub ↗](https://github.com/jcgeorges/adventureworks-sales-powerbi){.project-button target="_blank"}
+
+**Environnement :** Microsoft Power BI.
+
+**Technologies :** Power Query, DAX, modélisation de données.
+
+**Données :** Jeu de données commercial AdventureWorks.
+
+:::

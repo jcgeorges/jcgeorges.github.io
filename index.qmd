@@ -1,0 +1,477 @@
+---
+title: "Accueil"
+page-layout: full
+toc: false
+---
+
+```{=html}
+<div class="portfolio-home">
+
+  <!-- ========================================= -->
+  <!-- SECTION PRINCIPALE -->
+  <!-- ========================================= -->
+
+  <section class="home-hero">
+
+    <div class="hero-content">
+
+      <span class="hero-label">
+        PORTFOLIO · DATA SCIENCE & INTELLIGENCE ARTIFICIELLE
+      </span>
+
+      <p class="hero-greeting">Bonjour, je suis</p>
+
+      <h1>
+        Jean <span class="gradient-text">Georges</span>
+      </h1>
+
+      <h2>
+        Data Science · Machine Learning · Data Analytics
+      </h2>
+
+      <p class="hero-description">
+        Étudiant en Master 2 Data Science à l'Université d'Angers,
+        je m'intéresse à l'analyse et à la valorisation des données,
+        à la modélisation statistique et à l'intelligence artificielle.
+      </p>
+
+      <p class="hero-description">
+        À travers mes projets, je développe des compétences
+        allant de la préparation des données à leur modélisation
+        et leur visualisation, en mobilisant notamment
+        Python, R, SQL, Power BI et les technologies Big Data.
+      </p>
+
+      <!-- RECHERCHE DE STAGE -->
+
+      <div class="internship-banner">
+
+        <span class="internship-status">
+          ● À LA RECHERCHE D'UN STAGE
+        </span>
+
+        <h3>
+          Stage Data Science / Data Analytics
+        </h3>
+
+        <p>
+          <strong>Durée :</strong> 4 à 6 mois
+          &nbsp; · &nbsp;
+          <strong>Disponibilité :</strong> Mars 2027
+        </p>
+
+        <p>
+          <strong>Mobilité :</strong>
+          Toute la France, y compris la région parisienne.
+        </p>
+
+      </div>
+
+      <!-- BOUTONS PRINCIPAUX -->
+
+      <div class="hero-buttons">
+
+        <a href="projects.html" class="btn-main">
+          Découvrir mes projets →
+        </a>
+
+        <a href="documents/cv.pdf"
+           class="btn-outline"
+           target="_blank">
+          Télécharger mon CV ↓
+        </a>
+
+        <a href="contact.html" class="btn-outline">
+          Me contacter
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- ILLUSTRATION CSS -->
+    <!-- ========================================= -->
+
+    <div class="hero-visual">
+
+      <div class="visual-circle">
+
+        <div class="visual-center">
+          <span class="visual-icon">AI</span>
+          <span>Data Science</span>
+        </div>
+
+        <div class="floating-card card-python">
+          Python
+        </div>
+
+        <div class="floating-card card-ml">
+          Machine Learning
+        </div>
+
+        <div class="floating-card card-rl">
+          Reinforcement Learning
+        </div>
+
+        <div class="floating-card card-sql">
+          SQL
+        </div>
+
+        <div class="floating-card card-bi">
+          Power BI
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================= -->
+  <!-- SECTION COMPÉTENCES -->
+  <!-- ========================================= -->
+
+  <section class="skills-section">
+
+    <div class="section-heading">
+
+      <span class="section-label">
+        COMPÉTENCES TECHNIQUES
+      </span>
+
+      <h2>
+        Mes domaines de <span>compétences</span>
+      </h2>
+
+      <p>
+        Une approche multidisciplinaire associant
+        statistiques, programmation, Machine Learning,
+        visualisation et traitement de données à grande échelle.
+      </p>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+
+      <!-- PROGRAMMATION & DATA -->
+
+      <div class="skill-card">
+
+        <div class="skill-icon">⌘</div>
+
+        <h3>Programmation & Data</h3>
+
+        <p>
+          Manipulation, préparation et exploitation
+          de données structurées et non structurées.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>R</span>
+          <span>SQL</span>
+          <span>Pandas</span>
+          <span>PostgreSQL</span>
+        </div>
+
+      </div>
+
+
+      <!-- MACHINE LEARNING & STATISTIQUES -->
+
+      <div class="skill-card">
+
+        <div class="skill-icon">◈</div>
+
+        <h3>Machine Learning & Statistiques</h3>
+
+        <p>
+          Modélisation prédictive, analyse statistique,
+          apprentissage supervisé et évaluation de modèles.
+        </p>
+
+        <div class="skill-tags">
+          <span>Scikit-learn</span>
+          <span>Régression</span>
+          <span>Classification</span>
+          <span>ACP</span>
+          <span>Séries temporelles</span>
+          <span>Économétrie</span>
+        </div>
+
+      </div>
+
+
+      <!-- DEEP LEARNING & IA -->
+
+      <div class="skill-card">
+
+        <div class="skill-icon">◎</div>
+
+        <h3>Deep Learning & IA</h3>
+
+        <p>
+          Expérimentation de réseaux de neurones
+          et étude des méthodes d'apprentissage profond.
+        </p>
+
+        <div class="skill-tags">
+          <span>PyTorch</span>
+          <span>Réseaux de neurones</span>
+          <span>Deep Learning</span>
+          <span>En développement</span>
+        </div>
+
+      </div>
+
+
+      <!-- APPRENTISSAGE PAR RENFORCEMENT -->
+
+      <div class="skill-card">
+
+        <div class="skill-icon">◇</div>
+
+        <h3>Apprentissage par renforcement</h3>
+
+        <p>
+          Développement et expérimentation d'agents
+          autonomes pour la prise de décision séquentielle.
+        </p>
+
+        <div class="skill-tags">
+          <span>Reinforcement Learning</span>
+          <span>DQN</span>
+          <span>PyTorch</span>
+          <span>En développement</span>
+        </div>
+
+      </div>
+
+
+      <!-- DATA VISUALIZATION & BI -->
+
+      <div class="skill-card">
+
+        <div class="skill-icon">▥</div>
+
+        <h3>Data Visualization & BI</h3>
+
+        <p>
+          Analyse visuelle des données et conception
+          de tableaux de bord interactifs pour
+          faciliter la prise de décision.
+        </p>
+
+        <div class="skill-tags">
+          <span>Power BI</span>
+          <span>DAX</span>
+          <span>Power Query</span>
+          <span>Matplotlib</span>
+          <span>Seaborn</span>
+          <span>Data Visualization</span>
+        </div>
+
+      </div>
+
+
+      <!-- BIG DATA & DATA ENGINEERING -->
+
+      <div class="skill-card">
+
+        <div class="skill-icon">⌁</div>
+
+        <h3>Big Data & Data Engineering</h3>
+
+        <p>
+          Structuration et traitement des données,
+          développement de pipelines et initiation
+          aux environnements de calcul distribué.
+        </p>
+
+        <div class="skill-tags">
+          <span>PySpark</span>
+          <span>Databricks</span>
+          <span>Django</span>
+          <span>Docker</span>
+          <span>API REST</span>
+          <span>Git</span>
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================= -->
+  <!-- SECTION PROJETS -->
+  <!-- ========================================= -->
+
+  <section class="featured-section">
+
+    <div class="section-heading">
+
+      <span class="section-label">
+        RÉALISATIONS
+      </span>
+
+      <h2>
+        Découvrez mes <span>projets</span>
+      </h2>
+
+      <p>
+        Des applications concrètes en analyse de données,
+        modélisation statistique, Business Intelligence
+        et développement Python.
+      </p>
+
+    </div>
+
+
+    <div class="featured-grid">
+
+
+      <!-- ADVENTUREWORKS -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          BUSINESS INTELLIGENCE
+        </span>
+
+        <h3>AdventureWorks Sales</h3>
+
+        <p>
+          Analyse des performances commerciales
+          et conception d'un tableau de bord
+          interactif avec Power BI.
+        </p>
+
+        <div class="skill-tags">
+          <span>Power BI</span>
+          <span>DAX</span>
+          <span>Power Query</span>
+        </div>
+
+        <a href="projets/adventureworks.html"
+           class="featured-link">
+          Découvrir le projet →
+        </a>
+
+      </div>
+
+
+      <!-- ENRON DISCOVERY -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          DATA ENGINEERING
+        </span>
+
+        <h3>Enron Discovery</h3>
+
+        <p>
+          Développement d'une application Django
+          pour importer, structurer et explorer
+          plus de 500 000 courriels.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>Django</span>
+          <span>PostgreSQL</span>
+          <span>Docker</span>
+        </div>
+
+        <a href="projets/enron.html"
+           class="featured-link">
+          Découvrir le projet →
+        </a>
+
+      </div>
+
+
+      <!-- PRIX IMMOBILIERS -->
+
+      <div class="featured-card">
+
+        <span class="featured-category">
+          STATISTIQUES & MACHINE LEARNING
+        </span>
+
+        <h3>Prédiction des prix immobiliers</h3>
+
+        <p>
+          Analyse économétrique des prix immobiliers
+          et comparaison de méthodes de régression
+          classiques et régularisées.
+        </p>
+
+        <div class="skill-tags">
+          <span>R</span>
+          <span>MCO</span>
+          <span>PCR / PLS</span>
+          <span>Ridge / Lasso</span>
+        </div>
+
+        <a href="projets/immobilier.html"
+           class="featured-link">
+          Découvrir le projet →
+        </a>
+
+      </div>
+
+
+    </div>
+
+
+    <div class="featured-action">
+
+      <a href="projects.html" class="btn-main">
+        Voir tous mes projets →
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================= -->
+  <!-- SECTION CONTACT -->
+  <!-- ========================================= -->
+
+  <section class="home-contact">
+
+    <span class="section-label">
+      CONTACT
+    </span>
+
+    <h2>
+      Échangeons sur vos projets Data.
+    </h2>
+
+    <p>
+      Actuellement à la recherche d'un stage
+      de 4 à 6 mois à partir de mars 2027,
+      je suis ouvert aux opportunités en
+      Data Science, Data Analytics,
+      Machine Learning, Business Intelligence
+      et Data Engineering.
+    </p>
+
+    <a href="contact.html" class="btn-contact">
+      Me contacter →
+    </a>
+
+  </section>
+
+</div>
+```

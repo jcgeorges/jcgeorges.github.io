@@ -1,0 +1,114 @@
+---
+title: "Fractal Image Generation Using IFS"
+description: "Application of iterated function systems and the fixed-point theorem to fractal generation."
+title-block-style: none
+toc: true
+---
+
+::: {.project-detail}
+
+[← Back to research projects](../research.qmd){.project-back}
+
+**RESEARCH PROJECT · APPLIED MATHEMATICS**
+
+# Fractal Image Generation Using IFS
+
+*Mathematical study and Python implementation of iterated function systems.*
+
+**Supervisor:** Rodolphe Garbit — University of Angers
+
+**Technologies:** Python · NumPy · Matplotlib
+
+[View the code and results on GitHub ↗](https://github.com/jcgeorges/generation-fractales-ifs){.project-button target="_blank"}
+
+## 1. Project Overview
+
+This research project focuses on the algorithmic generation of fractal images using iterated function systems (IFS).
+
+Certain fractal figures can be described as the attractors of a set of contractive transformations.
+
+The objective of the project was to understand the mathematical foundations of this construction and to implement a method for generating fractal images.
+
+## 2. Mathematical Foundations
+
+The project is based on several concepts:
+
+- Complete metric spaces.
+- Compact sets.
+- Hausdorff distance.
+- Contractive mappings.
+- Banach's fixed-point theorem.
+- Iterated function systems.
+
+The fixed-point theorem provides a mathematical justification for the existence and uniqueness of the attractor associated with a system of contractive transformations on an appropriate space.
+
+## 3. Principles of Iterated Function Systems
+
+An IFS consists of a finite set of contractive transformations.
+
+In the case of affine transformations in the plane, each mapping can be written as:
+
+$$
+w_i(x) = A_i x + b_i
+$$
+
+where:
+
+- $A_i$ represents a linear transformation.
+- $b_i$ represents a translation vector.
+- $x$ represents a point in the plane.
+
+The transformations can combine contractions, rotations, and translations.
+
+By successively applying these transformations to an initial figure, approximations of the fractal attractor are obtained.
+
+## 4. Python Implementation
+
+Part of the project involved developing a program to construct and display fractals.
+
+Several functions were implemented:
+
+| Function | Purpose |
+|---|---|
+| `rotation()` | Apply a rotation to a point |
+| `transformation()` | Combine rotation, contraction, and translation |
+| `gen_fractal()` | Generate figures at each iteration |
+| `fractale()` | Display the results using Matplotlib |
+
+NumPy is used to perform the matrix operations required for the transformations.
+
+Matplotlib is used to visualize the generated figures.
+
+## 5. Fractals Studied
+
+The project includes the study of several fractals:
+
+- The Sierpiński triangle.
+- The Barnsley fern.
+- The Koch snowflake.
+- The Vicsek square.
+
+The developed programs make it possible to experiment with the iterative generation of different figures, including the Barnsley fern and the Sierpiński triangle.
+
+## 6. Results and Insights
+
+The project highlights the connection between an abstract mathematical result, the fixed-point theorem, and a concrete computational application.
+
+Fractal generation demonstrates how simple transformations, applied repeatedly, can produce complex geometric structures.
+
+## 7. Skills Applied
+
+- Applied mathematics.
+- Mathematical analysis and geometry.
+- Python programming.
+- Matrix computations with NumPy.
+- Scientific visualization with Matplotlib.
+- Translating a theoretical method into an algorithm.
+
+## 8. Resources
+
+**Supervisor:** Rodolphe Garbit, University of Angers.
+
+**Context:** University research project — 2 ECTS.
+
+:::

@@ -1,0 +1,161 @@
+---
+title: "Deep Sea Adventure — Python Game Development"
+description: "Implementation of a strategy game in Python using object-oriented programming, a game engine, and an automated player."
+categories:
+  - Python
+  - Artificial Intelligence
+  - Software Development
+toc: true
+---
+
+::: {.project-detail}
+
+[← Back to projects](../projects.qmd){.project-back}
+
+**UNIVERSITY PROJECT · OBJECT-ORIENTED PROGRAMMING**
+
+# Deep Sea Adventure
+
+*Implementation of a board game in Python with a modular game engine and an automated player.*
+
+**Technologies:** Python · Object-Oriented Programming · Algorithms · Unit Testing
+
+**Type:** University project completed as a team
+
+[View the code on GitHub ↗](https://github.com/jcgeorges/deepsea_game){.project-button target="_blank"}
+
+## 1. Project Background
+
+Deep Sea Adventure is a board game in which several explorers dive in search of underwater treasures.
+
+The players share a common oxygen supply. Each treasure collected increases potential rewards but also reduces movement capacity and accelerates oxygen consumption.
+
+Each player must therefore make a strategic decision: continue exploring to collect more treasures or return to the submarine before the oxygen supply runs out.
+
+The objective of this university project was to reproduce the game's mechanics through a Python application while applying object-oriented programming principles.
+
+## 2. Objectives
+
+The main objectives of the project were:
+
+- Translate board game rules into algorithms.
+- Design a modular software architecture.
+- Manage multiple players and the different phases of a game.
+- Implement movement and oxygen consumption mechanics.
+- Develop an automated player capable of making decisions.
+- Verify the behavior of the game engine through testing.
+
+## 3. Design and Architecture
+
+The application is based on an object-oriented architecture.
+
+This approach allows the different game elements to be represented separately and responsibilities to be distributed among several classes.
+
+| Class | Responsibility |
+|---|---|
+| `Game` | Coordinating rounds and managing game progression |
+| `Player` | Representing and managing players |
+| `Board` | Organizing the board and player positions |
+| `Treasure` | Representing treasures |
+| `Dice` | Simulating dice rolls |
+| `AIPlayer` | Managing the automated player's decisions |
+
+This separation facilitates maintenance, testing, and future development.
+
+## 4. Game Engine Implementation
+
+The game engine handles the main mechanics of Deep Sea Adventure.
+
+### Movement Management
+
+Movement depends on the dice results, the player's direction, and the number of treasures being carried.
+
+The presence of other players on the board must also be taken into account.
+
+### Oxygen Management
+
+Explorers share a common oxygen supply.
+
+Oxygen consumption depends on the treasures carried by players who are still exploring.
+
+This mechanic requires dynamic management of the game state.
+
+### Treasure and Score Management
+
+The program manages treasure collection, treasure retention when a player successfully returns to the submarine, and treasure loss when the return conditions are not met.
+
+Scores are calculated based on the treasures brought back over the three rounds.
+
+### Player Management
+
+The program supports multiple participants, either in player-versus-player or player-versus-AI mode.
+
+## 5. Development of an Automated Player
+
+Part of the project focuses on implementing a player controlled by simple artificial intelligence.
+
+The objective is to enable the agent to make decisions based on the current game situation.
+
+The strategy is based in particular on:
+
+- The amount of oxygen available.
+- The distance between the player and the submarine.
+- The value of the treasures.
+- The risk associated with continuing exploration.
+
+The automated player uses heuristic rules to determine whether to continue exploring or begin returning to the submarine.
+
+## 6. Testing and Validation
+
+Unit tests were developed to verify several game mechanics:
+
+- Validity of movements.
+- Oxygen consumption.
+- Score calculation.
+- End-of-round conditions.
+- Winning conditions.
+
+These tests contribute to the reliability of the game engine and help identify potential errors.
+
+## 7. Results
+
+The project resulted in a Python implementation of the main Deep Sea Adventure rules.
+
+The application includes:
+
+- An object-oriented game engine.
+- Support for multiple players.
+- A text-based representation of the game.
+- A player-versus-player mode.
+- A player-versus-AI mode.
+- Unit tests covering the main rules.
+
+The modular architecture also provides a foundation for potential future improvements.
+
+## 8. Skills Developed
+
+This project involved several software development skills:
+
+- **Python:** programming and data structure manipulation.
+- **Object-Oriented Programming:** classes, objects, and separation of responsibilities.
+- **Algorithms:** translating game rules into computational logic.
+- **Artificial Intelligence:** designing a heuristic decision-making strategy.
+- **Software Testing:** verifying the behavior of different features.
+- **Teamwork:** collaborative application development.
+
+## 9. Future Improvements
+
+Several improvements could be considered:
+
+- Enhance the graphical interface.
+- Compare different automated player strategies.
+- Add game statistics.
+- Experiment with reinforcement learning methods.
+
+## 10. Resources
+
+[View the code on GitHub ↗](https://github.com/jcgeorges/deepsea_game){.project-button target="_blank"}
+
+**Context:** University group project in object-oriented programming.
+
+:::

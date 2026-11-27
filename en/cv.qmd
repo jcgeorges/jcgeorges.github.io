@@ -1,0 +1,90 @@
+---
+title: "Curriculum Vitae"
+description: "View and download my CV in Data Science, Machine Learning, and Data Analytics."
+page-layout: full
+title-block-style: none
+toc: false
+---
+
+```{=html}
+<div class="cv-page">
+
+  <section class="cv-hero">
+    <div class="cv-container">
+
+      <span class="cv-label">
+        MY PROFESSIONAL PROFILE
+      </span>
+
+      <h1>My <span>Curriculum Vitae</span></h1>
+
+      <p>
+        As a second-year Master's student in Data Science
+        at the University of Angers, I am developing
+        skills in statistics, Machine Learning,
+        artificial intelligence, and data analysis.
+      </p>
+
+      <p>
+        My CV provides an overview of my academic background,
+        technical skills, and experience
+        gained through the projects I have completed.
+      </p>
+
+      <div class="cv-actions">
+
+        <a href="../documents/cv.pdf"
+           class="btn-main"
+           download="CV_Jean_Georges.pdf">
+          Download my CV ↓
+        </a>
+
+        <a href="about.html" class="btn-outline">
+          Explore my background →
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cv-preview">
+
+    <div class="cv-container">
+
+      <div class="section-heading">
+        <span class="section-label">
+          PROFESSIONAL DOCUMENT
+        </span>
+
+        <h2>View my <span>CV</span></h2>
+
+        <p>
+          You can view the document directly
+          or download it in PDF format.
+        </p>
+      </div>
+
+      <div class="cv-document">
+
+        <iframe
+          src="../documents/cv.pdf"
+          title="Jean Georges' CV"
+          loading="lazy">
+        </iframe>
+
+      </div>
+
+      <p class="cv-fallback">
+        Having trouble viewing the document?
+        <a href="../documents/cv.pdf" target="_blank">
+          Open the CV in a new tab ↗
+        </a>
+      </p>
+
+    </div>
+
+  </section>
+
+</div>
+```

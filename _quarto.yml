@@ -1,0 +1,38 @@
+project:
+  type: website
+
+website:
+  title: "Jean Georges"
+  description: "Portfolio professionnel en Data Science, Data Analytics et Business Intelligence."
+
+  navbar:
+    left:
+      - text: "Accueil"
+        href: index.qmd
+      - text: "À propos"
+        href: about.qmd
+      - text: "Projets"
+        href: projects.qmd
+      - text: "Recherche"
+        href: research.qmd
+      - text: "CV"
+        href: cv.qmd
+      - text: "Contact"
+        href: contact.qmd
+
+    right:
+      - text: "FR"
+        href: index.qmd
+      - text: "EN"
+        href: en/index.qmd
+
+  page-footer:
+    left: "© 2026 Jean Georges"
+    right: "Réalisé avec Quarto"
+
+format:
+  html:
+    theme: flatly
+    css: styles.css
+    toc: true
+    include-after-body: language-switch.html

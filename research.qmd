@@ -1,0 +1,181 @@
+---
+title: "Travaux de recherche"
+description: "Mes travaux en Machine Learning, statistiques et mathématiques appliquées."
+page-layout: full
+title-block-style: none
+toc: false
+---
+
+```{=html}
+<div class="portfolio-home">
+
+  <section class="projects-intro">
+
+    <div class="projects-intro-content">
+
+      <span class="projects-eyebrow">
+        PORTFOLIO · RECHERCHE SCIENTIFIQUE
+      </span>
+
+      <h1>Mes travaux de <span>recherche</span></h1>
+
+      <p>
+        Au cours de mes formations en Licence Mathématiques Appliquées et en Master Data Science à l'Université
+        d'Angers, j'ai travaillé sur différentes problématiques
+        de modélisation mathématique, de statistique et
+        d'apprentissage automatique.
+      </p>
+
+      <p>
+        Ces travaux associent étude théorique, raisonnement
+        mathématique et mise en œuvre informatique.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <section class="featured-section">
+
+    <div class="section-heading">
+
+      <span class="section-label">
+        MATHÉMATIQUES · STATISTIQUES · MACHINE LEARNING
+      </span>
+
+      <h2>Explorer mes <span>travaux scientifiques</span></h2>
+
+      <p>
+        Trois thématiques complémentaires illustrant
+        mon intérêt pour les fondements mathématiques
+        de la Data Science.
+      </p>
+
+    </div>
+
+
+    <div class="featured-grid">
+
+      <!-- ADAPTATION DE DOMAINE -->
+
+      <article class="featured-card">
+
+        <img
+          src="images/recherche/02_comparaison_domaines.png"
+          alt="Comparaison des distributions source et cible en adaptation de domaine"
+          class="research-card-image"
+          loading="lazy"
+        >
+
+        <span class="featured-category">
+          MACHINE LEARNING · THÉORIE
+        </span>
+
+        <h3>Adaptation de domaine</h3>
+
+        <p>
+          Étude des fondements théoriques de l'adaptation
+          de domaine et des conditions permettant à un
+          modèle entraîné sur une distribution source
+          de généraliser à une distribution cible.
+        </p>
+
+        <div class="skill-tags">
+          <span>Machine Learning</span>
+          <span>Généralisation</span>
+          <span>Python</span>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <a href="recherche/adaptation-domaine.html"
+             class="btn-main">
+            Découvrir le travail →
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- GRAPHES PARCIMONIEUX -->
+
+      <article class="featured-card">
+
+        <span class="featured-category">
+          STATISTIQUES · MODÉLISATION
+        </span>
+
+        <span class="timeline-badge">
+          EN COURS
+        </span>
+
+        <h3>Inférence de graphes parcimonieux</h3>
+
+        <p>
+          Étude des méthodes permettant de représenter
+          et d'estimer des structures de dépendance
+          entre variables à l'aide de graphes
+          comportant un nombre limité de connexions.
+        </p>
+
+        <div class="skill-tags">
+          <span>Statistiques</span>
+          <span>Graphes</span>
+          <span>Parcimonie</span>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <a href="recherche/graphes-parcimonieux.html"
+             class="btn-main">
+            Découvrir le travail →
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- FRACTALES -->
+
+      <article class="featured-card">
+
+        <img
+          src="images/recherche/fougere.png"
+          alt="Fougère de Barnsley généré par un système de fonctions itérées"
+          class="research-card-image"
+          loading="lazy"
+        >
+
+        <span class="featured-category">
+          MATHÉMATIQUES APPLIQUÉES
+        </span>
+
+        <h3>Génération d'images fractales par IFS</h3>
+
+        <p>
+          Étude des systèmes de fonctions itérées
+          et application du théorème du point fixe
+          à la génération algorithmique de figures
+          fractales avec Python.
+        </p>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>NumPy</span>
+          <span>Matplotlib</span>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <a href="recherche/fractales.html"
+             class="btn-main">
+            Découvrir le travail →
+          </a>
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</div>
+```

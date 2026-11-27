@@ -1,0 +1,296 @@
+---
+title: "Contact"
+page-layout: full
+title-block-style: none
+toc: false
+---
+
+```{=html}
+<div class="contact-page">
+
+  <section class="contact-hero">
+
+    <div class="contact-container">
+
+      <div class="contact-heading">
+        <span class="contact-eyebrow">LET'S CONNECT</span>
+
+        <h1>Let's work <span>together.</span></h1>
+
+        <p>
+          A professional opportunity, a Data Science project,
+          a collaboration, or simply a question?
+          Feel free to get in touch.
+        </p>
+      </div>
+
+      <div class="contact-layout">
+
+        <!-- LEFT COLUMN -->
+
+        <div class="contact-information">
+
+          <h2>My contact details</h2>
+
+          <p class="contact-intro">
+            I am open to opportunities in Data Science,
+            Machine Learning, and Data Analytics throughout France.
+          </p>
+
+          <!-- EMAIL -->
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon">✉</div>
+
+            <div class="contact-info-content">
+              <span>EMAIL</span>
+              <a
+                id="contact-email"
+                href="mailto:georgesjeanconstantinbernard@gmail.com"
+              >
+                georgesjeanconstantinbernard@gmail.com
+              </a>
+            </div>
+
+            <button
+              class="contact-copy"
+              type="button"
+              onclick="copyContactEmail()"
+            >
+              Copy
+            </button>
+          </div>
+
+          <!-- GITHUB -->
+
+          <a
+            href="https://github.com/jcgeorges"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-info-card contact-link-card"
+          >
+
+            <div class="contact-info-icon">⌘</div>
+
+            <div class="contact-info-content">
+              <span>GITHUB</span>
+              <strong>github.com/jcgeorges</strong>
+            </div>
+
+            <span class="contact-arrow">↗</span>
+
+          </a>
+
+          <!-- CV -->
+
+          <a
+            href="../documents/cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-info-card contact-link-card"
+          >
+
+            <div class="contact-info-icon">↓</div>
+
+            <div class="contact-info-content">
+              <span>CURRICULUM VITAE</span>
+              <strong>View my CV</strong>
+            </div>
+
+            <span class="contact-arrow">↗</span>
+
+          </a>
+
+          <!-- AVAILABILITY -->
+
+          <div class="contact-availability">
+
+            <span class="availability-dot"></span>
+
+            <div>
+              <strong>Open to opportunities</strong>
+              <p>
+                Data Scientist · Data Analyst · Machine Learning
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN -->
+
+        <div class="contact-form-card">
+
+          <div class="contact-form-heading">
+
+            <span class="form-label">GET IN TOUCH</span>
+
+            <h2>Send a message</h2>
+
+            <p>
+              Fill in the fields below to prepare
+              an email addressed to me.
+            </p>
+
+          </div>
+
+          <form id="portfolio-contact-form">
+
+            <div class="contact-form-row">
+
+              <div class="contact-field">
+                <label for="contact-name">Name</label>
+
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  placeholder="Your name"
+                  autocomplete="name"
+                  required
+                >
+              </div>
+
+              <div class="contact-field">
+                <label for="contact-sender">Email</label>
+
+                <input
+                  type="email"
+                  id="contact-sender"
+                  name="email"
+                  placeholder="your@email.com"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-subject">Subject</label>
+
+              <input
+                type="text"
+                id="contact-subject"
+                name="subject"
+                placeholder="Subject of your message"
+                required
+              >
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-message">Message</label>
+
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="6"
+                placeholder="Write your message here..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="contact-submit">
+              Prepare my email <span>↗</span>
+            </button>
+
+            <p class="contact-form-note">
+              Your email application will open
+              to complete the sending process.
+            </p>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+(function () {
+
+  const recipient = "georgesjeanconstantinbernard@gmailcom";
+
+  const form = document.getElementById(
+    "portfolio-contact-form"
+  );
+
+  if (form) {
+    form.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const name = document.getElementById(
+        "contact-name"
+      ).value.trim();
+
+      const email = document.getElementById(
+        "contact-sender"
+      ).value.trim();
+
+      const subject = document.getElementById(
+        "contact-subject"
+      ).value.trim();
+
+      const message = document.getElementById(
+        "contact-message"
+      ).value.trim();
+
+      const body =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        "Message:\n" + message;
+
+      const mailto =
+        "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      window.location.href = mailto;
+
+    });
+  }
+
+})();
+
+function copyContactEmail() {
+
+  const email = document.getElementById(
+    "contact-email"
+  ).textContent.trim();
+
+  if (!navigator.clipboard) {
+    window.prompt("Copy this address:", email);
+    return;
+  }
+
+  navigator.clipboard.writeText(email)
+    .then(function () {
+      const button = document.querySelector(
+        ".contact-copy"
+      );
+
+      if (button) {
+        button.textContent = "Copied ✓";
+
+        setTimeout(function () {
+          button.textContent = "Copy";
+        }, 2000);
+      }
+    })
+    .catch(function () {
+      window.prompt("Copy this address:", email);
+    });
+
+}
+</script>
+```

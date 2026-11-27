@@ -1,0 +1,346 @@
+---
+title: "Pythonpédia — Application web distribuée avec Flask"
+description: "Développement d'une encyclopédie collaborative avec Python, Flask, API REST, réplication des données et tableau de bord de supervision."
+title-block-style: none
+categories:
+  - Python
+  - Data Engineering
+  - API REST
+  - Développement web
+toc: true
+---
+
+::: {.project-detail}
+
+[← Retour aux projets](../projects.qmd){.project-back}
+
+**PROJET UNIVERSITAIRE · DÉVELOPPEMENT PYTHON & SYSTÈMES DISTRIBUÉS**
+
+# Pythonpédia
+
+*Conception et développement d'une application web distribuée permettant de partager, synchroniser et superviser des ressources documentaires consacrées à Python.*
+
+**Technologies :** Python · Flask · REST API · Requests · JSON · HTML · CSS · Jinja2 · pytest
+
+**Domaines :** Développement web · API REST · Systèmes distribués · Data Engineering
+
+[Consulter le code sur GitHub ↗](https://github.com/jcgeorges/pythonpedia){.project-button target="_blank"}
+
+## 1. Présentation du projet
+
+Pythonpédia est une application web distribuée conçue pour centraliser, organiser et partager des ressources documentaires relatives au langage Python.
+
+Le projet repose sur une architecture dans laquelle plusieurs serveurs indépendants disposent chacun de leur propre base de données et communiquent à travers des API REST.
+
+Contrairement à une application centralisée, aucune base de données unique ne contient nécessairement l'ensemble des ressources.
+
+Chaque serveur peut enrichir progressivement son catalogue en récupérant les références disponibles sur les autres instances.
+
+L'objectif est de construire un système collaboratif permettant de partager et de synchroniser des informations tout en conservant l'autonomie de chaque serveur.
+
+L'application dispose également d'une interface web permettant de gérer les références, superviser les serveurs et suivre les opérations de synchronisation.
+
+## 2. Objectifs du projet
+
+Les principaux objectifs étaient les suivants :
+
+- Développer une application web avec Python et Flask.
+- Concevoir une API REST pour exposer les ressources documentaires.
+- Organiser les informations dans une structure hiérarchique.
+- Permettre la communication entre plusieurs serveurs indépendants.
+- Mettre en place un mécanisme de synchronisation des données.
+- Éviter la duplication des références lors des échanges.
+- Développer une interface web de gestion et de supervision.
+- Assurer la fiabilité des opérations de stockage et de communication.
+- Valider les fonctionnalités à l'aide de tests automatisés.
+
+## 3. Gestion des ressources documentaires
+
+L'application organise les informations selon une structure hiérarchique :
+
+**Topics → Items → URLs**
+
+Cette organisation distingue trois niveaux.
+
+### Topics : catégories documentaires
+
+Les topics représentent les grandes thématiques de l'encyclopédie.
+
+Ils permettent de regrouper les ressources selon leur domaine.
+
+### Items : sujets particuliers
+
+Chaque topic contient plusieurs items correspondant à des notions, bibliothèques ou outils Python.
+
+### URLs : références documentaires
+
+Chaque item est associé à une liste de liens vers des ressources disponibles sur Internet.
+
+Cette structure facilite la classification, la consultation et le partage des informations.
+
+### Fonctionnalités de gestion
+
+L'application permet notamment :
+
+- La consultation des références.
+- L'ajout de nouvelles ressources.
+- La suppression de références.
+- La recherche et le filtrage.
+- Le stockage local des données au format JSON.
+
+## 4. Architecture technique
+
+L'application repose sur une architecture client-serveur distribuée.
+
+Chaque instance Pythonpédia fonctionne indépendamment et possède plusieurs composants.
+
+| Composant | Rôle |
+|---|---|
+| Application Flask | Gestion du serveur web et des routes |
+| API REST | Exposition des données aux autres instances |
+| Stockage JSON | Conservation des références et de l'annuaire |
+| Module de synchronisation | Communication et fusion des données distantes |
+| Interface web | Gestion des ressources et supervision |
+| Module de tests | Vérification des fonctionnalités |
+
+Les serveurs communiquent à travers des requêtes HTTP réalisées avec la bibliothèque Python `requests`.
+
+Cette organisation permet de séparer les différentes responsabilités de l'application : stockage, traitement, communication et présentation.
+
+Elle facilite également la maintenance et l'évolution du système.
+
+## 5. Développement de l'API REST
+
+Une API REST a été développée afin de permettre aux différentes instances d'échanger leurs informations.
+
+Les données sont transmises au format JSON, ce qui facilite leur traitement par les applications clientes.
+
+### Endpoints principaux
+
+| Méthode | Endpoint | Fonction |
+|---|---|---|
+| GET | `/ws/topics` | Récupérer les topics disponibles |
+| GET | `/ws/topic/<topic>` | Récupérer les références associées à un topic |
+| GET | `/ws/annuaire` | Consulter la liste des serveurs connus |
+
+Ces endpoints permettent aux serveurs de découvrir les ressources disponibles sur les autres instances.
+
+Ils constituent également la base du mécanisme de réplication des données.
+
+### Communication entre applications
+
+Les requêtes HTTP sont réalisées avec la bibliothèque `requests`.
+
+Les réponses JSON sont ensuite exploitées pour identifier les informations à intégrer dans la base locale.
+
+Cette approche permet de rendre les différentes instances interopérables, indépendamment de leur contenu initial.
+
+## 6. Architecture distribuée et synchronisation
+
+L'une des fonctionnalités centrales de Pythonpédia est la synchronisation des ressources entre plusieurs serveurs.
+
+Chaque instance possède sa propre base de données et un annuaire contenant les adresses des serveurs connus.
+
+### Fonctionnement de la synchronisation
+
+Le mécanisme de synchronisation suit plusieurs étapes :
+
+1. Consultation de l'annuaire local.
+2. Envoi de requêtes HTTP aux serveurs connus.
+3. Récupération des topics et des références disponibles.
+4. Comparaison des informations distantes avec les données locales.
+5. Ajout des références absentes.
+6. Conservation des références déjà enregistrées.
+7. Mise à jour de l'annuaire avec les nouveaux serveurs découverts.
+
+### Fusion des données
+
+La synchronisation repose sur une logique de fusion additive.
+
+Les références absentes sont ajoutées, tandis que les URL déjà présentes ne sont pas dupliquées.
+
+Cette approche permet d'enrichir progressivement le catalogue sans supprimer les données locales existantes.
+
+### Découverte de nouveaux serveurs
+
+Chaque serveur peut également récupérer les annuaires des instances distantes.
+
+Ce mécanisme permet de découvrir progressivement d'autres participants au réseau.
+
+L'application ne dépend donc pas uniquement d'une liste initiale de serveurs.
+
+### Gestion des communications
+
+La communication entre les serveurs doit également prendre en compte les problèmes réseau.
+
+Le projet intègre notamment :
+
+- La gestion des erreurs HTTP.
+- La prise en compte des délais d'attente.
+- La gestion des serveurs indisponibles.
+- La conservation des informations locales en cas d'échec de synchronisation.
+
+Ces mécanismes contribuent à la robustesse de l'application.
+
+## 7. Interface web et tableau de bord
+
+En complément de l'API REST, une interface web a été développée avec HTML, CSS et Jinja2.
+
+Elle permet d'interagir avec les données sans utiliser directement les endpoints de l'API.
+
+### Gestion des ressources
+
+L'interface permet de consulter, rechercher, ajouter et supprimer des références documentaires.
+
+### Tableau de bord
+
+Un tableau de bord fournit une vue synthétique du contenu et de l'état de l'application.
+
+Les indicateurs présentés concernent notamment :
+
+- Le nombre de topics.
+- Le nombre d'items.
+- Le nombre de références.
+- Le nombre de serveurs connus.
+
+### Supervision des serveurs
+
+L'application permet également de vérifier la disponibilité des serveurs distants.
+
+Cette fonctionnalité facilite le suivi du réseau et l'identification des instances indisponibles.
+
+### Suivi des synchronisations
+
+L'interface permet de déclencher manuellement les synchronisations et de consulter les rapports associés.
+
+Un historique des opérations permet de suivre les échanges réalisés entre les différentes instances.
+
+Cette partie du projet associe le développement backend à des compétences en visualisation et en supervision de données.
+
+## 8. Fiabilité et gestion des accès concurrents
+
+Le stockage des données dans des fichiers JSON nécessite certaines précautions, notamment lorsque plusieurs opérations peuvent accéder aux mêmes fichiers.
+
+### Synchronisation des accès
+
+Un mécanisme de verrouillage a été mis en place afin de coordonner les accès concurrents.
+
+Il permet de limiter les risques de conflits entre plusieurs opérations de lecture ou d'écriture.
+
+### Écriture atomique
+
+L'application utilise également un mécanisme d'écriture atomique des fichiers JSON.
+
+L'objectif est de réduire le risque de corruption des données lorsqu'une opération d'écriture est interrompue.
+
+### Gestion des erreurs
+
+Les communications HTTP intègrent une gestion des exceptions et des délais d'attente.
+
+Ces précautions permettent de mieux gérer les situations dans lesquelles un serveur distant ne répond pas correctement.
+
+## 9. Tests et validation
+
+Une suite de tests automatisés a été développée avec `pytest`.
+
+Les tests portent sur plusieurs aspects du fonctionnement de l'application :
+
+- La gestion des ressources documentaires.
+- Le comportement des endpoints REST.
+- La communication entre les instances.
+- Le mécanisme de synchronisation.
+- La fusion des références.
+- La gestion des erreurs.
+- Les fonctionnalités de l'interface web.
+
+### Simulation de plusieurs serveurs
+
+Le fonctionnement distribué a été vérifié en exécutant plusieurs instances Pythonpédia sur une même machine.
+
+Cette configuration permet de simuler un réseau de serveurs indépendants.
+
+Elle facilite l'observation des échanges HTTP et des opérations de synchronisation.
+
+Les tests permettent notamment de vérifier que les références sont correctement récupérées et intégrées aux données locales.
+
+## 10. Environnement technique
+
+| Technologie | Utilisation |
+|---|---|
+| Python | Développement de la logique métier |
+| Flask | Serveur web et routes HTTP |
+| REST API | Communication entre les instances |
+| Requests | Requêtes HTTP vers les serveurs distants |
+| JSON | Stockage et échange de données |
+| HTML5 / CSS3 | Interface utilisateur |
+| Jinja2 | Génération dynamique des pages |
+| pytest | Tests unitaires et d'intégration |
+| Git / GitHub | Versionnement et gestion du code |
+| Linux / Ubuntu | Développement et simulation des serveurs |
+
+## 11. Résultats obtenus
+
+Le projet a abouti à une application web fonctionnelle permettant de gérer et de partager des ressources documentaires entre plusieurs serveurs Pythonpédia indépendants.
+
+Les principales réalisations comprennent :
+
+- Une application web développée avec Flask.
+- Une API REST permettant l'accès aux ressources.
+- Une organisation hiérarchique des données.
+- Un mécanisme de synchronisation entre serveurs.
+- Une fusion des références sans duplication des URL existantes.
+- Une découverte progressive de nouveaux serveurs.
+- Un tableau de bord de supervision.
+- Une gestion des erreurs réseau.
+- Des mécanismes de protection des écritures.
+- Une suite de tests automatisés.
+
+La simulation de plusieurs instances sur une même machine a permis de vérifier les mécanismes de communication et de synchronisation.
+
+Le projet est accompagné d'une documentation technique et d'une présentation illustrée de son fonctionnement.
+
+## 12. Compétences développées
+
+### Développement Python et web
+
+Conception d'une application modulaire, développement de routes Flask et manipulation de données JSON.
+
+### API REST
+
+Définition d'endpoints HTTP et échange de données entre applications indépendantes.
+
+### Systèmes distribués
+
+Mise en œuvre d'un mécanisme de réplication, synchronisation des références et découverte de serveurs.
+
+### Gestion des données
+
+Structuration, stockage, fusion et contrôle des informations.
+
+### Fiabilité logicielle
+
+Gestion des erreurs HTTP, synchronisation des accès, écritures atomiques et tests automatisés.
+
+### Interfaces et visualisation
+
+Développement d'une interface web et d'un tableau de bord présentant les indicateurs de fonctionnement de l'application.
+
+## 13. Bilan du projet
+
+Pythonpédia m'a permis de mettre en pratique plusieurs notions liées au développement web, à l'ingénierie des données et aux architectures distribuées.
+
+L'un des principaux intérêts du projet réside dans la conception d'un système dans lequel plusieurs applications indépendantes doivent communiquer et maintenir leurs informations à jour.
+
+Le travail sur la synchronisation des références, la gestion des erreurs réseau et la protection des écritures a également permis d'approfondir les problématiques de fiabilité des applications.
+
+Enfin, le développement du tableau de bord constitue un lien intéressant entre mes compétences en programmation Python, en gestion des données et en visualisation.
+
+## 14. Ressources
+
+**Code source :** [Pythonpédia — GitHub](https://github.com/jcgeorges/pythonpedia)
+
+**Technologies :** Python, Flask, REST API, Requests, JSON, HTML, CSS, Jinja2, pytest.
+
+**Environnement :** Linux / Ubuntu.
+
+:::

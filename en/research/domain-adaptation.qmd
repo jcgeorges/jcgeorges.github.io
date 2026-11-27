@@ -1,0 +1,627 @@
+---
+title: "Domain Adaptation"
+description: "Theoretical and experimental study of domain adaptation in binary classification: distribution divergences, generalization bounds, and Python simulations."
+title-block-style: none
+toc: true
+---
+
+::: {.project-detail}
+
+[← Back to research projects](../research.qmd){.project-back}
+
+**RESEARCH PROJECT · MACHINE LEARNING**
+
+# Domain Adaptation
+
+*Study of the theoretical foundations of generalization between source and target domains, supported by numerical experiments in Python.*
+
+**Technologies:** Python · NumPy · Pandas · Matplotlib · Scikit-learn
+
+**Fields:** Machine Learning · Learning Theory · Statistics
+
+**Context:** Research project — Master's Degree Year 1 in Data Science, University of Angers
+
+[View the code, results, and report on GitHub ↗](https://github.com/jcgeorges/Adaptation-de-domaine){.project-button target="_blank"}
+
+## 1. Project Overview
+
+In supervised learning, classical methods generally rely on the assumption that training data and test data follow the same distribution.
+
+However, this assumption does not always hold in real-world applications.
+
+A model trained on one dataset may be required to make predictions on new observations with different statistical characteristics.
+
+This phenomenon occurs particularly when a model is trained in one environment and then deployed in another.
+
+**Domain adaptation** is a branch of Machine Learning that studies the conditions under which knowledge acquired from a source domain can be transferred to a target domain.
+
+This research project focuses particularly on the theoretical foundations of this problem.
+
+It is based on the study of divergences between distributions, classification errors, and generalization bounds.
+
+An experimental component developed in Python illustrates the theoretical results using synthetic data.
+
+## 2. Scientific Problem
+
+Consider two domains:
+
+- A source domain, on which a model is trained.
+- A target domain, on which the model must make predictions.
+
+The distributions associated with these domains may differ.
+
+We denote:
+
+$$
+\mathcal{D}_S=(D_S,f_S)
+$$
+
+and:
+
+$$
+\mathcal{D}_T=(D_T,f_T)
+$$
+
+where:
+
+- $D_S$ represents the source data distribution.
+- $D_T$ represents the target data distribution.
+- $f_S$ represents the source labeling function.
+- $f_T$ represents the target labeling function.
+
+The objective is to understand how differences between these domains affect the performance of a classifier.
+
+The central research question is:
+
+**Under what conditions can a model trained on a source domain maintain a low classification error on a target domain with a different distribution?**
+
+This question leads to the study of several factors:
+
+- The model's error on the source domain.
+- Differences between the distributions.
+- Differences between the labeling functions.
+- The hypothesis class used.
+- The existence of a hypothesis that performs well on both domains.
+
+## 3. Research Objectives
+
+The project pursues several theoretical and experimental objectives.
+
+### Theoretical Objectives
+
+- Understand the foundations of domain adaptation.
+- Study different notions of divergence between distributions.
+- Analyze bounds that control the target error.
+- Understand the role of hypothesis class complexity.
+- Study the influence of the minimum joint error.
+- Analyze conditions favorable to knowledge transfer.
+
+### Experimental Objectives
+
+- Construct two distinct synthetic domains.
+- Generate binary classification data.
+- Train a model on the source domain.
+- Evaluate its performance on both domains.
+- Estimate different divergences.
+- Numerically illustrate the studied bounds.
+- Investigate a weighted learning strategy combining source and target data.
+
+## 4. Theoretical Foundations
+
+The study is based on several concepts from statistical learning theory.
+
+### 4.1. Source and Target Errors
+
+Let $h$ be a classifier belonging to a hypothesis class $\mathcal{H}$.
+
+The classification error on the source domain is defined as:
+
+$$
+\varepsilon_S(h)
+=
+\mathbb{P}_{X\sim D_S}
+\left(h(X)\neq f_S(X)\right)
+$$
+
+Similarly, the error on the target domain is:
+
+$$
+\varepsilon_T(h)
+=
+\mathbb{P}_{X\sim D_T}
+\left(h(X)\neq f_T(X)\right)
+$$
+
+The objective of domain adaptation is to achieve a low target error, even when the model is primarily trained on source data.
+
+However, a low source error is not sufficient to guarantee a low target error.
+
+### 4.2. Divergence Between Distributions
+
+Divergences make it possible to quantify differences between domains.
+
+The study focuses particularly on:
+
+- The distance between the probability densities of the distributions.
+- The $\mathcal{H}$-divergence.
+- The $\mathcal{H}\Delta\mathcal{H}$-divergence.
+
+These quantities make it possible to analyze distribution shifts from complementary perspectives.
+
+### 4.3. H-Divergence
+
+The $\mathcal{H}$-divergence measures the ability of a hypothesis class to distinguish between two distributions.
+
+It is defined as:
+
+$$
+d_{\mathcal{H}}(D_S,D_T)
+=
+2\sup_{h\in\mathcal{H}}
+\left|
+\mathbb{P}_{D_S}(h(X)=1)
+-
+\mathbb{P}_{D_T}(h(X)=1)
+\right|
+$$
+
+This quantity depends on the hypothesis class being considered.
+
+A large divergence indicates that this class can reveal differences between the domains.
+
+### 4.4. HΔH-Divergence
+
+The $\mathcal{H}\Delta\mathcal{H}$-divergence is based on disagreements between two hypotheses.
+
+The associated class is defined as:
+
+$$
+\mathcal{H}\Delta\mathcal{H}
+=
+\left\{
+x\mapsto \mathbf{1}[h(x)\neq h'(x)]
+:
+h,h'\in\mathcal{H}
+\right\}
+$$
+
+The corresponding divergence can be written as:
+
+$$
+d_{\mathcal{H}\Delta\mathcal{H}}(D_S,D_T)
+=
+2\sup_{h,h'\in\mathcal{H}}
+\left|
+\mathbb{P}_{D_S}(h(X)\neq h'(X))
+-
+\mathbb{P}_{D_T}(h(X)\neq h'(X))
+\right|
+$$
+
+This concept plays a central role in theoretical research on domain adaptation.
+
+It establishes a connection between distribution differences and disagreements between classifiers.
+
+### 4.5. Ideal Joint Hypothesis
+
+We also consider the quantity:
+
+$$
+\lambda
+=
+\min_{h\in\mathcal{H}}
+\left[
+\varepsilon_S(h)+\varepsilon_T(h)
+\right]
+$$
+
+It represents the minimum joint error achievable by a hypothesis belonging to the considered class.
+
+A small value of $\lambda$ means that at least one hypothesis can simultaneously achieve good performance on both domains.
+
+This term is important because two similar distributions do not necessarily guarantee effective transfer when their labeling rules are incompatible.
+
+## 5. Study of Generalization Bounds
+
+One of the main theoretical objectives of this research is to understand how the target error can be controlled.
+
+In the framework considered, a classical bound based on hypothesis divergence can be written as:
+
+$$
+\varepsilon_T(h)
+\leq
+\varepsilon_S(h)
++
+\frac{1}{2}
+d_{\mathcal{H}\Delta\mathcal{H}}(D_S,D_T)
++
+\lambda
+$$
+
+This relationship highlights three contributions:
+
+**Source Error**
+
+It represents the model's performance on the training domain.
+
+**Domain Divergence**
+
+It measures the differences between the source and target distributions relative to the hypothesis class.
+
+**Minimum Joint Error**
+
+It represents the possibility of finding a classifier that performs well on both domains.
+
+This bound shows that generalization to the target domain simultaneously depends on the quality of the source model, the similarity between the domains, and the compatibility of their labeling functions.
+
+The research also examines empirical bounds incorporating concentration terms and parameters related to sample sizes.
+
+## 6. Experimental Framework
+
+To illustrate the theoretical results, a binary classification experiment was developed in Python.
+
+It is based on two synthetic domains representing fictional customer profiles.
+
+Each observation is described by two features:
+
+$$
+X=(x_1,x_2)\in\mathbb{R}^2
+$$
+
+where:
+
+- $x_1$ represents an activity score.
+- $x_2$ represents a stability score.
+
+The target variable is binary:
+
+$$
+Y\in\{0,1\}
+$$
+
+with:
+
+- $Y=0$: low risk.
+- $Y=1$: high risk.
+
+### 6.1. Source Domain Generation
+
+The source distribution is constructed from a mixture of two Gaussian distributions.
+
+The score used to define the labeling probability is:
+
+$$
+s_S(x)
+=
+x_1+0.8x_2+0.5\sin(2x_1)
+$$
+
+The conditional probability of the positive class is defined as:
+
+$$
+g_S(x)
+=
+\sigma\left(\frac{s_S(x)}{\tau}\right)
+$$
+
+where $\sigma$ is the sigmoid function and $\tau$ controls the noise level.
+
+The observed labels are generated from a Bernoulli distribution.
+
+### 6.2. Target Domain Generation
+
+The target domain is constructed from a geometric transformation of the source distribution.
+
+This transformation combines:
+
+- A rotation.
+- A scaling transformation.
+- A translation.
+
+The labeling rule is also modified.
+
+The target score is defined as:
+
+$$
+s_T(x)
+=
+0.9x_1+x_2+0.5\sin(2x_1+0.4)
+$$
+
+These modifications make it possible to construct two distinct domains while preserving some common characteristics.
+
+### 6.3. Generated Samples
+
+The experiments use the following sample sizes:
+
+| Domain | Number of Observations |
+|---|---:|
+| Source | 1,000 |
+| Target | 300 |
+
+This difference in sample size makes it possible to study a situation in which source data is more abundant than target data.
+
+## 7. Source Model Training
+
+An initial classifier is trained exclusively on source domain data.
+
+The model used is logistic regression.
+
+To account for part of the nonlinearity present in the labeling function, the features are transformed as follows:
+
+$$
+\phi(x)
+=
+\left(
+x_1,
+x_2,
+\sin(2x_1)
+\right)
+$$
+
+The training procedure includes:
+
+- Feature transformation.
+- Feature standardization.
+- Logistic regression training.
+- Classification error evaluation.
+
+The source sample is divided into training and test datasets.
+
+### Results
+
+| Indicator | Result |
+|---|---:|
+| Source training observations | 700 |
+| Source test observations | 300 |
+| Source training error | 8.71% |
+| Source test error | 9.33% |
+
+The model achieves a relatively low error on source observations that were not used during training.
+
+The next objective is to study its behavior when applied to the target domain.
+
+## 8. Evaluation of Transfer to the Target Domain
+
+The previously trained model is applied to target data without retraining.
+
+The objective is to compare the performance of the same classifier on both domains.
+
+The experimental results are:
+
+| Evaluation | Empirical Error |
+|---|---:|
+| Source test | 9.33% |
+| Target domain | 8.33% |
+
+In this simulation, the empirical error observed on the target sample is slightly lower than the error obtained on the source test set.
+
+This result shows that a distribution shift does not systematically lead to a deterioration in performance.
+
+However, it does not mean that transfer is always beneficial.
+
+Performance depends particularly on the distributions, labeling functions, and characteristics of the simulation.
+
+This observation motivates the study of divergences and theoretical bounds.
+
+## 9. Experimental Estimation of Divergences
+
+Part of the research involves connecting mathematical concepts with numerical estimates.
+
+### 9.1. H-Divergence Estimation
+
+One approach consists of training a classifier to distinguish source observations from target observations.
+
+The predictions of this classifier provide an approximation of the separability between the two domains.
+
+In the experiment conducted, the estimate obtained was:
+
+$$
+\widehat{d}_{\mathcal{H}} \approx 0.8867
+$$
+
+This result indicates that the two distributions exhibit differences detectable by the method used.
+
+### 9.2. HΔH-Divergence Estimation
+
+The divergence based on disagreements between hypotheses is also studied.
+
+A numerical approximation produced the following result:
+
+$$
+\widehat{d}_{\mathcal{H}\Delta\mathcal{H}}
+\approx 0.1807
+$$
+
+This value is an approximation that depends on the experimental procedure and the hypotheses considered.
+
+It should not be interpreted as the exact value of the theoretical supremum.
+
+### 9.3. Minimum Joint Error Estimation
+
+The minimum joint error was also approximated experimentally.
+
+The result obtained was:
+
+$$
+\widehat{\lambda}\approx 0.1613
+$$
+
+This estimate makes it possible to study whether good performance can be achieved simultaneously on both domains within the considered family of models.
+
+## 10. Numerical Application of the Bounds
+
+The estimated quantities are then used to illustrate the theoretical bounds studied.
+
+The numerical calculations from the experiments provide the following results:
+
+| Quantity Studied | Result |
+|---|---:|
+| Estimated empirical H-divergence | 0.8867 |
+| Approximated HΔH-divergence | 0.1807 |
+| Estimated minimum joint error | 0.1613 |
+| Numerical bound for Theorem 2 | 2.0513 |
+| Minimum calculated bound for Theorem 3 | 2.0573 |
+
+The numerical values of the bounds may exceed 1, even though a classification error lies between 0 and 1.
+
+Such a bound remains mathematically consistent with the inequality but does not provide an informative guarantee about the actual error.
+
+These experiments therefore primarily illustrate the contributions of the different terms and their interactions.
+
+They also show that theoretical guarantees can be relatively loose in certain experimental configurations.
+
+## 11. Weighted Learning Across Domains
+
+The research also investigates a strategy combining source and target data.
+
+The idea is to assign different weights to the errors from the two domains.
+
+We consider a weighted empirical risk of the form:
+
+$$
+\widehat{\varepsilon}_{\alpha}(h)
+=
+\alpha\widehat{\varepsilon}_T(h)
++
+(1-\alpha)\widehat{\varepsilon}_S(h)
+$$
+
+where:
+
+$$
+\alpha\in[0,1]
+$$
+
+The parameter $\alpha$ controls the relative importance assigned to target data.
+
+When $\alpha$ is close to 0, training places greater weight on the source domain.
+
+When $\alpha$ is close to 1, it places greater weight on the target domain.
+
+This approach makes it possible to study the trade-off between using a larger source sample and incorporating target domain data.
+
+The research also examines the effect of this parameter on the terms appearing in the studied bounds.
+
+## 12. Tools and Technical Environment
+
+The experiments were conducted using Python.
+
+The main libraries used were:
+
+| Technology | Purpose |
+|---|---|
+| Python | Implementation of the experiments |
+| NumPy | Distribution generation and numerical computation |
+| Pandas | Organization of results and tables |
+| Matplotlib | Visualization of data and decision boundaries |
+| Scikit-learn | Logistic regression, standardization, and evaluation |
+| Jupyter Notebook | Development and presentation of experiments |
+| LaTeX | Writing the scientific report |
+
+The project includes scripts that reproduce the simulations, numerical estimates, and visualizations.
+
+## 13. Challenges and Limitations of the Study
+
+The research required connecting abstract theoretical results with numerical experiments.
+
+Several challenges arise from this approach.
+
+### Divergence Estimation
+
+The theoretical definitions involve suprema over hypothesis classes.
+
+These quantities cannot necessarily be calculated exactly in practice.
+
+Their estimation therefore requires selecting approximation procedures.
+
+### Influence of Hypothesis Classes
+
+Divergences depend on the family of models being studied.
+
+The results obtained are therefore not independent of the chosen hypotheses.
+
+### Difference Between Empirical and Theoretical Error
+
+Errors observed on finite samples do not correspond exactly to the errors defined over the underlying distributions.
+
+This distinction is particularly relevant to the concentration terms appearing in the bounds.
+
+### Limitations of Synthetic Data
+
+The experiments are based on artificial distributions with known properties.
+
+This framework makes it possible to illustrate the concepts studied but is not sufficient to establish a method's performance on real-world data.
+
+### Interpretation of the Bounds
+
+Some numerically calculated bounds are greater than 1.
+
+They remain mathematically valid within the considered inequalities but become less informative for controlling classification error.
+
+## 14. Skills Applied
+
+### Statistical Learning Theory
+
+Understanding generalization errors and the assumptions required for transfer between domains.
+
+### Machine Learning
+
+Developing and evaluating supervised classification models.
+
+### Mathematical Reasoning
+
+Studying divergences, hypothesis spaces, and theoretical bounds.
+
+### Statistics
+
+Analyzing distributions, estimating empirical quantities, and interpreting results.
+
+### Python Programming
+
+Developing numerical simulations, training models, and automating calculations.
+
+### Scientific Visualization
+
+Representing distributions, labeling probabilities, and decision boundaries.
+
+### Critical Analysis
+
+Distinguishing between theoretical results, numerical approximations, and empirical performance.
+
+## 15. Research Summary
+
+This research project allowed me to deepen my understanding of the mathematical foundations of Machine Learning.
+
+In particular, it helped me understand that a model's performance on its training domain is not sufficient to guarantee its ability to generalize to a different domain.
+
+Studying divergences and theoretical bounds helped me identify the various factors that can influence knowledge transfer.
+
+Implementing the Python experiments was also an important part of the research.
+
+It allowed me to compare theoretical results with numerical observations and better understand the limitations of the approximations used.
+
+This project therefore illustrates my interest in the theoretical and experimental aspects of Machine Learning, as well as my ability to apply mathematics, statistics, and programming to investigate a Data Science problem.
+
+## 16. Resources
+
+**Project:** Domain Adaptation — Research Project.
+
+**Program:** Master's Degree Year 1 in Mathematics and Applications, Data Science specialization.
+
+**Institution:** University of Angers.
+
+**Technologies:** Python, NumPy, Pandas, Matplotlib, Scikit-learn, and LaTeX.
+
+**Resources available on GitHub:**
+
+- Scientific report.
+- Research presentation.
+- Commented Python code.
+- Jupyter Notebook.
+- Experimental visualizations.
+- Numerical results.
+
+[Access the GitHub repository ↗](https://github.com/jcgeorges/Adaptation-de-domaine){.project-button target="_blank"}
+
+:::

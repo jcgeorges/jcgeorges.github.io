@@ -1,0 +1,47 @@
+---
+title: "Sparse Graph Inference"
+description: "Study of statistical methods for estimating sparse dependency structures."
+title-block-style: none
+toc: true
+---
+
+::: {.project-detail}
+
+[← Back to research projects](../research.qmd){.project-back}
+
+**RESEARCH PROJECT · STATISTICS**
+
+# Sparse Graph Inference
+
+*Study of the estimation of dependency structures from data.*
+
+## 1. Overview
+
+Graph inference consists of identifying a structure that represents relationships between multiple variables.
+
+In a statistical graph, vertices can represent variables, while edges can represent certain dependency relationships.
+
+The concept of sparsity consists of favoring a structure with a limited number of connections.
+
+## 2. Scientific Problem
+
+As the number of variables increases, identifying relevant relationships becomes more complex.
+
+The general objective is to understand how to estimate an informative dependency structure while limiting unnecessary connections.
+
+## 3. Statistical Approach
+
+Graph inference methods involve concepts from multivariate modeling, statistical estimation, and sparsity.
+
+The methods actually studied in this research project will be detailed based on the corresponding report.
+
+## 4. Skills Applied
+
+- Multivariate statistics.
+- Dependency modeling.
+- Graph structure analysis.
+- Mathematical reasoning.
+
+*Detailed scientific presentation to be completed based on the research conducted.*
+
+:::

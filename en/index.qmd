@@ -1,0 +1,145 @@
+---
+title: "Home"
+page-layout: full
+toc: false
+---
+
+```{=html}
+<div class="portfolio-home">
+
+  <!-- HERO SECTION -->
+  <section class="home-hero">
+    <div class="hero-content">
+      <span class="hero-label">PORTFOLIO · DATA SCIENCE & ARTIFICIAL INTELLIGENCE</span>
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1>Jean <span class="gradient-text">Georges</span></h1>
+      <h2>Data Science · Machine Learning · Data Analytics</h2>
+      <p class="hero-description">
+        I'm a second-year Master's student in Data Science at the University of Angers, France,
+        interested in data analysis, statistical modelling, and artificial intelligence.
+      </p>
+      <p class="hero-description">
+        Through academic and personal projects, I develop skills spanning data preparation,
+        predictive modelling, and visualization using Python, R, SQL, Power BI,
+        and Big Data technologies.
+      </p>
+
+      <div class="internship-banner">
+        <span class="internship-status">● SEEKING AN INTERNSHIP</span>
+        <h3>Data Science / Data Analytics Internship</h3>
+        <p><strong>Duration:</strong> 4–6 months &nbsp; · &nbsp; <strong>Available from:</strong> March 2027</p>
+        <p><strong>Location:</strong> Open to opportunities throughout France, including the Paris region.</p>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="projects.html" class="btn-main">Explore my projects →</a>
+        <a href="../documents/cv.pdf" class="btn-outline" target="_blank">View my résumé ↓</a>
+        <a href="contact.html" class="btn-outline">Get in touch</a>
+      </div>
+    </div>
+
+    <!-- CSS ILLUSTRATION -->
+    <div class="hero-visual">
+      <div class="visual-circle">
+        <div class="visual-center"><span class="visual-icon">AI</span><span>Data Science</span></div>
+        <div class="floating-card card-python">Python</div>
+        <div class="floating-card card-ml">Machine Learning</div>
+        <div class="floating-card card-rl">Reinforcement Learning</div>
+        <div class="floating-card card-sql">SQL</div>
+        <div class="floating-card card-bi">Power BI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section class="skills-section">
+    <div class="section-heading">
+      <span class="section-label">TECHNICAL SKILLS</span>
+      <h2>My areas of <span>expertise</span></h2>
+      <p>A multidisciplinary approach combining statistics, programming,
+         machine learning, visualization, and large-scale data processing.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">⌘</div>
+        <h3>Programming & Data</h3>
+        <p>Preparing, processing, and analyzing structured and unstructured data.</p>
+        <div class="skill-tags"><span>Python</span><span>R</span><span>SQL</span><span>Pandas</span><span>PostgreSQL</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◈</div>
+        <h3>Machine Learning & Statistics</h3>
+        <p>Predictive modelling, statistical analysis, supervised learning, and model evaluation.</p>
+        <div class="skill-tags"><span>Scikit-learn</span><span>Regression</span><span>Classification</span><span>PCA</span><span>Time Series</span><span>Econometrics</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◎</div>
+        <h3>Deep Learning & AI</h3>
+        <p>Exploring neural networks and deep learning methods through practical projects.</p>
+        <div class="skill-tags"><span>PyTorch</span><span>Neural Networks</span><span>Deep Learning</span><span>In progress</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◇</div>
+        <h3>Reinforcement Learning</h3>
+        <p>Developing and testing autonomous agents for sequential decision-making.</p>
+        <div class="skill-tags"><span>Reinforcement Learning</span><span>DQN</span><span>PyTorch</span><span>In progress</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">▥</div>
+        <h3>Data Visualization & BI</h3>
+        <p>Creating interactive dashboards and visual analyses to support decisions.</p>
+        <div class="skill-tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Matplotlib</span><span>Seaborn</span><span>Data Visualization</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⌁</div>
+        <h3>Big Data & Data Engineering</h3>
+        <p>Building data pipelines and exploring distributed data processing environments.</p>
+        <div class="skill-tags"><span>PySpark</span><span>Databricks</span><span>Django</span><span>Docker</span><span>REST APIs</span><span>Git</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section class="featured-section">
+    <div class="section-heading">
+      <span class="section-label">SELECTED WORK</span>
+      <h2>Featured <span>projects</span></h2>
+      <p>Hands-on work in analytics, statistical modelling, business intelligence, and Python development.</p>
+    </div>
+    <div class="featured-grid">
+      <div class="featured-card">
+        <span class="featured-category">BUSINESS INTELLIGENCE</span>
+        <h3>AdventureWorks Sales</h3>
+        <p>Analyzing sales performance and building an interactive Power BI dashboard.</p>
+        <div class="skill-tags"><span>Power BI</span><span>DAX</span><span>Power Query</span></div>
+        <a href="projects/adventureworks.html" class="featured-link">Explore the project →</a>
+      </div>
+      <div class="featured-card">
+        <span class="featured-category">DATA ENGINEERING</span>
+        <h3>Enron Discovery</h3>
+        <p>Building a Django application to import, structure, and explore over 500,000 emails.</p>
+        <div class="skill-tags"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>Docker</span></div>
+        <a href="projects/enron.html" class="featured-link">Explore the project →</a>
+      </div>
+      <div class="featured-card">
+        <span class="featured-category">STATISTICS & MACHINE LEARNING</span>
+        <h3>House Price Prediction</h3>
+        <p>Econometric analysis of house prices and comparison of linear and regularized regression methods.</p>
+        <div class="skill-tags"><span>R</span><span>OLS</span><span>PCR / PLS</span><span>Ridge / Lasso</span></div>
+        <a href="projects/real-estate.html" class="featured-link">Explore the project →</a>
+      </div>
+    </div>
+    <div class="featured-action"><a href="projects.html" class="btn-main">View all projects →</a></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="home-contact">
+    <span class="section-label">CONTACT</span>
+    <h2>Let's connect.</h2>
+    <p>I'm seeking a 4–6 month internship starting in March 2027 and welcome opportunities
+       in Data Science, Data Analytics, Machine Learning, Business Intelligence, and Data Engineering.</p>
+    <a href="contact.html" class="btn-contact">Get in touch →</a>
+  </section>
+</div>
+```

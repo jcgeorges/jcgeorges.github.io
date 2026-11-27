@@ -1,0 +1,114 @@
+---
+title: "Génération d'images fractales par IFS"
+description: "Application des systèmes de fonctions itérées et du théorème du point fixe à la génération de fractales."
+title-block-style: none
+toc: true
+---
+
+::: {.project-detail}
+
+[← Retour aux travaux de recherche](../research.qmd){.project-back}
+
+**TRAVAIL DE RECHERCHE · MATHÉMATIQUES APPLIQUÉES**
+
+# Génération d'images fractales par IFS
+
+*Étude mathématique et implémentation Python de systèmes de fonctions itérées.*
+
+**Encadrement :** Rodolphe Garbit — Université d'Angers
+
+**Technologies :** Python · NumPy · Matplotlib
+
+[Consulter le code et les résultats sur GitHub ↗](https://github.com/jcgeorges/generation-fractales-ifs){.project-button target="_blank"}
+
+## 1. Présentation du projet
+
+Ce travail de recherche porte sur la génération algorithmique d'images fractales à l'aide de systèmes de fonctions itérées, appelés IFS (*Iterated Function Systems*).
+
+Certaines figures fractales peuvent être décrites comme les attracteurs d'un ensemble de transformations contractantes.
+
+L'objectif du projet était de comprendre les fondements mathématiques de cette construction et de programmer une méthode permettant de générer des images fractales.
+
+## 2. Fondements mathématiques
+
+Le projet s'appuie sur plusieurs notions :
+
+- Les espaces métriques complets.
+- Les ensembles compacts.
+- La distance de Hausdorff.
+- Les applications contractantes.
+- Le théorème du point fixe de Banach.
+- Les systèmes de fonctions itérées.
+
+Le théorème du point fixe permet de justifier l'existence et l'unicité de l'attracteur associé à un système de transformations contractantes sur un espace approprié.
+
+## 3. Principe des systèmes de fonctions itérées
+
+Un IFS est constitué d'un ensemble fini de transformations contractantes.
+
+Dans le cas de transformations affines du plan, chaque application peut s'écrire :
+
+$$
+w_i(x) = A_i x + b_i
+$$
+
+où :
+
+- $A_i$ représente une transformation linéaire.
+- $b_i$ représente un vecteur de translation.
+- $x$ représente un point du plan.
+
+Les transformations peuvent combiner contractions, rotations et translations.
+
+En appliquant successivement ces transformations à une figure initiale, on obtient des approximations de l'attracteur fractal.
+
+## 4. Implémentation Python
+
+Une partie du projet a consisté à développer un programme permettant de construire et d'afficher les fractales.
+
+Plusieurs fonctions ont été réalisées :
+
+| Fonction | Utilisation |
+|---|---|
+| `rotation()` | Appliquer une rotation à un point |
+| `transformation()` | Combiner rotation, contraction et translation |
+| `gen_fractal()` | Générer les figures à chaque itération |
+| `fractale()` | Afficher les résultats avec Matplotlib |
+
+NumPy permet de réaliser les opérations matricielles nécessaires aux transformations.
+
+Matplotlib est utilisé pour visualiser les figures générées.
+
+## 5. Figures étudiées
+
+Le travail comprend notamment l'étude de plusieurs fractales :
+
+- Le triangle de Sierpiński.
+- La fougère de Barnsley.
+- Le flocon de Koch.
+- Le carré de Vicsek.
+
+Les programmes développés permettent notamment d'expérimenter la génération itérative de différentes figures, dont la fougère et le triangle de Sierpiński.
+
+## 6. Résultats et enseignements
+
+Le projet met en évidence le lien entre un résultat mathématique abstrait, le théorème du point fixe, et une application informatique concrète.
+
+La génération des fractales permet d'observer comment des transformations simples, appliquées de manière répétée, peuvent produire des structures géométriques complexes.
+
+## 7. Compétences mobilisées
+
+- Mathématiques appliquées.
+- Analyse et géométrie.
+- Programmation Python.
+- Calcul matriciel avec NumPy.
+- Visualisation scientifique avec Matplotlib.
+- Traduction d'une méthode théorique en algorithme.
+
+## 8. Ressources
+
+**Encadrant :** Rodolphe Garbit, Université d'Angers.
+
+**Cadre :** Travail de recherche universitaire — 2 ECTS.
+
+:::

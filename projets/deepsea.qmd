@@ -1,0 +1,164 @@
+---
+title: "Deep Sea Adventure — Développement d'un jeu en Python"
+description: "Implémentation d'un jeu de stratégie en Python avec programmation orientée objet, moteur de jeu et joueur automatique."
+categories:
+  - Python
+  - Intelligence artificielle
+  - Développement logiciel
+toc: true
+---
+
+::: {.project-detail}
+
+[← Retour aux projets](../projects.qmd){.project-back}
+
+**PROJET UNIVERSITAIRE · PROGRAMMATION ORIENTÉE OBJET**
+
+# Deep Sea Adventure
+
+*Implémentation d'un jeu de société en Python avec un moteur de jeu modulaire et un joueur automatique.*
+
+**Technologies :** Python · Programmation orientée objet · Algorithmique · Tests unitaires
+
+**Type :** Projet universitaire réalisé en équipe
+
+[Consulter le code sur GitHub ↗](https://github.com/jcgeorges/deepsea_game){.project-button target="_blank"}
+
+## 1. Contexte du projet
+
+Deep Sea Adventure est un jeu de société dans lequel plusieurs explorateurs plongent à la recherche de trésors sous-marins.
+
+Les joueurs partagent une même réserve d'oxygène. Chaque trésor récupéré augmente les gains potentiels, mais réduit également la capacité de déplacement et accélère la consommation d'oxygène.
+
+Chaque joueur doit donc prendre une décision stratégique : poursuivre l'exploration pour récupérer davantage de trésors ou revenir au sous-marin avant l'épuisement de l'oxygène.
+
+Ce projet universitaire avait pour objectif de reproduire les mécanismes du jeu à travers une application Python, en appliquant les principes de la programmation orientée objet.
+
+## 2. Objectifs
+
+Les principaux objectifs du projet étaient les suivants :
+
+- Traduire les règles d'un jeu de société en algorithmes.
+- Concevoir une architecture logicielle modulaire.
+- Gérer plusieurs joueurs et les différentes phases d'une partie.
+- Implémenter les mécanismes de déplacement et de consommation d'oxygène.
+- Développer un joueur automatique capable de prendre des décisions.
+- Vérifier le comportement du moteur de jeu à l'aide de tests.
+
+## 3. Conception et architecture
+
+L'application repose sur une architecture orientée objet.
+
+Cette approche permet de représenter séparément les différents éléments du jeu et de répartir les responsabilités entre plusieurs classes.
+
+| Classe | Responsabilité |
+|---|---|
+| `Game` | Coordination des manches et gestion du déroulement de la partie |
+| `Player` | Représentation et gestion des joueurs |
+| `Board` | Organisation du plateau et des positions |
+| `Treasure` | Représentation des trésors |
+| `Dice` | Simulation des dés |
+| `AIPlayer` | Gestion des décisions du joueur automatique |
+
+Cette séparation facilite la maintenance, les tests et l'évolution du programme.
+
+## 4. Implémentation du moteur de jeu
+
+Le moteur de jeu prend en charge les principales mécaniques de Deep Sea Adventure.
+
+### Gestion des déplacements
+
+Les déplacements dépendent du résultat des dés, de la direction du joueur et du nombre de trésors transportés.
+
+La présence d'autres joueurs sur le plateau doit également être prise en compte.
+
+### Gestion de l'oxygène
+
+Les explorateurs partagent une réserve d'oxygène commune.
+
+La consommation d'oxygène dépend des trésors transportés par les joueurs encore en exploration.
+
+Cette mécanique impose une gestion dynamique de l'état de la partie.
+
+### Gestion des trésors et des scores
+
+Le programme gère la récupération des trésors, leur conservation en cas de retour au sous-marin et leur perte lorsque les conditions de retour ne sont pas respectées.
+
+Les scores sont calculés à partir des trésors rapportés au cours des trois manches.
+
+### Gestion des joueurs
+
+Le programme permet de jouer avec plusieurs participants, en mode joueur contre joueur ou joueur contre intelligence artificielle.
+
+## 5. Développement d'un joueur automatique
+
+Une partie du projet porte sur l'implémentation d'un joueur contrôlé par une intelligence artificielle simple.
+
+L'objectif est de permettre à l'agent de prendre des décisions en fonction de la situation du jeu.
+
+La stratégie repose notamment sur :
+
+- La quantité d'oxygène disponible.
+- La distance séparant le joueur du sous-marin.
+- La valeur des trésors.
+- Le risque associé à la poursuite de l'exploration.
+
+Le joueur automatique utilise des règles heuristiques pour déterminer s'il doit continuer à explorer ou commencer son retour.
+
+
+## 6. Tests et validation
+
+Des tests unitaires ont été développés pour vérifier plusieurs mécanismes du jeu :
+
+- La validité des déplacements.
+- La consommation d'oxygène.
+- Le calcul des scores.
+- Les conditions de fin de manche.
+- Les conditions de victoire.
+
+Ces tests participent à la fiabilité du moteur de jeu et facilitent l'identification d'éventuelles erreurs.
+
+## 7. Résultats obtenus
+
+Le projet a abouti à une implémentation Python des principales règles de Deep Sea Adventure.
+
+L'application comprend notamment :
+
+- Un moteur de jeu orienté objet.
+- La gestion de plusieurs joueurs.
+- Une représentation textuelle de la partie.
+- Un mode joueur contre joueur.
+- Un mode joueur contre IA.
+- Des tests unitaires portant sur les principales règles.
+
+L'organisation modulaire constitue également une base pour d'éventuelles évolutions de l'application.
+
+## 8. Compétences développées
+
+Ce projet a permis de mobiliser plusieurs compétences en développement logiciel :
+
+- **Python :** programmation et manipulation de structures de données.
+- **Programmation orientée objet :** classes, objets et séparation des responsabilités.
+- **Algorithmique :** traduction des règles du jeu en logique informatique.
+- **Intelligence artificielle :** conception d'une stratégie de décision heuristique.
+- **Tests logiciels :** vérification du comportement des différentes fonctionnalités.
+- **Travail en équipe :** développement collaboratif d'une application.
+
+## 9. Perspectives d'amélioration
+
+Plusieurs évolutions sont envisageables :
+
+- Enrichir l'interface graphique.
+- Comparer différentes stratégies de joueurs automatiques.
+- Ajouter des statistiques sur les parties.
+- Expérimenter des méthodes d'apprentissage par renforcement.
+
+
+## 10. Ressources
+
+[Consulter le code sur GitHub ↗](https://github.com/jcgeorges/deepsea_game){.project-button target="_blank"}
+
+**Cadre :** Projet universitaire en programmation orientée objet réalisé en groupe.
+
+
+:::
