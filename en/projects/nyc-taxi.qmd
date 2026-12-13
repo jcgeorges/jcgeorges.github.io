@@ -1,0 +1,393 @@
+---
+title: "NYC Taxi — Large-Scale Trip Duration Prediction"
+description: "Spark and Databricks Lakehouse pipeline processing more than 20 million NYC taxi trips, with trip duration prediction using specialized models."
+title-block-style: none
+categories:
+  - Data Science
+  - Big Data
+  - Data Engineering
+  - Machine Learning
+toc: true
+---
+
+::: {.project-detail}
+
+[← Back to projects](../projects.qmd){.project-back}
+
+**INDIVIDUAL UNIVERSITY PROJECT · BIG DATA & MACHINE LEARNING**
+
+# NYC Taxi — Large-Scale Trip Duration Prediction
+
+*Large-scale analysis of New York City taxi trips and prediction of trip durations using Apache Spark, Databricks, and geographic segmentation.*
+
+**Technologies:** Python · PySpark · Apache Spark · Databricks · Delta Lake · Unity Catalog · Spark MLlib · Scikit-learn · SQL
+
+**Fields:** Data Engineering · Data Analytics · Data Science · Machine Learning
+
+**Context:** Master's Year 2 in Data Science — University of Angers · Individual project (2026)
+
+**Status:** Analysis and modeling completed; production deployment considered as future work.
+
+[View the code and notebooks on GitHub ↗](https://github.com/jcgeorges/nyc-taxi-big-data){.project-button target="_blank"}
+
+## 1. Business Context
+
+Predicting trip duration is an important challenge for urban mobility services.
+
+Reliable estimates can help improve passenger information, travel planning, and resource allocation.
+
+However, urban trips form a heterogeneous population. Journeys within a single geographic zone have different characteristics from those connecting several boroughs.
+
+A single global predictive approach may therefore obscure the specific characteristics of different trip categories.
+
+This project investigates the benefits of geographic segmentation and distributed computing in addressing this challenge.
+
+## 2. Research Questions
+
+To what extent can temporal and geographic information available before departure be used to predict NYC taxi trip durations?
+
+Can trip segmentation, model regularization, and increased training-data volume improve predictive performance?
+
+## 3. Project Objectives
+
+### Data Engineering
+
+- Build a Lakehouse architecture using Delta Lake.
+- Ingest and process over 20 million observations.
+- Ensure data quality, integrity, and traceability.
+- Organize data by trip category.
+- Investigate Apache Spark optimization mechanisms.
+
+### Data Analytics
+
+- Characterize the different types of trips.
+- Compare their duration and distance distributions.
+- Study hourly and weekly variations.
+- Identify the main geographic routes.
+- Analyze the relationships between duration, distance, and speed.
+
+### Data Science
+
+- Measure the predictive value of input features.
+- Build global and specialized models.
+- Investigate LASSO regularization.
+- Evaluate the effect of training-data volume.
+- Compare scikit-learn and Spark MLlib.
+- Identify the best trade-off between accuracy and computational cost.
+
+## 4. Dataset
+
+The data comes from the New York City Taxi and Limousine Commission (NYC TLC).
+
+Official source: <https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page>
+
+| Indicator | Value |
+|---|---:|
+| Study period | January–June 2024 |
+| Parquet files | 6 |
+| Raw trips | 20,332,093 |
+| Original business variables | 19 |
+| Geographic reference entries | 265 |
+| Trips after cleaning | 19,946,972 |
+| Removed observations | 385,121 |
+| Retention rate | 98.11% |
+| Variables after enrichment | 36 |
+| Silver tables | 6 |
+
+The dataset includes pickup and drop-off times, geographic zones, travel distances, and fare information.
+
+## 5. Project Architecture
+
+The pipeline follows a three-layer Medallion architecture.
+
+### Bronze — Ingestion
+
+- Distributed loading of Parquet and CSV files.
+- Preservation of raw data.
+- Schema definition and validation.
+- Addition of data lineage fields.
+- Transactional storage in Delta Lake format.
+
+Two main tables are created: `bronze_trips` and `bronze_zones`.
+
+### Silver — Data Quality and Segmentation
+
+- Missing-value audits.
+- Duplicate detection.
+- Checks for temporal and numerical anomalies.
+- Validation of geographic identifiers.
+- Calculation of trip duration and average speed.
+- Temporal and geographic enrichment.
+- Cleaning thresholds adapted to each population.
+- Creation of six specialized Silver tables.
+
+| Table | Number of trips |
+|---|---:|
+| silver_intra_zone | 820,739 |
+| silver_intra_borough | 16,448,881 |
+| silver_inter_borough | 2,439,846 |
+| silver_external | 50,155 |
+| silver_external_unspecified | 76,725 |
+| silver_unknown | 110,626 |
+
+A global view combines all six populations without materializing another copy of the data.
+
+### Gold — Analytical Outputs
+
+Aggregated tables were built for descriptive statistics, distributions, temporal variations, geographic routes, and experimental results.
+
+### Machine Learning
+
+Predictive pipelines were built using Spark MLlib to evaluate models and compare learning strategies.
+
+## 6. Data Quality Approach
+
+The initial audit identified, among other issues:
+
+- 364,322 zero-distance trips;
+- 300 trips with negative duration;
+- 5,877 zero-duration trips;
+- 229,405 trips with positive durations shorter than one minute;
+- 20,211 trips lasting more than 120 minutes;
+- 1,975,985 observations simultaneously missing five secondary variables;
+- one duplicate row across all business variables.
+
+Some distances and speeds were clearly incompatible with taxi journeys.
+
+Instead of applying identical thresholds to every observation, anomalies were analyzed separately for each geographic trip category.
+
+This approach helps limit disproportionate cleaning effects on particular populations.
+
+## 7. Main Exploratory Analysis Results
+
+| Indicator | Within zone | Within borough | Between boroughs |
+|---|---:|---:|---:|
+| Number of trips | 820,739 | 16,448,881 | 2,439,846 |
+| Mean duration (min) | 5.57 | 13.41 | 37.92 |
+| Median duration (min) | 4.33 | 11.67 | 34.20 |
+| Standard deviation (min) | 5.74 | 8.10 | 18.71 |
+| Mean distance (miles) | 0.71 | 2.13 | 11.77 |
+| Distance–duration correlation | 0.7089 | 0.6788 | 0.5863 |
+
+Trips between boroughs last, on average, 6.8 times as long as trips within a single zone.
+
+Their mean duration also varies from approximately 22 minutes at night to 50 minutes in mid-afternoon.
+
+These findings reveal strong geographic and temporal heterogeneity, motivating the use of specialized models.
+
+## 8. Distributed Processing Optimization
+
+The experiments investigated the following mechanisms:
+
+- Lazy Evaluation.
+- Broadcast Hash Join.
+- Column Pruning.
+- Predicate Pushdown.
+- Adaptive Query Execution.
+- Shuffle.
+- Partial and final aggregations.
+- Physical execution plan analysis.
+- Photon execution engine.
+
+| Experiment | Reference time | Alternative time | Observed reduction |
+|---|---:|---:|---:|
+| Direct access to a specialized table | 0.6399 s | 0.4466 s | 30.21% |
+| Explicit broadcast | 0.8035 s | 0.7569 s | 5.80% |
+| Reading one column rather than six | 0.4736 s | 0.4193 s | 11.45% |
+
+Physical execution plans show that Spark automatically prunes irrelevant branches of the global view and, in the tested configurations, selects an appropriate broadcast strategy.
+
+These gains are specific to the experiments conducted and should not be interpreted as general performance guarantees.
+
+## 9. Machine Learning Methodology
+
+### Target Variable
+
+Actual trip duration, expressed in minutes.
+
+### Input Features
+
+- Pickup hour.
+- Day of the week.
+- Pickup zone identifier.
+- Drop-off zone identifier.
+
+The models assume that the destination is known before departure.
+
+Actual traveled distance, average speed, arrival time, and fare amounts are excluded from model inputs to prevent data leakage.
+
+### Preprocessing Pipeline
+
+- `StringIndexer`.
+- `OneHotEncoder`.
+- `VectorAssembler`.
+- `LinearRegression`.
+
+### Temporal Validation
+
+| Split | Period |
+|---|---|
+| Training | January–April 2024 |
+| Validation | May 2024 |
+| Test | June 2024 |
+
+Maximum number of training observations: **12,644,967**.
+
+Number of observations in the final test sample: **99,612**.
+
+### Models Evaluated
+
+- Constant-prediction baseline.
+- Regression using temporal features only.
+- Regression using geographic features only.
+- Global linear regression.
+- Three specialized linear regressions.
+- Global LASSO.
+- Specialized LASSO.
+- Linear regression with scikit-learn.
+- Linear regression with Spark MLlib on 1% and 100% of the data.
+
+### Evaluation Metrics
+
+- Mean Absolute Error (MAE).
+- Root Mean Squared Error (RMSE).
+- Coefficient of determination (R²).
+- Training time.
+- Coefficient sparsity.
+
+## 10. Ablation Study
+
+| Configuration | MAE (min) | R² |
+|---|---:|---:|
+| Baseline | 9.5027 | -0.0157 |
+| Temporal features | 9.4301 | 0.0105 |
+| Geographic features | 7.5779 | 0.3671 |
+| Temporal and geographic features | 7.3843 | 0.4011 |
+
+Geographic features provide the main source of predictive information for the global model.
+
+Combining temporal and geographic features nevertheless improves performance.
+
+## 11. Final Predictive Results
+
+| Model | MAE (min) | RMSE (min) | R² | Time (s) |
+|---|---:|---:|---:|---:|
+| Baseline | 9.2876 | 13.9076 | -0.0084 | — |
+| Spark global — 1% | 7.2011 | 10.7689 | 0.3954 | 4.10 |
+| Spark global — 100% | 7.1566 | 10.6074 | 0.4134 | 20.93 |
+| Global LASSO | 7.1573 | 10.6078 | 0.4134 | 85.29 |
+| Specialized regressions | **6.1893** | **8.8272** | **0.5938** | **28.88** |
+| Specialized LASSO | 6.1893 | 8.8271 | 0.5938 | 94.52 |
+
+The selected solution uses **three specialized linear regressions without regularization**.
+
+Specialized LASSO achieves virtually identical predictive results but requires approximately 3.27 times more training time.
+
+## 12. Benefits of Geographic Segmentation
+
+| Trip type | Global MAE | Specialized MAE | Reduction |
+|---|---:|---:|---:|
+| Within zone | 10.20 | 3.19 | 68.72% |
+| Within borough | 6.01 | 5.78 | 3.79% |
+| Between boroughs | 13.50 | 9.75 | 27.80% |
+
+Specialized models improve MAE for each of the three analyzed populations.
+
+Segmentation is the main source of predictive improvement observed in this project, yielding a **13.52% reduction in overall MAE** relative to the global model.
+
+## 13. scikit-learn versus Spark MLlib
+
+| Configuration | Observations | MAE | Training time |
+|---|---:|---:|---:|
+| scikit-learn — 1% | 126,256 | 7.2005 | 1.33 s |
+| Spark MLlib — 1% | 126,256 | 7.2011 | 4.10 s |
+| Spark MLlib — 100% | 12,644,967 | 7.1566 | 20.93 s |
+
+On the same sample, the two libraries achieve almost identical predictive performance.
+
+Scikit-learn trains faster on the smaller sample, while Spark MLlib enables distributed training on more than 12.6 million observations.
+
+Increasing training-data volume slightly improves performance, but its contribution remains smaller than that of segmentation.
+
+## 14. Key Results
+
+- **20.3 million** taxi trips processed.
+- **98.11%** of observations retained.
+- **6 specialized Silver tables**.
+- **12.6 million** training observations.
+- **13.52%** reduction in MAE through segmentation.
+- **68.72%** reduction in MAE for within-zone trips.
+- **27.80%** reduction in MAE for between-borough trips.
+- **33.36%** reduction in MAE relative to the baseline.
+- **6.19 minutes** mean absolute error for the selected solution.
+- **0.594** overall R².
+- **28.88 seconds** observed total training time.
+
+## 15. Conclusion
+
+The experiments show that accounting for trip heterogeneity provides greater predictive gains in this study than increasing training-data volume alone or applying coefficient regularization.
+
+Geographic segmentation makes it possible to build models tailored to different trip populations.
+
+Apache Spark and Delta Lake also support an end-to-end processing, analysis, and modeling pipeline operating on millions of observations.
+
+## 16. Limitations
+
+- Data restricted to six months.
+- Destination assumed known before departure.
+- Modeling restricted to the three main trip categories within NYC.
+- Limited explanatory power of the within-zone model despite its lower MAE.
+- Influence of cleaning rules on the studied population.
+- Test set not fully independent of data-preparation decisions.
+- Training times measured from a single run.
+- No full-data scikit-learn comparison.
+- No production deployment.
+
+## 17. Future Improvements
+
+- Feature engineering from historical route statistics.
+- Pre-departure distance estimates.
+- Integration of weather and traffic information.
+- Random Forest and Gradient Boosted Trees experiments.
+- Hyperparameter tuning by trip category.
+- Validation on additional time periods.
+- Automated pipeline orchestration.
+- Experiment tracking with MLflow.
+- Prediction API deployment.
+- Data and model monitoring.
+
+These are proposed future improvements, **not features already implemented**.
+
+## 18. Skills Applied
+
+### Data Engineering
+
+Lakehouse architecture, Delta Lake, distributed ingestion, dimensional modeling, quality control, transformations, segmentation, and Spark optimization.
+
+### Data Science
+
+Descriptive statistics, supervised regression, L1 regularization, hyperparameter selection, categorical encoding, ablation studies, temporal validation, and predictive evaluation.
+
+### Data Analytics
+
+Exploratory analysis, population segmentation, KPI development, geographic flow analysis, and data visualization.
+
+### Software Engineering
+
+Modular notebook organization, reusable functions, automated checks, technical documentation, reproducibility, and Git version control.
+
+## 19. Deliverables
+
+The GitHub repository contains five notebooks covering the main project stages:
+
+- Bronze Ingestion.
+- Silver Preparation.
+- Exploratory Analysis.
+- Spark Performance.
+- Machine Learning.
+
+Technical documentation and a university report written in LaTeX are also included.
+
+[Access the GitHub repository ↗](https://github.com/jcgeorges/nyc-taxi-big-data){.project-button target="_blank"}
+
+:::

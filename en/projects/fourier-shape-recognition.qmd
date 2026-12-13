@@ -1,0 +1,451 @@
+---
+title: "Automatic Shape Recognition Using Fourier Descriptors"
+description: "Shape recognition using invariant Fourier descriptors, 1-NN classification, and a rock-paper-scissors application in Python."
+title-block-style: none
+categories:
+  - Python
+  - Computer Vision
+  - Machine Learning
+  - Signal Processing
+toc: true
+---
+
+::: {.project-detail}
+
+[← Back to projects](../projects.qmd){.project-back}
+
+**UNIVERSITY PROJECT · COMPUTER VISION & SIGNAL PROCESSING**
+
+# Automatic Shape Recognition Using Fourier Descriptors
+
+*Recognizing rock, paper, and scissors gestures using invariant frequency-domain descriptors.*
+
+**Technologies:** Python · NumPy · OpenCV · Pandas · Matplotlib · Jupyter Notebook
+
+**Context:** University project — Master's in Data Science, University of Angers
+
+[View the code and results on GitHub ↗](https://github.com/jcgeorges/fourier-shape-recognition){.project-button target="_blank"}
+
+## 1. Project Overview
+
+This project, carried out as part of the Data Science Master's program at the University of Angers, explores the use of the Fourier transform to represent, analyze, and automatically recognize shapes in images.
+
+The objective is to build a recognition method capable of identifying a shape regardless of its position, orientation, size, or the starting point used to traverse its contour.
+
+The approach consists of constructing invariant frequency-domain descriptors, followed by nearest-neighbor classification. An extension using Generic Fourier Descriptors (GFD) also investigates a representation based on the entire silhouette rather than only its contour.
+
+The final application is an automated rock-paper-scissors game that recognizes rock, paper, and scissors hand gestures and allows a user to play against the computer.
+
+## 2. Context and Problem Statement
+
+Automatic shape recognition is an important computer vision problem. The same shape can appear under different geometric configurations without changing its class.
+
+Direct comparison of pixels or contour coordinates has several limitations: in particular, it is sensitive to translations, orientation changes, and size variations.
+
+The central research question is:
+
+**How can we construct a compact and discriminative numerical representation of a shape that is independent of geometric transformations and enables automatic recognition?**
+
+The Fourier transform addresses this question by representing shapes in the frequency domain and using its mathematical properties to construct invariant features.
+
+## 3. Project Objectives
+
+- Represent a geometric contour as a periodic complex-valued signal.
+- Implement the discrete Fourier transform and its inverse, both mathematically and computationally.
+- Study shape reconstruction using a reduced number of harmonics.
+- Construct descriptors invariant to translation, rotation, scaling, and changes in contour starting point.
+- Implement an image-processing pipeline including segmentation, contour extraction, and contour resampling.
+- Develop a classification method based on distances between descriptors.
+- Study the influence of parameters on representation compactness and recognition performance.
+- Compare contour-based descriptors with Generic Fourier Descriptors.
+- Develop a functional automated rock-paper-scissors application.
+- Identify the method's limitations and possible improvements.
+
+## 4. Dataset
+
+The dataset consists of six images representing three shape classes.
+
+| Class | Reference images | Test images |
+|---|---:|---:|
+| Rock | 1 | 1 |
+| Paper | 1 | 1 |
+| Scissors | 1 | 1 |
+| **Total** | **3** | **3** |
+
+The reference images serve as prototypes for classification, while the test images assess the recognition capability of the method.
+
+Each contour is resampled to 100 equally spaced points to ensure a consistent representation and make descriptors comparable.
+
+In addition to the images, a synthetic geometric shape—a square—is used to validate the mathematical properties of the Fourier transform under controlled conditions.
+
+## 5. Methodology
+
+### 5.1. Geometric Modeling and Complex Representation
+
+The first step is to construct a synthetic square contour using 100 equally spaced points.
+
+Each contour point, initially represented by two spatial coordinates, is associated with a complex number:
+
+$$
+z(n)=x(n)+jy(n)
+$$
+
+The two-dimensional contour is thus transformed into a one-dimensional periodic complex-valued signal:
+
+$$
+Z=(z(0),z(1),\ldots,z(N-1))
+$$
+
+This representation makes it possible to apply frequency-analysis tools directly to geometric shapes without losing the information contained in the original coordinates.
+
+### 5.2. Discrete Fourier Transform
+
+The discrete Fourier transform decomposes the complex-valued signal into frequency components.
+
+The coefficients are calculated using the convention:
+
+$$
+C_p=\frac{1}{N}\sum_{n=0}^{N-1}
+z(n)e^{-j\frac{2\pi pn}{N}}
+$$
+
+A manual implementation of this transform was developed with NumPy to understand the underlying mathematical mechanisms.
+
+Spectrum analysis distinguishes:
+
+- The zero-frequency component, which represents the mean position of the contour.
+- Low frequencies, which describe its overall structure.
+- High frequencies, which contribute to the representation of geometric details.
+
+### 5.3. Reconstruction and Dimensionality Reduction
+
+The inverse Fourier transform reconstructs the contour from its frequency coefficients:
+
+$$
+z(n)=\sum_{p=0}^{N-1}
+C_pe^{j\frac{2\pi pn}{N}}
+$$
+
+To investigate how much information is needed to represent a shape, partial reconstruction retains only frequencies between $-K$ and $K$:
+
+$$
+z_K(n)=\sum_{p=-K}^{K}
+C_pe^{j\frac{2\pi pn}{N}}
+$$
+
+Several values of $K$ are studied to analyze the trade-off between reconstruction accuracy and the number of coefficients retained.
+
+This experiment demonstrates how a complex shape can be approximated using a lower-dimensional frequency-domain representation.
+
+### 5.4. Constructing Invariant Descriptors
+
+The mathematical properties of the Fourier transform are used to construct a representation invariant to four geometric transformations.
+
+| Transformation | Method |
+|---|---|
+| Translation | Remove the coefficient $C_0$ |
+| Rotation | Take the magnitude of the coefficients |
+| Scaling | Normalize by the spectral norm |
+| Change of contour starting point | Remove phase information |
+
+The invariant descriptor is defined as:
+
+$$
+D_p=
+\frac{|C_p|}
+{\sqrt{\sum_{q\neq0}|C_q|^2}}
+$$
+
+with:
+
+$$
+p\in\{-K,\ldots,-1,1,\ldots,K\}
+$$
+
+The dimension of the final descriptor is therefore:
+
+$$
+\dim(D)=2K
+$$
+
+For the project's main configuration, $K=12$, each shape is represented by a vector of 24 numerical features.
+
+This step is the core of the feature-engineering process: transforming raw geometric data into compact, normalized, and invariant features.
+
+### 5.5. Image Preprocessing
+
+An image-processing pipeline was developed using OpenCV to automatically convert images into complex-valued signals.
+
+It includes:
+
+- Reading images in grayscale.
+- Automatic binarization using Otsu's method when needed.
+- Applying morphological operations to reduce noise.
+- Identifying the main connected component.
+- Extracting the silhouette's outer contour.
+- Normalizing the contour traversal direction.
+
+This stage isolates relevant geometric information before transforming it into the frequency domain.
+
+### 5.6. Contour Resampling
+
+Contours extracted from images may contain different numbers of points.
+
+To make representations comparable, regular arc-length resampling is performed through linear interpolation.
+
+The cumulative distance along the contour is computed as:
+
+$$
+s_i=\sum_{j=0}^{i-1}
+\sqrt{(x_{j+1}-x_j)^2+(y_{j+1}-y_j)^2}
+$$
+
+Coordinates are then interpolated onto a regular grid of 100 points.
+
+This produces complex-valued signals of equal dimension regardless of the initial contour length.
+
+### 5.7. Experimental Validation of Invariances
+
+Invariance properties are experimentally tested on a synthetic shape and then on contours extracted from images.
+
+The transformations are applied separately and in combination.
+
+The resulting descriptors are compared with those of the original shapes using Euclidean distance:
+
+$$
+d(D,D')=\sqrt{\sum_{i=1}^{2K}(D_i-D'_i)^2}
+$$
+
+Additional experiments apply the transformations directly to images to study the effects of discretization, interpolation, and contour extraction.
+
+This approach distinguishes exact mathematical invariance for complex-valued signals from approximate invariance for digital images.
+
+### 5.8. Automatic Shape Classification
+
+A nearest-neighbor classifier is implemented using Fourier descriptors.
+
+Each reference image is associated with an invariant feature vector.
+
+For a new image, its descriptor is computed and compared with the descriptors of the three reference classes.
+
+The predicted class is the one minimizing Euclidean distance:
+
+$$
+\hat{y}=
+\underset{c\in\{\text{Rock, Paper, Scissors}\}}
+{\arg\min}
+\ d(D_{\text{test}},D_c)
+$$
+
+This is a 1-NN classification approach with one prototype per class.
+
+It is interpretable and does not require optimizing the parameters of a complex model.
+
+### 5.9. Influence of the Number of Harmonics
+
+Several values of $K$ are evaluated to determine how much frequency-domain information is needed for recognition.
+
+The analysis considers:
+
+- Feature-vector dimension.
+- Reconstruction accuracy.
+- Classification accuracy.
+- The trade-off between compactness and performance.
+- The computational complexity of distance calculations.
+
+Because comparing two descriptors requires work proportional to their dimension, the complexity is:
+
+$$
+\mathcal{O}(K)
+$$
+
+This experiment evaluates the benefits of dimensionality reduction for shape recognition.
+
+### 5.10. Extension to Generic Fourier Descriptors
+
+A second approach based on Generic Fourier Descriptors (GFD) is also studied.
+
+Unlike contour-based descriptors, this method uses the entire object silhouette.
+
+It involves:
+
+- Centering the silhouette.
+- Normalizing radial coordinates.
+- Converting Cartesian coordinates into polar coordinates.
+- Resampling on a radial and angular grid.
+- Applying a two-dimensional Fourier transform.
+- Selecting and normalizing frequency coefficients.
+
+Parameters $P$ and $Q$, associated respectively with radial and angular frequencies, control the representation dimension.
+
+Several configurations are compared to assess their influence on shape recognition.
+
+This extension compares two representation strategies: one based exclusively on the object's boundary, and another that also uses its interior region.
+
+### 5.11. Developing the Automated Rock-Paper-Scissors Game
+
+The recognition method is integrated into a rock-paper-scissors application.
+
+The system receives an image of the player's gesture, preprocesses it, computes its Fourier descriptors, and predicts its class.
+
+The computer then randomly selects one of the three possible gestures.
+
+The game outcome is automatically determined according to the rules.
+
+This application demonstrates how a mathematical image-recognition method can be integrated into a complete prediction and decision-making system.
+
+## 6. Experimental Results
+
+### Validation of Invariances
+
+Distances between descriptors of original and transformed contours are on the order of $10^{-16}$ to $10^{-14}$, numerically confirming the studied invariance properties within floating-point precision.
+
+When transformations are applied directly to images, small differences may remain because of pixel discretization and preprocessing operations.
+
+### Classification Performance
+
+All three test images are correctly recognized, corresponding to **100% accuracy on the available test set**.
+
+The study of different $K$ values gives the following results:
+
+| Number of harmonics $K$ | Descriptor dimension | Accuracy |
+|---:|---:|---:|
+| 1 | 2 | 100% |
+| 3 | 6 | 100% |
+| 8 | 16 | 100% |
+| 12 | 24 | 100% |
+| 20 | 40 | 100% |
+
+For the images considered, low-frequency components contain enough discriminative information to distinguish the three classes, even with just two features.
+
+The different Generic Fourier Descriptor configurations studied also correctly recognize all three test images.
+
+These results demonstrate the potential of compact frequency-domain representations for shape recognition in controlled settings.
+
+## 7. Solution Architecture
+
+The main pipeline follows these steps:
+
+**Image → Segmentation → Contour Extraction → Resampling → Complex Representation → Fourier Transform → Invariant Descriptors → Distance Calculation → Classification → Decision**
+
+All these operations are implemented as reusable Python functions, facilitating experimentation and application to new images.
+
+## 8. Technologies and Tools
+
+| Technology | Purpose |
+|---|---|
+| Python | Development of the processing and classification pipeline |
+| NumPy | Matrix operations, complex numbers, Fourier transforms, vector operations |
+| OpenCV | Segmentation, morphological processing, and contour extraction |
+| Pandas | Building distance matrices and analyzing performance |
+| Matplotlib | Visualizing contours, spectra, reconstructions, and experimental results |
+| Jupyter Notebook | Experimentation, mathematical documentation, and scientific programming |
+| Git | Project version control |
+| GitHub | Hosting and sharing source code |
+
+## 9. Skills Applied
+
+### Applied Mathematics
+
+- Discrete Fourier analysis.
+- Frequency-domain analysis.
+- Complex numbers and complex exponentials.
+- Geometric transformations.
+- Vector norms and distances.
+- Numerical interpolation.
+- Proof of invariance properties.
+- Algorithmic complexity analysis.
+
+### Computer Vision and Image Processing
+
+- Image preprocessing and segmentation.
+- Automatic thresholding.
+- Morphological transformations.
+- Connected-component analysis.
+- Contour extraction and representation.
+- Polar-coordinate manipulation.
+- Automatic shape recognition.
+
+### Data Science and Machine Learning
+
+- Feature engineering.
+- Frequency-domain feature extraction.
+- Invariant representation construction.
+- Data normalization.
+- Dimensionality reduction.
+- Supervised nearest-neighbor classification.
+- Distance-matrix analysis.
+- Performance evaluation.
+- Hyperparameter impact analysis.
+- Assessment of generalization limitations.
+
+### Programming and Software Engineering
+
+- Scientific Python programming.
+- Modular programming.
+- Multidimensional array manipulation.
+- Implementation of mathematical algorithms.
+- Automation of a processing pipeline.
+- Numerical validation.
+- Technical documentation.
+- Version control and reproducible experiments.
+
+### Scientific Analysis and Communication
+
+- Defining a research problem.
+- Designing an experimental approach.
+- Comparing methods.
+- Visualizing and interpreting results.
+- Critically assessing performance.
+- Identifying methodological limitations.
+
+## 10. Project Limitations
+
+Despite the results obtained, several limitations must be considered.
+
+Removing phase information causes information loss: two different shapes may potentially have similar descriptors.
+
+The invariances do not guarantee robustness to non-rigid deformations, perspective changes, or occlusions.
+
+Recognition quality also depends on image segmentation and the accuracy of the extracted contours.
+
+Finally, the main experimental limitation is dataset size. The **100% recognition rate was achieved on only three test images** and does not establish generalization to new people or more challenging acquisition conditions.
+
+## 11. Future Improvements
+
+Possible extensions include:
+
+- Building a larger and more diverse dataset.
+- Collecting images from different people.
+- Studying robustness to lighting changes and complex backgrounds.
+- Applying geometric data augmentation.
+- Tuning parameters on an independent validation set.
+- Comparing Fourier descriptors with alternative representations, including Hu moments and HOG descriptors.
+- Comparing nearest-neighbor classification with models such as SVMs.
+- Adding a rejection strategy for unknown shapes.
+- Developing an interactive rock-paper-scissors interface.
+- Extending recognition to webcam video streams.
+
+## 12. Conclusion
+
+This project highlights the value of mathematical signal-processing methods for solving computer vision problems.
+
+The Fourier transform enables compact and invariant representations to be constructed and then used in a simple, interpretable classification method.
+
+The automated rock-paper-scissors game is a concrete application that connects theoretical foundations, data processing, feature engineering, experimental evaluation, and decision-making.
+
+The project illustrates a complete Data Science workflow applied to image recognition, from mathematical problem formulation to the development of a functional application.
+
+## 13. Additional Information
+
+**Project type:** Academic project — Master's in Data Science
+
+**Fields:** Computer Vision, Signal Processing, Machine Learning, Applied Mathematics
+
+**Primary language:** Python
+
+**Format:** Jupyter Notebook
+
+**Source code:** [GitHub repository](https://github.com/jcgeorges/fourier-shape-recognition)
+
+:::

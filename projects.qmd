@@ -133,6 +133,79 @@ toc: false
       </div>
 
 
+
+      <!-- NYC TAXI — BIG DATA -->
+
+<div class="featured-card">
+
+  <span class="featured-category">
+    BIG DATA & MACHINE LEARNING
+  </span>
+
+  <h3>NYC Taxi — Big Data</h3>
+
+  <p>
+    Construction d'un pipeline Lakehouse avec
+    Apache Spark et Databricks pour analyser
+    plus de 20 millions de trajets de taxi
+    à New York et prédire leur durée.
+
+    La segmentation géographique a permis
+    de réduire l'erreur absolue moyenne
+    de 13,52 %.
+  </p>
+
+  <div class="skill-tags">
+    <span>PySpark</span>
+    <span>Databricks</span>
+    <span>Delta Lake</span>
+    <span>Machine Learning</span>
+  </div>
+
+  <a href="projets/nyc-taxi.html"
+     class="featured-link">
+    Découvrir le projet →
+  </a>
+
+</div>
+
+
+
+
+<!-- FOURIER SHAPE RECOGNITION -->
+
+<div class="featured-card">
+
+  <span class="featured-category">
+    COMPUTER VISION & MACHINE LEARNING
+  </span>
+
+  <h3>Reconnaissance de formes par Fourier</h3>
+
+  <p>
+    Développement d'une méthode de reconnaissance
+    automatique de formes fondée sur les
+    descripteurs de Fourier invariants.
+
+    Application à la classification des gestes
+    pierre, feuille et ciseaux avec Python.
+  </p>
+
+  <div class="skill-tags">
+    <span>Python</span>
+    <span>OpenCV</span>
+    <span>Fourier</span>
+    <span>Machine Learning</span>
+  </div>
+
+  <a href="projets/fourier-shape-recognition.html"
+     class="featured-link">
+    Découvrir le projet →
+  </a>
+
+</div>
+
+
       <!-- DEEP SEA ADVENTURE -->
 
       <div class="featured-card">

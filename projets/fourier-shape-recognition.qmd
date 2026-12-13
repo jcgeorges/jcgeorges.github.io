@@ -1,0 +1,451 @@
+---
+title: "Reconnaissance automatique de formes par descripteurs de Fourier"
+description: "Reconnaissance de formes par descripteurs de Fourier invariants, classification 1-NN et application Shifumi en Python."
+title-block-style: none
+categories:
+  - Python
+  - Computer Vision
+  - Machine Learning
+  - Traitement du signal
+toc: true
+---
+
+::: {.project-detail}
+
+[← Retour aux projets](../projects.qmd){.project-back}
+
+**PROJET UNIVERSITAIRE · COMPUTER VISION & TRAITEMENT DU SIGNAL**
+
+*Reconnaissance des gestes pierre, feuille et ciseaux grâce à des descripteurs fréquentiels invariants.*
+
+**Technologies :** Python · NumPy · OpenCV · Pandas · Matplotlib · Jupyter Notebook
+
+**Cadre :** Projet universitaire — Master Data Science, Université d'Angers
+
+[Consulter le code et les résultats sur GitHub ↗](https://github.com/jcgeorges/fourier-shape-recognition){.project-button target="_blank"}
+
+# Reconnaissance automatique de formes par descripteurs de Fourier
+
+## 1. Présentation du projet
+
+Ce projet, réalisé dans le cadre du Master Data Science à l’Université d’Angers, porte sur l’utilisation de la transformée de Fourier pour la représentation, l’analyse et la reconnaissance automatique de formes dans des images.
+
+L’objectif est de construire une méthode de reconnaissance capable d’identifier une forme indépendamment de sa position, de son orientation, de sa taille et du point de départ du parcours de son contour.
+
+L’approche repose sur la construction de descripteurs fréquentiels invariants, suivie d’une classification par la méthode du plus proche voisin. Une extension aux descripteurs de Fourier généralisés permet également d’étudier une représentation fondée sur l’ensemble de la silhouette plutôt que sur son seul contour.
+
+L’application finale consiste à développer un Shifumi automatique capable de reconnaître les gestes pierre, feuille et ciseaux et de faire jouer un utilisateur contre l’ordinateur.
+
+## 2. Contexte et problématique
+
+La reconnaissance automatique de formes constitue une problématique importante en vision par ordinateur. Une même forme peut apparaître sous différentes configurations géométriques sans que sa classe d’appartenance soit modifiée.
+
+Une comparaison directe des pixels ou des coordonnées des contours présente plusieurs limites : elle est notamment sensible aux déplacements, aux changements d’orientation et aux variations de taille des objets.
+
+La problématique centrale du projet est donc la suivante :
+
+**Comment construire une représentation numérique compacte et discriminante d’une forme, indépendante des transformations géométriques, afin de permettre sa reconnaissance automatique ?**
+
+La transformée de Fourier apporte une réponse à cette problématique en permettant de représenter les formes dans le domaine fréquentiel et d’exploiter ses propriétés mathématiques pour construire des caractéristiques invariantes.
+
+## 3. Objectifs du projet
+
+- Représenter un contour géométrique sous forme de signal complexe périodique.
+- Implémenter mathématiquement et informatiquement la transformée de Fourier discrète et son inverse.
+- Étudier la reconstruction des formes à partir d’un nombre réduit d’harmoniques.
+- Construire des descripteurs invariants par translation, rotation, homothétie et changement d’origine.
+- Mettre en place une chaîne de traitement d’images comprenant la segmentation, l’extraction et le rééchantillonnage des contours.
+- Développer une méthode de classification fondée sur les distances entre descripteurs.
+- Étudier l’influence des paramètres sur la compacité des représentations et les performances de reconnaissance.
+- Comparer les descripteurs de contour et les descripteurs de Fourier généralisés.
+- Développer une application fonctionnelle de Shifumi automatique.
+- Identifier les limites de la méthode et ses perspectives d’amélioration.
+
+## 4. Données utilisées
+
+Le jeu de données est constitué de six images représentant trois classes de formes.
+
+| Classe | Images de référence | Images de test |
+|---|---:|---:|
+| Pierre | 1 | 1 |
+| Feuille | 1 | 1 |
+| Ciseaux | 1 | 1 |
+| **Total** | **3** | **3** |
+
+Les images de référence servent de prototypes pour la classification, tandis que les images de test permettent d’évaluer la capacité de reconnaissance de la méthode.
+
+Chaque contour est rééchantillonné sur 100 points régulièrement espacés afin de garantir une représentation homogène et de rendre les descripteurs comparables.
+
+En complément des images, une forme géométrique synthétique, le carré, est utilisée pour valider les propriétés mathématiques de la transformée de Fourier dans un environnement contrôlé.
+
+## 5. Méthodologie
+
+### 5.1. Modélisation géométrique et représentation complexe
+
+La première étape consiste à construire un contour synthétique représentant un carré à partir de 100 points régulièrement espacés.
+
+Chaque point du contour, initialement représenté par deux coordonnées spatiales, est associé à un nombre complexe :
+
+$$
+z(n)=x(n)+jy(n)
+$$
+
+Le contour bidimensionnel est ainsi transformé en un signal complexe unidimensionnel périodique :
+
+$$
+Z=(z(0),z(1),\ldots,z(N-1))
+$$
+
+Cette représentation permet d’appliquer directement les outils d’analyse fréquentielle aux formes géométriques, sans perdre l’information relative aux coordonnées initiales.
+
+### 5.2. Transformée de Fourier discrète
+
+La transformée de Fourier discrète permet de décomposer le signal complexe en différentes composantes fréquentielles.
+
+Les coefficients sont calculés selon la convention :
+
+$$
+C_p=\frac{1}{N}\sum_{n=0}^{N-1}
+z(n)e^{-j\frac{2\pi pn}{N}}
+$$
+
+Une implémentation manuelle de cette transformation est réalisée avec NumPy afin de maîtriser les mécanismes mathématiques sous-jacents.
+
+L’analyse du spectre permet de distinguer :
+
+- La fréquence nulle, qui représente la position moyenne du contour.
+- Les basses fréquences, qui décrivent sa structure globale.
+- Les hautes fréquences, qui contribuent à la représentation des détails géométriques.
+
+### 5.3. Reconstruction et réduction de dimension
+
+La transformée de Fourier inverse permet de reconstruire le contour à partir de ses coefficients fréquentiels.
+
+$$
+z(n)=\sum_{p=0}^{N-1}
+C_pe^{j\frac{2\pi pn}{N}}
+$$
+
+Afin d’étudier la quantité d’information nécessaire à la représentation d’une forme, une reconstruction partielle est réalisée en conservant uniquement les fréquences comprises entre \(-K\) et \(K\).
+
+$$
+z_K(n)=\sum_{p=-K}^{K}
+C_pe^{j\frac{2\pi pn}{N}}
+$$
+
+Plusieurs valeurs de \(K\) sont étudiées pour analyser le compromis entre la précision de la reconstruction et le nombre de coefficients utilisés.
+
+Cette expérience montre comment une forme complexe peut être approximée à partir d’une représentation fréquentielle de dimension réduite.
+
+### 5.4. Construction des descripteurs invariants
+
+Les propriétés mathématiques de la transformée de Fourier sont exploitées pour construire une représentation indépendante de quatre transformations géométriques.
+
+| Transformation | Méthode utilisée |
+|---|---|
+| Translation | Suppression du coefficient \(C_0\) |
+| Rotation | Calcul du module des coefficients |
+| Homothétie | Normalisation par la norme spectrale |
+| Changement d’origine | Suppression de l’information de phase |
+
+Le descripteur invariant est défini par :
+
+$$
+D_p=
+\frac{|C_p|}
+{\sqrt{\sum_{q\neq0}|C_q|^2}}
+$$
+
+avec :
+
+$$
+p\in\{-K,\ldots,-1,1,\ldots,K\}
+$$
+
+La dimension du descripteur final est donc :
+
+$$
+\dim(D)=2K
+$$
+
+Pour la configuration principale du projet, \(K=12\), chaque forme est représentée par un vecteur de 24 caractéristiques numériques.
+
+Cette étape constitue le cœur du processus de Feature Engineering : transformer des données géométriques brutes en caractéristiques compactes, normalisées et invariantes.
+
+### 5.5. Prétraitement des images
+
+Une chaîne de traitement d’images est développée avec OpenCV afin d’automatiser la transformation des images en signaux complexes.
+
+Elle comprend :
+
+- La lecture des images en niveaux de gris.
+- La binarisation automatique par la méthode d’Otsu lorsque nécessaire.
+- L’utilisation d’opérations morphologiques pour réduire le bruit.
+- L’identification de la composante connexe principale.
+- L’extraction du contour extérieur de la silhouette.
+- La normalisation du sens de parcours des contours.
+
+Cette phase permet d’isoler les informations géométriques pertinentes avant leur transformation dans le domaine fréquentiel.
+
+### 5.6. Rééchantillonnage des contours
+
+Les contours extraits des images peuvent comporter des nombres de points différents.
+
+Pour garantir la comparabilité des représentations, un rééchantillonnage à pas d’arc régulier est effectué par interpolation linéaire.
+
+La distance cumulée le long du contour est calculée selon :
+
+$$
+s_i=\sum_{j=0}^{i-1}
+\sqrt{(x_{j+1}-x_j)^2+(y_{j+1}-y_j)^2}
+$$
+
+Les coordonnées sont ensuite interpolées sur une grille régulière de 100 points.
+
+Cette étape permet d’obtenir des signaux complexes de même dimension, indépendamment de la longueur initiale des contours.
+
+### 5.7. Validation expérimentale des invariances
+
+Les propriétés d’invariance sont vérifiées expérimentalement sur une forme synthétique, puis sur des contours extraits d’images.
+
+Les transformations étudiées sont appliquées séparément et simultanément.
+
+Les descripteurs obtenus sont comparés à ceux des formes originales à l’aide de la distance euclidienne :
+
+$$
+d(D,D')=\sqrt{\sum_{i=1}^{2K}(D_i-D'_i)^2}
+$$
+
+Des expériences complémentaires sont réalisées en appliquant les transformations directement aux images afin d’étudier l’influence de la discrétisation, de l’interpolation et de l’extraction des contours.
+
+Cette démarche permet de distinguer l’invariance mathématique exacte sur les signaux complexes de l’invariance approximative dans le contexte des images numériques.
+
+### 5.8. Classification automatique des formes
+
+Une méthode de classification par plus proche voisin est implémentée à partir des descripteurs de Fourier.
+
+Chaque image de référence est associée à un vecteur de caractéristiques invariantes.
+
+Pour une nouvelle image, son descripteur est calculé puis comparé aux descripteurs des trois classes de référence.
+
+La classe prédite correspond à celle minimisant la distance euclidienne :
+
+$$
+\hat{y}=
+\underset{c\in\{\text{Pierre, Feuille, Ciseaux}\}}
+{\arg\min}
+\ d(D_{\text{test}},D_c)
+$$
+
+Cette approche correspond à une classification de type 1-NN, avec un prototype par classe.
+
+Elle présente l’avantage d’être interprétable et de ne nécessiter aucune optimisation des paramètres d’un modèle complexe.
+
+### 5.9. Étude de l’influence du nombre d’harmoniques
+
+Plusieurs configurations du paramètre \(K\) sont évaluées afin de déterminer la quantité d’information fréquentielle nécessaire à la reconnaissance.
+
+L’analyse porte sur :
+
+- La dimension des vecteurs de caractéristiques.
+- La précision de la reconstruction.
+- Le taux de bonne classification.
+- Le compromis entre compacité et performance.
+- La complexité du calcul des distances.
+
+Le coût de comparaison de deux descripteurs étant proportionnel à leur dimension, la complexité de cette opération est de l’ordre de :
+
+$$
+\mathcal{O}(K)
+$$
+
+Cette étude permet d’évaluer l’intérêt d’une réduction de dimension dans le processus de reconnaissance.
+
+### 5.10. Extension aux descripteurs de Fourier généralisés
+
+Une seconde approche, fondée sur les Generic Fourier Descriptors (GFD), est également étudiée.
+
+Contrairement aux descripteurs de contour, cette méthode exploite l’ensemble de la silhouette de l’objet.
+
+Elle repose sur :
+
+- Le centrage de la silhouette.
+- La normalisation des coordonnées radiales.
+- Le passage des coordonnées cartésiennes aux coordonnées polaires.
+- Le rééchantillonnage sur une grille radiale et angulaire.
+- L’application d’une transformée de Fourier bidimensionnelle.
+- La sélection et la normalisation des coefficients fréquentiels.
+
+Les paramètres \(P\) et \(Q\), associés respectivement aux fréquences radiales et angulaires, permettent de contrôler la dimension de la représentation.
+
+Plusieurs configurations sont comparées afin d’étudier leur influence sur la reconnaissance des formes.
+
+Cette extension permet de confronter deux stratégies de représentation : une approche fondée uniquement sur la frontière de l’objet et une approche exploitant sa région intérieure.
+
+### 5.11. Développement du Shifumi automatique
+
+La méthode de reconnaissance est finalement intégrée dans une application de Shifumi.
+
+Le système reçoit une image représentant le geste du joueur, effectue son prétraitement, calcule ses descripteurs de Fourier et prédit sa classe.
+
+L’ordinateur sélectionne ensuite aléatoirement l’un des trois gestes possibles.
+
+Le résultat de la partie est déterminé automatiquement selon les règles du jeu.
+
+Cette application illustre l’intégration d’une méthode mathématique de reconnaissance d’images dans un système complet de prédiction et de décision.
+
+## 6. Résultats expérimentaux
+
+### Validation des invariances
+
+Les distances entre les descripteurs des contours originaux et transformés sont de l’ordre de \(10^{-16}\) à \(10^{-14}\), confirmant numériquement les propriétés d’invariance étudiées, à la précision des calculs près.
+
+Lorsque les transformations sont appliquées directement aux images, de faibles différences peuvent subsister en raison de la discrétisation des pixels et des opérations de prétraitement.
+
+### Performances de classification
+
+Les trois images de test sont correctement reconnues, soit un taux de bonne classification de 100 % sur le jeu de test disponible.
+
+L’étude des différentes valeurs de \(K\) conduit aux résultats suivants :
+
+| Nombre d’harmoniques \(K\) | Dimension du descripteur | Accuracy |
+|---:|---:|---:|
+| 1 | 2 | 100 % |
+| 3 | 6 | 100 % |
+| 8 | 16 | 100 % |
+| 12 | 24 | 100 % |
+| 20 | 40 | 100 % |
+
+Sur les images étudiées, les basses fréquences contiennent suffisamment d’informations discriminantes pour distinguer les trois classes, même avec seulement deux caractéristiques.
+
+Les différentes configurations de descripteurs généralisés étudiées permettent également de reconnaître correctement les trois images de test.
+
+Ces résultats illustrent le potentiel des représentations fréquentielles compactes pour des tâches de reconnaissance de formes en environnement contrôlé.
+
+## 7. Architecture de la solution
+
+La chaîne de traitement principale s’articule autour des étapes suivantes :
+
+**Image → Segmentation → Extraction du contour → Rééchantillonnage → Représentation complexe → Transformée de Fourier → Descripteurs invariants → Calcul des distances → Classification → Décision**
+
+L’ensemble de ces opérations est implémenté dans des fonctions Python réutilisables, facilitant l’expérimentation et l’application de la méthode à de nouvelles images.
+
+## 8. Technologies et outils utilisés
+
+| Technologie | Utilisation |
+|---|---|
+| Python | Développement de la chaîne de traitement et de classification |
+| NumPy | Calcul matriciel, nombres complexes, transformées de Fourier, opérations vectorielles |
+| OpenCV | Segmentation, traitement morphologique et extraction des contours |
+| Pandas | Construction des matrices de distances et analyse des performances |
+| Matplotlib | Visualisation des contours, spectres, reconstructions et résultats expérimentaux |
+| Jupyter Notebook | Expérimentation, documentation mathématique et programmation scientifique |
+| Git | Gestion des versions du projet |
+| GitHub | Hébergement et partage du code source |
+
+## 9. Compétences mobilisées
+
+### Mathématiques appliquées
+
+- Analyse de Fourier discrète.
+- Analyse fréquentielle.
+- Nombres complexes et exponentielles complexes.
+- Transformations géométriques.
+- Normes et distances vectorielles.
+- Interpolation numérique.
+- Démonstration de propriétés d’invariance.
+- Analyse de complexité algorithmique.
+
+### Computer Vision et traitement d’images
+
+- Prétraitement et segmentation d’images.
+- Binarisation par seuillage automatique.
+- Transformations morphologiques.
+- Analyse des composantes connexes.
+- Extraction et représentation des contours.
+- Manipulation des coordonnées polaires.
+- Reconnaissance automatique de formes.
+
+### Data Science et Machine Learning
+
+- Feature Engineering.
+- Extraction de caractéristiques fréquentielles.
+- Construction de représentations invariantes.
+- Normalisation des données.
+- Réduction de dimension.
+- Classification supervisée par plus proche voisin.
+- Analyse des matrices de distances.
+- Évaluation des performances.
+- Étude de l’influence des hyperparamètres.
+- Analyse des limites de généralisation.
+
+### Programmation et ingénierie logicielle
+
+- Programmation scientifique en Python.
+- Programmation modulaire.
+- Manipulation de tableaux multidimensionnels.
+- Implémentation d’algorithmes mathématiques.
+- Automatisation d’une chaîne de traitement.
+- Validation numérique.
+- Documentation technique.
+- Gestion de versions et reproductibilité des expérimentations.
+
+### Analyse et communication scientifique
+
+- Formalisation d’une problématique.
+- Construction d’une démarche expérimentale.
+- Comparaison de méthodes.
+- Visualisation et interprétation des résultats.
+- Analyse critique des performances.
+- Identification des limites méthodologiques.
+
+## 10. Limites du projet
+
+Malgré les résultats obtenus, plusieurs limites doivent être prises en compte.
+
+La suppression de la phase entraîne une perte d’information : deux formes différentes peuvent potentiellement présenter des descripteurs similaires.
+
+Les invariances construites ne garantissent pas une robustesse aux déformations non rigides, aux changements de perspective ou aux occultations.
+
+La qualité de la reconnaissance dépend également de la segmentation des images et de la précision des contours extraits.
+
+Enfin, la principale limite expérimentale concerne la taille du jeu de données. Le taux de reconnaissance de 100 % est obtenu sur seulement trois images de test et ne constitue pas une preuve de généralisation à de nouvelles personnes ou à des conditions d’acquisition plus complexes.
+
+## 11. Perspectives d’amélioration
+
+Plusieurs prolongements peuvent être envisagés :
+
+- Constituer un jeu de données plus important et diversifié.
+- Collecter des images provenant de différentes personnes.
+- Étudier la robustesse aux changements d’éclairage et aux arrière-plans complexes.
+- Mettre en place une augmentation de données par transformations géométriques.
+- Optimiser les paramètres sur un ensemble de validation indépendant.
+- Comparer les descripteurs de Fourier à d’autres représentations, notamment les moments de Hu et les descripteurs HOG.
+- Comparer la classification par plus proche voisin à des modèles tels que les SVM.
+- Intégrer une stratégie de rejet des formes inconnues.
+- Développer une interface interactive de Shifumi.
+- Étendre la reconnaissance à des flux vidéo provenant d’une webcam.
+
+## 12. Conclusion
+
+Ce projet met en évidence l’intérêt des méthodes mathématiques de traitement du signal pour la résolution de problématiques de vision par ordinateur.
+
+L’utilisation de la transformée de Fourier permet de construire des représentations compactes et invariantes, puis de les exploiter dans une méthode de classification simple et interprétable.
+
+La réalisation d’un Shifumi automatique constitue une application concrète de cette démarche, reliant les fondements théoriques, le traitement des données, la construction de caractéristiques, l’évaluation expérimentale et la prise de décision.
+
+Ce travail illustre ainsi une démarche complète de Data Science appliquée à la reconnaissance d’images, depuis la formalisation mathématique du problème jusqu’au développement d’une application fonctionnelle.
+
+## 13. Informations complémentaires
+
+**Type de projet :** Projet académique — Master Data Science
+
+**Domaines :** Computer Vision, Signal Processing, Machine Learning, Applied Mathematics
+
+**Langage principal :** Python
+
+**Support :** Jupyter Notebook
+
+**Code source :** [Dépôt GitHub](https://github.com/jcgeorges/fourier-shape-recognition)
+
+:::

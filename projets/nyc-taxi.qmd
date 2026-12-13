@@ -1,0 +1,393 @@
+---
+title: "NYC Taxi — Prédiction de la durée des trajets à grande échelle"
+description: "Pipeline Lakehouse Spark et Databricks sur plus de 20 millions de trajets de taxi, analyse et prédiction des durées avec modèles spécialisés."
+title-block-style: none
+categories:
+  - Data Science
+  - Big Data
+  - Data Engineering
+  - Machine Learning
+toc: true
+---
+
+::: {.project-detail}
+
+[← Retour aux projets](../projects.qmd){.project-back}
+
+**PROJET UNIVERSITAIRE INDIVIDUEL · BIG DATA & MACHINE LEARNING**
+
+# NYC Taxi — Prédiction de la durée des trajets
+
+*Analyse à grande échelle des trajets de taxi new-yorkais et prédiction de leur durée grâce à Apache Spark, Databricks et une segmentation géographique.*
+
+**Technologies :** Python · PySpark · Apache Spark · Databricks · Delta Lake · Unity Catalog · Spark MLlib · Scikit-learn · SQL
+
+**Domaines :** Data Engineering · Data Analytics · Data Science · Machine Learning
+
+**Cadre :** Master 2 Data Science — Université d'Angers · Projet individuel (2026)
+
+**Statut :** Analyse et modélisation terminées ; industrialisation envisagée.
+
+[Consulter le code et les notebooks sur GitHub ↗](https://github.com/jcgeorges/nyc-taxi-big-data){.project-button target="_blank"}
+
+## 1. Contexte métier
+
+La prédiction de la durée des déplacements constitue un enjeu important pour les services de mobilité urbaine.
+
+Une estimation fiable peut notamment contribuer à améliorer l'information des voyageurs, la planification des déplacements et l'allocation des ressources.
+
+Cependant, les déplacements urbains constituent une population hétérogène. Les trajets réalisés au sein d'une même zone géographique présentent des caractéristiques différentes de ceux reliant plusieurs arrondissements.
+
+Une approche prédictive globale peut donc masquer certaines spécificités propres aux différentes catégories de déplacements.
+
+Ce projet étudie l'intérêt de la segmentation géographique et du calcul distribué pour répondre à cette problématique.
+
+## 2. Problématique
+
+Dans quelle mesure les caractéristiques temporelles et géographiques disponibles avant le départ permettent-elles de prédire la durée des trajets de taxi à New York ?
+
+La segmentation des déplacements, la régularisation des modèles et l'augmentation du volume des données d'entraînement permettent-elles d'améliorer les performances prédictives ?
+
+## 3. Objectifs du projet
+
+### Data Engineering
+
+- Construire une architecture Lakehouse avec Delta Lake.
+- Ingérer et traiter plus de 20 millions d'observations.
+- Assurer la qualité, l'intégrité et la traçabilité des données.
+- Organiser les données selon les typologies de déplacements.
+- Étudier les mécanismes d'optimisation d'Apache Spark.
+
+### Data Analytics
+
+- Caractériser les différents types de déplacements.
+- Comparer leurs distributions de durée et de distance.
+- Étudier les variations horaires et hebdomadaires.
+- Identifier les principales liaisons géographiques.
+- Analyser les relations entre durée, distance et vitesse.
+
+### Data Science
+
+- Mesurer le pouvoir prédictif des variables explicatives.
+- Construire des modèles globaux et spécialisés.
+- Étudier l'intérêt de la régularisation LASSO.
+- Évaluer l'effet du volume d'entraînement.
+- Comparer scikit-learn et Spark MLlib.
+- Identifier le meilleur compromis entre précision et coût informatique.
+
+## 4. Présentation des données
+
+Les données proviennent de la New York City Taxi and Limousine Commission (NYC TLC).
+
+Source officielle : https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+
+| Indicateur | Valeur |
+|---|---:|
+| Période étudiée | Janvier à juin 2024 |
+| Fichiers Parquet | 6 |
+| Trajets bruts | 20 332 093 |
+| Variables métier initiales | 19 |
+| Entrées du référentiel géographique | 265 |
+| Trajets après nettoyage | 19 946 972 |
+| Observations supprimées | 385 121 |
+| Taux de conservation | 98,11 % |
+| Variables après enrichissement | 36 |
+| Tables Silver | 6 |
+
+Les données comprennent notamment les heures de départ et d'arrivée, les zones géographiques, les distances parcourues et les informations tarifaires.
+
+## 5. Architecture du projet
+
+Le pipeline repose sur une architecture Medallion comportant trois couches.
+
+### Bronze — Ingestion
+
+- Chargement distribué des fichiers Parquet et CSV.
+- Conservation des données brutes.
+- Définition et contrôle des schémas.
+- Ajout des informations de traçabilité.
+- Stockage transactionnel au format Delta Lake.
+
+Deux tables principales sont créées : `bronze_trips` et `bronze_zones`.
+
+### Silver — Qualité et segmentation
+
+- Audit des valeurs manquantes.
+- Détection des doublons.
+- Contrôle des anomalies temporelles et numériques.
+- Validation des identifiants géographiques.
+- Calcul de la durée et de la vitesse moyenne.
+- Enrichissement temporel et géographique.
+- Adaptation des seuils de nettoyage aux populations.
+- Construction de six tables Silver spécialisées.
+
+| Table | Nombre de trajets |
+|---|---:|
+| silver_intra_zone | 820 739 |
+| silver_intra_borough | 16 448 881 |
+| silver_inter_borough | 2 439 846 |
+| silver_external | 50 155 |
+| silver_external_unspecified | 76 725 |
+| silver_unknown | 110 626 |
+
+Une vue globale réunit les six populations sans matérialiser une deuxième copie des données.
+
+### Gold — Exploitation analytique
+
+Construction de tables agrégées consacrées aux statistiques descriptives, aux distributions, aux variations temporelles, aux liaisons géographiques et aux résultats expérimentaux.
+
+### Machine Learning
+
+Construction de pipelines prédictifs avec Spark MLlib, évaluation des modèles et comparaison des différentes stratégies d'apprentissage.
+
+## 6. Démarche de qualité des données
+
+L'audit initial a notamment identifié :
+
+- 364 322 trajets de distance nulle ;
+- 300 trajets de durée négative ;
+- 5 877 trajets de durée nulle ;
+- 229 405 trajets de durée positive inférieure à une minute ;
+- 20 211 trajets de durée supérieure à 120 minutes ;
+- 1 975 985 observations présentant simultanément cinq variables secondaires manquantes ;
+- une ligne répétée sur l'ensemble des variables métier.
+
+Certaines distances et vitesses étaient manifestement incompatibles avec des déplacements en taxi.
+
+Plutôt que d'appliquer systématiquement les mêmes seuils à toutes les observations, les anomalies ont été étudiées selon les typologies géographiques.
+
+Cette démarche permet de limiter les effets disproportionnés du nettoyage sur certaines populations.
+
+## 7. Principaux résultats de l'analyse exploratoire
+
+| Indicateur | Intra-zone | Intra-arrondissement | Inter-arrondissements |
+|---|---:|---:|---:|
+| Nombre de trajets | 820 739 | 16 448 881 | 2 439 846 |
+| Durée moyenne (min) | 5,57 | 13,41 | 37,92 |
+| Durée médiane (min) | 4,33 | 11,67 | 34,20 |
+| Écart-type (min) | 5,74 | 8,10 | 18,71 |
+| Distance moyenne (miles) | 0,71 | 2,13 | 11,77 |
+| Corrélation distance-durée | 0,7089 | 0,6788 | 0,5863 |
+
+Les déplacements inter-arrondissements durent en moyenne 6,8 fois plus longtemps que les déplacements intra-zone.
+
+Leur durée moyenne varie également d'environ 22 minutes pendant la nuit à 50 minutes en milieu d'après-midi.
+
+Les résultats mettent en évidence une forte hétérogénéité géographique et temporelle, motivant l'expérimentation de modèles spécialisés.
+
+## 8. Optimisation des traitements distribués
+
+Les expérimentations portent sur les mécanismes suivants :
+
+- Lazy Evaluation.
+- Broadcast Hash Join.
+- Column Pruning.
+- Predicate Pushdown.
+- Adaptive Query Execution.
+- Shuffle.
+- Agrégations partielles et finales.
+- Analyse des plans physiques.
+- Moteur d'exécution Photon.
+
+| Expérimentation | Temps de référence | Temps alternatif | Réduction observée |
+|---|---:|---:|---:|
+| Accès direct à une table spécialisée | 0,6399 s | 0,4466 s | 30,21 % |
+| Broadcast explicite | 0,8035 s | 0,7569 s | 5,80 % |
+| Lecture d'une colonne plutôt que six | 0,4736 s | 0,4193 s | 11,45 % |
+
+L'analyse des plans physiques montre que Spark élimine automatiquement les branches non pertinentes de la vue globale et sélectionne, dans les configurations étudiées, une stratégie Broadcast adaptée.
+
+Ces gains sont propres aux expérimentations réalisées et ne constituent pas une garantie générale de performance.
+
+## 9. Méthodologie Machine Learning
+
+### Variable cible
+
+Durée réelle du trajet, exprimée en minutes.
+
+### Variables explicatives
+
+- Heure de départ.
+- Jour de la semaine.
+- Identifiant de la zone de départ.
+- Identifiant de la zone d'arrivée.
+
+Les modèles supposent que la destination est connue avant le départ.
+
+La distance réellement parcourue, la vitesse moyenne, l'heure d'arrivée et les montants tarifaires sont exclus des variables explicatives afin d'éviter les fuites de données.
+
+### Pipeline de préparation
+
+- StringIndexer.
+- OneHotEncoder.
+- VectorAssembler.
+- LinearRegression.
+
+### Validation temporelle
+
+| Ensemble | Période |
+|---|---|
+| Entraînement | Janvier à avril 2024 |
+| Validation | Mai 2024 |
+| Test | Juin 2024 |
+
+Nombre maximal d'observations d'entraînement : 12 644 967.
+
+Nombre d'observations dans l'échantillon de test final : 99 612.
+
+### Modèles expérimentés
+
+- Baseline par prédiction constante.
+- Régression utilisant uniquement les variables temporelles.
+- Régression utilisant uniquement les variables géographiques.
+- Régression linéaire globale.
+- Trois régressions linéaires spécialisées.
+- LASSO global.
+- LASSO spécialisé.
+- Régression linéaire avec scikit-learn.
+- Régression linéaire avec Spark MLlib sur 1 % et 100 % des données.
+
+### Métriques
+
+- Mean Absolute Error (MAE).
+- Root Mean Squared Error (RMSE).
+- Coefficient de détermination (R²).
+- Temps d'entraînement.
+- Parcimonie des coefficients.
+
+## 10. Étude d'ablation
+
+| Configuration | MAE (min) | R² |
+|---|---:|---:|
+| Baseline | 9,5027 | -0,0157 |
+| Variables temporelles | 9,4301 | 0,0105 |
+| Variables géographiques | 7,5779 | 0,3671 |
+| Variables temporelles et géographiques | 7,3843 | 0,4011 |
+
+Les caractéristiques géographiques constituent la principale source d'information prédictive du modèle global.
+
+La combinaison des informations temporelles et géographiques améliore néanmoins les performances.
+
+## 11. Résultats prédictifs finaux
+
+| Modèle | MAE (min) | RMSE (min) | R² | Temps (s) |
+|---|---:|---:|---:|---:|
+| Baseline | 9,2876 | 13,9076 | -0,0084 | — |
+| Spark global — 1 % | 7,2011 | 10,7689 | 0,3954 | 4,10 |
+| Spark global — 100 % | 7,1566 | 10,6074 | 0,4134 | 20,93 |
+| LASSO global | 7,1573 | 10,6078 | 0,4134 | 85,29 |
+| Régressions spécialisées | 6,1893 | 8,8272 | 0,5938 | 28,88 |
+| LASSO spécialisé | 6,1893 | 8,8271 | 0,5938 | 94,52 |
+
+La solution retenue repose sur trois régressions linéaires spécialisées sans pénalisation.
+
+Le LASSO spécialisé obtient des résultats pratiquement identiques, mais nécessite un temps d'entraînement environ 3,27 fois supérieur.
+
+## 12. Apport de la segmentation géographique
+
+| Type de déplacement | MAE globale | MAE spécialisée | Réduction |
+|---|---:|---:|---:|
+| Intra-zone | 10,20 | 3,19 | 68,72 % |
+| Intra-arrondissement | 6,01 | 5,78 | 3,79 % |
+| Inter-arrondissements | 13,50 | 9,75 | 27,80 % |
+
+Les modèles spécialisés améliorent la MAE dans chacune des trois populations étudiées.
+
+La segmentation constitue la principale amélioration prédictive observée dans le projet.
+
+## 13. Comparaison scikit-learn et Spark MLlib
+
+| Configuration | Observations | MAE | Temps d'entraînement |
+|---|---:|---:|---:|
+| Scikit-learn — 1 % | 126 256 | 7,2005 | 1,33 s |
+| Spark MLlib — 1 % | 126 256 | 7,2011 | 4,10 s |
+| Spark MLlib — 100 % | 12 644 967 | 7,1566 | 20,93 s |
+
+Sur un même échantillon, les performances prédictives des deux bibliothèques sont quasiment identiques.
+
+Scikit-learn présente un temps d'entraînement inférieur, tandis que Spark MLlib permet un apprentissage distribué sur plus de 12,6 millions d'observations.
+
+L'augmentation du volume d'entraînement améliore légèrement les performances, mais son apport reste inférieur à celui de la segmentation.
+
+## 14. Résultats clés à mettre en avant
+
+- **20,3 millions** de trajets traités.
+- **98,11 %** des observations conservées.
+- **6 tables Silver** spécialisées.
+- **12,6 millions** d'observations d'entraînement.
+- **13,52 %** de réduction de la MAE grâce à la segmentation.
+- **68,72 %** de réduction de la MAE pour les déplacements intra-zone.
+- **27,80 %** de réduction de la MAE pour les déplacements inter-arrondissements.
+- **33,36 %** de réduction de la MAE par rapport à la baseline.
+- **6,19 minutes** d'erreur absolue moyenne pour la solution retenue.
+- **0,594** de R² global.
+- **28,88 secondes** de temps total d'entraînement observé.
+
+## 15. Conclusion
+
+Les expérimentations montrent que la prise en compte de l'hétérogénéité des déplacements apporte, dans le cadre de cette étude, davantage de gains prédictifs que la seule augmentation du volume d'entraînement ou la régularisation des coefficients.
+
+La segmentation géographique permet de construire des modèles adaptés aux caractéristiques des différentes populations.
+
+L'utilisation d'Apache Spark et de Delta Lake permet également de mettre en œuvre une chaîne complète de traitement, d'analyse et de modélisation sur plusieurs millions d'observations.
+
+## 16. Limites
+
+- Données limitées à six mois.
+- Destination supposée connue avant le départ.
+- Modélisation limitée aux trois principales catégories internes à New York.
+- Faible pouvoir explicatif du modèle intra-zone malgré l'amélioration de sa MAE.
+- Influence des règles de nettoyage sur la population étudiée.
+- Jeu de test imparfaitement indépendant des décisions de préparation.
+- Temps d'entraînement mesurés sur une seule exécution.
+- Absence de comparaison scikit-learn sur l'intégralité des données.
+- Absence de déploiement en production.
+
+## 17. Perspectives d'amélioration
+
+- Feature Engineering à partir des statistiques historiques de liaisons.
+- Construction d'estimations de distance disponibles avant le départ.
+- Intégration future de données météorologiques et de circulation.
+- Expérimentation de Random Forest et Gradient Boosted Trees.
+- Optimisation des hyperparamètres par catégorie.
+- Validation sur de nouvelles périodes temporelles.
+- Automatisation et orchestration des traitements.
+- Suivi des expérimentations avec MLflow.
+- Déploiement d'une API de prédiction.
+- Monitoring des données et des modèles.
+
+Ces éléments constituent des perspectives et non des fonctionnalités déjà implémentées.
+
+## 18. Compétences mobilisées
+
+### Data Engineering
+
+Architecture Lakehouse, Delta Lake, ingestion distribuée, modélisation dimensionnelle, contrôle qualité, transformation des données, segmentation et optimisation Spark.
+
+### Data Science
+
+Statistiques descriptives, régression supervisée, régularisation L1, sélection d'hyperparamètres, encodage catégoriel, étude d'ablation, validation temporelle et évaluation prédictive.
+
+### Data Analytics
+
+Analyse exploratoire, segmentation des populations, construction d'indicateurs, analyse des flux géographiques et visualisation des données.
+
+### Software Engineering
+
+Organisation modulaire des notebooks, fonctions réutilisables, contrôles automatiques, documentation technique, reproductibilité et gestion de versions Git.
+
+## 19. Livrables
+
+Le dépôt GitHub contient les cinq notebooks correspondant aux principales étapes du projet :
+
+- Bronze Ingestion.
+- Silver Preparation.
+- Exploratory Analysis.
+- Spark Performance.
+- Machine Learning.
+
+Le projet dispose également d'une documentation technique et d'un rapport universitaire préparé en LaTeX.
+
+[Accéder au dépôt GitHub ↗](https://github.com/jcgeorges/nyc-taxi-big-data){.project-button target="_blank"}
+
+:::
