@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Reconnaissance de formes par descripteurs de Fourier invariants, classification 1-NN et application Shifumi en Python.">
+
+<title>Reconnaissance automatique de formes par descripteurs de Fourier – Jean Georges</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-828cb45ba7a71d693ec929ad8868da20.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Jean Georges</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">À propos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects.html"> 
+<span class="menu-text">Projets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">Recherche</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">FR</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../en/index.html"> 
+<span class="menu-text">EN</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Reconnaissance automatique de formes par descripteurs de Fourier</h1></header>
+
+<header id="title-block-header">
+
+
+</header>
+
+
+<div class="project-detail">
+<p><a href="../projects.html" class="project-back">← Retour aux projets</a></p>
+<p><strong>PROJET UNIVERSITAIRE · COMPUTER VISION &amp; TRAITEMENT DU SIGNAL</strong></p>
+<p><em>Reconnaissance des gestes pierre, feuille et ciseaux grâce à des descripteurs fréquentiels invariants.</em></p>
+<p><strong>Technologies :</strong> Python · NumPy · OpenCV · Pandas · Matplotlib · Jupyter Notebook</p>
+<p><strong>Cadre :</strong> Projet universitaire — Master Data Science, Université d’Angers</p>
+<p><a href="https://github.com/jcgeorges/fourier-shape-recognition" class="project-button" target="_blank">Consulter le code et les résultats sur GitHub ↗</a></p>
+<section id="reconnaissance-automatique-de-formes-par-descripteurs-de-fourier" class="level1">
+<h1>Reconnaissance automatique de formes par descripteurs de Fourier</h1>
+<section id="présentation-du-projet" class="level2">
+<h2 class="anchored" data-anchor-id="présentation-du-projet">1. Présentation du projet</h2>
+<p>Ce projet, réalisé dans le cadre du Master Data Science à l’Université d’Angers, porte sur l’utilisation de la transformée de Fourier pour la représentation, l’analyse et la reconnaissance automatique de formes dans des images.</p>
+<p>L’objectif est de construire une méthode de reconnaissance capable d’identifier une forme indépendamment de sa position, de son orientation, de sa taille et du point de départ du parcours de son contour.</p>
+<p>L’approche repose sur la construction de descripteurs fréquentiels invariants, suivie d’une classification par la méthode du plus proche voisin. Une extension aux descripteurs de Fourier généralisés permet également d’étudier une représentation fondée sur l’ensemble de la silhouette plutôt que sur son seul contour.</p>
+<p>L’application finale consiste à développer un Shifumi automatique capable de reconnaître les gestes pierre, feuille et ciseaux et de faire jouer un utilisateur contre l’ordinateur.</p>
+</section>
+<section id="contexte-et-problématique" class="level2">
+<h2 class="anchored" data-anchor-id="contexte-et-problématique">2. Contexte et problématique</h2>
+<p>La reconnaissance automatique de formes constitue une problématique importante en vision par ordinateur. Une même forme peut apparaître sous différentes configurations géométriques sans que sa classe d’appartenance soit modifiée.</p>
+<p>Une comparaison directe des pixels ou des coordonnées des contours présente plusieurs limites : elle est notamment sensible aux déplacements, aux changements d’orientation et aux variations de taille des objets.</p>
+<p>La problématique centrale du projet est donc la suivante :</p>
+<p><strong>Comment construire une représentation numérique compacte et discriminante d’une forme, indépendante des transformations géométriques, afin de permettre sa reconnaissance automatique ?</strong></p>
+<p>La transformée de Fourier apporte une réponse à cette problématique en permettant de représenter les formes dans le domaine fréquentiel et d’exploiter ses propriétés mathématiques pour construire des caractéristiques invariantes.</p>
+</section>
+<section id="objectifs-du-projet" class="level2">
+<h2 class="anchored" data-anchor-id="objectifs-du-projet">3. Objectifs du projet</h2>
+<ul>
+<li>Représenter un contour géométrique sous forme de signal complexe périodique.</li>
+<li>Implémenter mathématiquement et informatiquement la transformée de Fourier discrète et son inverse.</li>
+<li>Étudier la reconstruction des formes à partir d’un nombre réduit d’harmoniques.</li>
+<li>Construire des descripteurs invariants par translation, rotation, homothétie et changement d’origine.</li>
+<li>Mettre en place une chaîne de traitement d’images comprenant la segmentation, l’extraction et le rééchantillonnage des contours.</li>
+<li>Développer une méthode de classification fondée sur les distances entre descripteurs.</li>
+<li>Étudier l’influence des paramètres sur la compacité des représentations et les performances de reconnaissance.</li>
+<li>Comparer les descripteurs de contour et les descripteurs de Fourier généralisés.</li>
+<li>Développer une application fonctionnelle de Shifumi automatique.</li>
+<li>Identifier les limites de la méthode et ses perspectives d’amélioration.</li>
+</ul>
+</section>
+<section id="données-utilisées" class="level2">
+<h2 class="anchored" data-anchor-id="données-utilisées">4. Données utilisées</h2>
+<p>Le jeu de données est constitué de six images représentant trois classes de formes.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Classe</th>
+<th style="text-align: right;">Images de référence</th>
+<th style="text-align: right;">Images de test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pierre</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Feuille</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>Ciseaux</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;"><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Les images de référence servent de prototypes pour la classification, tandis que les images de test permettent d’évaluer la capacité de reconnaissance de la méthode.</p>
+<p>Chaque contour est rééchantillonné sur 100 points régulièrement espacés afin de garantir une représentation homogène et de rendre les descripteurs comparables.</p>
+<p>En complément des images, une forme géométrique synthétique, le carré, est utilisée pour valider les propriétés mathématiques de la transformée de Fourier dans un environnement contrôlé.</p>
+</section>
+<section id="méthodologie" class="level2">
+<h2 class="anchored" data-anchor-id="méthodologie">5. Méthodologie</h2>
+<section id="modélisation-géométrique-et-représentation-complexe" class="level3">
+<h3 class="anchored" data-anchor-id="modélisation-géométrique-et-représentation-complexe">5.1. Modélisation géométrique et représentation complexe</h3>
+<p>La première étape consiste à construire un contour synthétique représentant un carré à partir de 100 points régulièrement espacés.</p>
+<p>Chaque point du contour, initialement représenté par deux coordonnées spatiales, est associé à un nombre complexe :</p>
+<p><span class="math display">\[
+z(n)=x(n)+jy(n)
+\]</span></p>
+<p>Le contour bidimensionnel est ainsi transformé en un signal complexe unidimensionnel périodique :</p>
+<p><span class="math display">\[
+Z=(z(0),z(1),\ldots,z(N-1))
+\]</span></p>
+<p>Cette représentation permet d’appliquer directement les outils d’analyse fréquentielle aux formes géométriques, sans perdre l’information relative aux coordonnées initiales.</p>
+</section>
+<section id="transformée-de-fourier-discrète" class="level3">
+<h3 class="anchored" data-anchor-id="transformée-de-fourier-discrète">5.2. Transformée de Fourier discrète</h3>
+<p>La transformée de Fourier discrète permet de décomposer le signal complexe en différentes composantes fréquentielles.</p>
+<p>Les coefficients sont calculés selon la convention :</p>
+<p><span class="math display">\[
+C_p=\frac{1}{N}\sum_{n=0}^{N-1}
+z(n)e^{-j\frac{2\pi pn}{N}}
+\]</span></p>
+<p>Une implémentation manuelle de cette transformation est réalisée avec NumPy afin de maîtriser les mécanismes mathématiques sous-jacents.</p>
+<p>L’analyse du spectre permet de distinguer :</p>
+<ul>
+<li>La fréquence nulle, qui représente la position moyenne du contour.</li>
+<li>Les basses fréquences, qui décrivent sa structure globale.</li>
+<li>Les hautes fréquences, qui contribuent à la représentation des détails géométriques.</li>
+</ul>
+</section>
+<section id="reconstruction-et-réduction-de-dimension" class="level3">
+<h3 class="anchored" data-anchor-id="reconstruction-et-réduction-de-dimension">5.3. Reconstruction et réduction de dimension</h3>
+<p>La transformée de Fourier inverse permet de reconstruire le contour à partir de ses coefficients fréquentiels.</p>
+<p><span class="math display">\[
+z(n)=\sum_{p=0}^{N-1}
+C_pe^{j\frac{2\pi pn}{N}}
+\]</span></p>
+<p>Afin d’étudier la quantité d’information nécessaire à la représentation d’une forme, une reconstruction partielle est réalisée en conservant uniquement les fréquences comprises entre (-K) et (K).</p>
+<p><span class="math display">\[
+z_K(n)=\sum_{p=-K}^{K}
+C_pe^{j\frac{2\pi pn}{N}}
+\]</span></p>
+<p>Plusieurs valeurs de (K) sont étudiées pour analyser le compromis entre la précision de la reconstruction et le nombre de coefficients utilisés.</p>
+<p>Cette expérience montre comment une forme complexe peut être approximée à partir d’une représentation fréquentielle de dimension réduite.</p>
+</section>
+<section id="construction-des-descripteurs-invariants" class="level3">
+<h3 class="anchored" data-anchor-id="construction-des-descripteurs-invariants">5.4. Construction des descripteurs invariants</h3>
+<p>Les propriétés mathématiques de la transformée de Fourier sont exploitées pour construire une représentation indépendante de quatre transformations géométriques.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Transformation</th>
+<th>Méthode utilisée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Translation</td>
+<td>Suppression du coefficient (C_0)</td>
+</tr>
+<tr class="even">
+<td>Rotation</td>
+<td>Calcul du module des coefficients</td>
+</tr>
+<tr class="odd">
+<td>Homothétie</td>
+<td>Normalisation par la norme spectrale</td>
+</tr>
+<tr class="even">
+<td>Changement d’origine</td>
+<td>Suppression de l’information de phase</td>
+</tr>
+</tbody>
+</table>
+<p>Le descripteur invariant est défini par :</p>
+<p><span class="math display">\[
+D_p=
+\frac{|C_p|}
+{\sqrt{\sum_{q\neq0}|C_q|^2}}
+\]</span></p>
+<p>avec :</p>
+<p><span class="math display">\[
+p\in\{-K,\ldots,-1,1,\ldots,K\}
+\]</span></p>
+<p>La dimension du descripteur final est donc :</p>
+<p><span class="math display">\[
+\dim(D)=2K
+\]</span></p>
+<p>Pour la configuration principale du projet, (K=12), chaque forme est représentée par un vecteur de 24 caractéristiques numériques.</p>
+<p>Cette étape constitue le cœur du processus de Feature Engineering : transformer des données géométriques brutes en caractéristiques compactes, normalisées et invariantes.</p>
+</section>
+<section id="prétraitement-des-images" class="level3">
+<h3 class="anchored" data-anchor-id="prétraitement-des-images">5.5. Prétraitement des images</h3>
+<p>Une chaîne de traitement d’images est développée avec OpenCV afin d’automatiser la transformation des images en signaux complexes.</p>
+<p>Elle comprend :</p>
+<ul>
+<li>La lecture des images en niveaux de gris.</li>
+<li>La binarisation automatique par la méthode d’Otsu lorsque nécessaire.</li>
+<li>L’utilisation d’opérations morphologiques pour réduire le bruit.</li>
+<li>L’identification de la composante connexe principale.</li>
+<li>L’extraction du contour extérieur de la silhouette.</li>
+<li>La normalisation du sens de parcours des contours.</li>
+</ul>
+<p>Cette phase permet d’isoler les informations géométriques pertinentes avant leur transformation dans le domaine fréquentiel.</p>
+</section>
+<section id="rééchantillonnage-des-contours" class="level3">
+<h3 class="anchored" data-anchor-id="rééchantillonnage-des-contours">5.6. Rééchantillonnage des contours</h3>
+<p>Les contours extraits des images peuvent comporter des nombres de points différents.</p>
+<p>Pour garantir la comparabilité des représentations, un rééchantillonnage à pas d’arc régulier est effectué par interpolation linéaire.</p>
+<p>La distance cumulée le long du contour est calculée selon :</p>
+<p><span class="math display">\[
+s_i=\sum_{j=0}^{i-1}
+\sqrt{(x_{j+1}-x_j)^2+(y_{j+1}-y_j)^2}
+\]</span></p>
+<p>Les coordonnées sont ensuite interpolées sur une grille régulière de 100 points.</p>
+<p>Cette étape permet d’obtenir des signaux complexes de même dimension, indépendamment de la longueur initiale des contours.</p>
+</section>
+<section id="validation-expérimentale-des-invariances" class="level3">
+<h3 class="anchored" data-anchor-id="validation-expérimentale-des-invariances">5.7. Validation expérimentale des invariances</h3>
+<p>Les propriétés d’invariance sont vérifiées expérimentalement sur une forme synthétique, puis sur des contours extraits d’images.</p>
+<p>Les transformations étudiées sont appliquées séparément et simultanément.</p>
+<p>Les descripteurs obtenus sont comparés à ceux des formes originales à l’aide de la distance euclidienne :</p>
+<p><span class="math display">\[
+d(D,D')=\sqrt{\sum_{i=1}^{2K}(D_i-D'_i)^2}
+\]</span></p>
+<p>Des expériences complémentaires sont réalisées en appliquant les transformations directement aux images afin d’étudier l’influence de la discrétisation, de l’interpolation et de l’extraction des contours.</p>
+<p>Cette démarche permet de distinguer l’invariance mathématique exacte sur les signaux complexes de l’invariance approximative dans le contexte des images numériques.</p>
+</section>
+<section id="classification-automatique-des-formes" class="level3">
+<h3 class="anchored" data-anchor-id="classification-automatique-des-formes">5.8. Classification automatique des formes</h3>
+<p>Une méthode de classification par plus proche voisin est implémentée à partir des descripteurs de Fourier.</p>
+<p>Chaque image de référence est associée à un vecteur de caractéristiques invariantes.</p>
+<p>Pour une nouvelle image, son descripteur est calculé puis comparé aux descripteurs des trois classes de référence.</p>
+<p>La classe prédite correspond à celle minimisant la distance euclidienne :</p>
+<p><span class="math display">\[
+\hat{y}=
+\underset{c\in\{\text{Pierre, Feuille, Ciseaux}\}}
+{\arg\min}
+\ d(D_{\text{test}},D_c)
+\]</span></p>
+<p>Cette approche correspond à une classification de type 1-NN, avec un prototype par classe.</p>
+<p>Elle présente l’avantage d’être interprétable et de ne nécessiter aucune optimisation des paramètres d’un modèle complexe.</p>
+</section>
+<section id="étude-de-linfluence-du-nombre-dharmoniques" class="level3">
+<h3 class="anchored" data-anchor-id="étude-de-linfluence-du-nombre-dharmoniques">5.9. Étude de l’influence du nombre d’harmoniques</h3>
+<p>Plusieurs configurations du paramètre (K) sont évaluées afin de déterminer la quantité d’information fréquentielle nécessaire à la reconnaissance.</p>
+<p>L’analyse porte sur :</p>
+<ul>
+<li>La dimension des vecteurs de caractéristiques.</li>
+<li>La précision de la reconstruction.</li>
+<li>Le taux de bonne classification.</li>
+<li>Le compromis entre compacité et performance.</li>
+<li>La complexité du calcul des distances.</li>
+</ul>
+<p>Le coût de comparaison de deux descripteurs étant proportionnel à leur dimension, la complexité de cette opération est de l’ordre de :</p>
+<p><span class="math display">\[
+\mathcal{O}(K)
+\]</span></p>
+<p>Cette étude permet d’évaluer l’intérêt d’une réduction de dimension dans le processus de reconnaissance.</p>
+</section>
+<section id="extension-aux-descripteurs-de-fourier-généralisés" class="level3">
+<h3 class="anchored" data-anchor-id="extension-aux-descripteurs-de-fourier-généralisés">5.10. Extension aux descripteurs de Fourier généralisés</h3>
+<p>Une seconde approche, fondée sur les Generic Fourier Descriptors (GFD), est également étudiée.</p>
+<p>Contrairement aux descripteurs de contour, cette méthode exploite l’ensemble de la silhouette de l’objet.</p>
+<p>Elle repose sur :</p>
+<ul>
+<li>Le centrage de la silhouette.</li>
+<li>La normalisation des coordonnées radiales.</li>
+<li>Le passage des coordonnées cartésiennes aux coordonnées polaires.</li>
+<li>Le rééchantillonnage sur une grille radiale et angulaire.</li>
+<li>L’application d’une transformée de Fourier bidimensionnelle.</li>
+<li>La sélection et la normalisation des coefficients fréquentiels.</li>
+</ul>
+<p>Les paramètres (P) et (Q), associés respectivement aux fréquences radiales et angulaires, permettent de contrôler la dimension de la représentation.</p>
+<p>Plusieurs configurations sont comparées afin d’étudier leur influence sur la reconnaissance des formes.</p>
+<p>Cette extension permet de confronter deux stratégies de représentation : une approche fondée uniquement sur la frontière de l’objet et une approche exploitant sa région intérieure.</p>
+</section>
+<section id="développement-du-shifumi-automatique" class="level3">
+<h3 class="anchored" data-anchor-id="développement-du-shifumi-automatique">5.11. Développement du Shifumi automatique</h3>
+<p>La méthode de reconnaissance est finalement intégrée dans une application de Shifumi.</p>
+<p>Le système reçoit une image représentant le geste du joueur, effectue son prétraitement, calcule ses descripteurs de Fourier et prédit sa classe.</p>
+<p>L’ordinateur sélectionne ensuite aléatoirement l’un des trois gestes possibles.</p>
+<p>Le résultat de la partie est déterminé automatiquement selon les règles du jeu.</p>
+<p>Cette application illustre l’intégration d’une méthode mathématique de reconnaissance d’images dans un système complet de prédiction et de décision.</p>
+</section>
+</section>
+<section id="résultats-expérimentaux" class="level2">
+<h2 class="anchored" data-anchor-id="résultats-expérimentaux">6. Résultats expérimentaux</h2>
+<section id="validation-des-invariances" class="level3">
+<h3 class="anchored" data-anchor-id="validation-des-invariances">Validation des invariances</h3>
+<p>Les distances entre les descripteurs des contours originaux et transformés sont de l’ordre de (10^{-16}) à (10^{-14}), confirmant numériquement les propriétés d’invariance étudiées, à la précision des calculs près.</p>
+<p>Lorsque les transformations sont appliquées directement aux images, de faibles différences peuvent subsister en raison de la discrétisation des pixels et des opérations de prétraitement.</p>
+</section>
+<section id="performances-de-classification" class="level3">
+<h3 class="anchored" data-anchor-id="performances-de-classification">Performances de classification</h3>
+<p>Les trois images de test sont correctement reconnues, soit un taux de bonne classification de 100 % sur le jeu de test disponible.</p>
+<p>L’étude des différentes valeurs de (K) conduit aux résultats suivants :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Nombre d’harmoniques (K)</th>
+<th style="text-align: right;">Dimension du descripteur</th>
+<th style="text-align: right;">Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+</tbody>
+</table>
+<p>Sur les images étudiées, les basses fréquences contiennent suffisamment d’informations discriminantes pour distinguer les trois classes, même avec seulement deux caractéristiques.</p>
+<p>Les différentes configurations de descripteurs généralisés étudiées permettent également de reconnaître correctement les trois images de test.</p>
+<p>Ces résultats illustrent le potentiel des représentations fréquentielles compactes pour des tâches de reconnaissance de formes en environnement contrôlé.</p>
+</section>
+</section>
+<section id="architecture-de-la-solution" class="level2">
+<h2 class="anchored" data-anchor-id="architecture-de-la-solution">7. Architecture de la solution</h2>
+<p>La chaîne de traitement principale s’articule autour des étapes suivantes :</p>
+<p><strong>Image → Segmentation → Extraction du contour → Rééchantillonnage → Représentation complexe → Transformée de Fourier → Descripteurs invariants → Calcul des distances → Classification → Décision</strong></p>
+<p>L’ensemble de ces opérations est implémenté dans des fonctions Python réutilisables, facilitant l’expérimentation et l’application de la méthode à de nouvelles images.</p>
+</section>
+<section id="technologies-et-outils-utilisés" class="level2">
+<h2 class="anchored" data-anchor-id="technologies-et-outils-utilisés">8. Technologies et outils utilisés</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Technologie</th>
+<th>Utilisation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python</td>
+<td>Développement de la chaîne de traitement et de classification</td>
+</tr>
+<tr class="even">
+<td>NumPy</td>
+<td>Calcul matriciel, nombres complexes, transformées de Fourier, opérations vectorielles</td>
+</tr>
+<tr class="odd">
+<td>OpenCV</td>
+<td>Segmentation, traitement morphologique et extraction des contours</td>
+</tr>
+<tr class="even">
+<td>Pandas</td>
+<td>Construction des matrices de distances et analyse des performances</td>
+</tr>
+<tr class="odd">
+<td>Matplotlib</td>
+<td>Visualisation des contours, spectres, reconstructions et résultats expérimentaux</td>
+</tr>
+<tr class="even">
+<td>Jupyter Notebook</td>
+<td>Expérimentation, documentation mathématique et programmation scientifique</td>
+</tr>
+<tr class="odd">
+<td>Git</td>
+<td>Gestion des versions du projet</td>
+</tr>
+<tr class="even">
+<td>GitHub</td>
+<td>Hébergement et partage du code source</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="compétences-mobilisées" class="level2">
+<h2 class="anchored" data-anchor-id="compétences-mobilisées">9. Compétences mobilisées</h2>
+<section id="mathématiques-appliquées" class="level3">
+<h3 class="anchored" data-anchor-id="mathématiques-appliquées">Mathématiques appliquées</h3>
+<ul>
+<li>Analyse de Fourier discrète.</li>
+<li>Analyse fréquentielle.</li>
+<li>Nombres complexes et exponentielles complexes.</li>
+<li>Transformations géométriques.</li>
+<li>Normes et distances vectorielles.</li>
+<li>Interpolation numérique.</li>
+<li>Démonstration de propriétés d’invariance.</li>
+<li>Analyse de complexité algorithmique.</li>
+</ul>
+</section>
+<section id="computer-vision-et-traitement-dimages" class="level3">
+<h3 class="anchored" data-anchor-id="computer-vision-et-traitement-dimages">Computer Vision et traitement d’images</h3>
+<ul>
+<li>Prétraitement et segmentation d’images.</li>
+<li>Binarisation par seuillage automatique.</li>
+<li>Transformations morphologiques.</li>
+<li>Analyse des composantes connexes.</li>
+<li>Extraction et représentation des contours.</li>
+<li>Manipulation des coordonnées polaires.</li>
+<li>Reconnaissance automatique de formes.</li>
+</ul>
+</section>
+<section id="data-science-et-machine-learning" class="level3">
+<h3 class="anchored" data-anchor-id="data-science-et-machine-learning">Data Science et Machine Learning</h3>
+<ul>
+<li>Feature Engineering.</li>
+<li>Extraction de caractéristiques fréquentielles.</li>
+<li>Construction de représentations invariantes.</li>
+<li>Normalisation des données.</li>
+<li>Réduction de dimension.</li>
+<li>Classification supervisée par plus proche voisin.</li>
+<li>Analyse des matrices de distances.</li>
+<li>Évaluation des performances.</li>
+<li>Étude de l’influence des hyperparamètres.</li>
+<li>Analyse des limites de généralisation.</li>
+</ul>
+</section>
+<section id="programmation-et-ingénierie-logicielle" class="level3">
+<h3 class="anchored" data-anchor-id="programmation-et-ingénierie-logicielle">Programmation et ingénierie logicielle</h3>
+<ul>
+<li>Programmation scientifique en Python.</li>
+<li>Programmation modulaire.</li>
+<li>Manipulation de tableaux multidimensionnels.</li>
+<li>Implémentation d’algorithmes mathématiques.</li>
+<li>Automatisation d’une chaîne de traitement.</li>
+<li>Validation numérique.</li>
+<li>Documentation technique.</li>
+<li>Gestion de versions et reproductibilité des expérimentations.</li>
+</ul>
+</section>
+<section id="analyse-et-communication-scientifique" class="level3">
+<h3 class="anchored" data-anchor-id="analyse-et-communication-scientifique">Analyse et communication scientifique</h3>
+<ul>
+<li>Formalisation d’une problématique.</li>
+<li>Construction d’une démarche expérimentale.</li>
+<li>Comparaison de méthodes.</li>
+<li>Visualisation et interprétation des résultats.</li>
+<li>Analyse critique des performances.</li>
+<li>Identification des limites méthodologiques.</li>
+</ul>
+</section>
+</section>
+<section id="limites-du-projet" class="level2">
+<h2 class="anchored" data-anchor-id="limites-du-projet">10. Limites du projet</h2>
+<p>Malgré les résultats obtenus, plusieurs limites doivent être prises en compte.</p>
+<p>La suppression de la phase entraîne une perte d’information : deux formes différentes peuvent potentiellement présenter des descripteurs similaires.</p>
+<p>Les invariances construites ne garantissent pas une robustesse aux déformations non rigides, aux changements de perspective ou aux occultations.</p>
+<p>La qualité de la reconnaissance dépend également de la segmentation des images et de la précision des contours extraits.</p>
+<p>Enfin, la principale limite expérimentale concerne la taille du jeu de données. Le taux de reconnaissance de 100 % est obtenu sur seulement trois images de test et ne constitue pas une preuve de généralisation à de nouvelles personnes ou à des conditions d’acquisition plus complexes.</p>
+</section>
+<section id="perspectives-damélioration" class="level2">
+<h2 class="anchored" data-anchor-id="perspectives-damélioration">11. Perspectives d’amélioration</h2>
+<p>Plusieurs prolongements peuvent être envisagés :</p>
+<ul>
+<li>Constituer un jeu de données plus important et diversifié.</li>
+<li>Collecter des images provenant de différentes personnes.</li>
+<li>Étudier la robustesse aux changements d’éclairage et aux arrière-plans complexes.</li>
+<li>Mettre en place une augmentation de données par transformations géométriques.</li>
+<li>Optimiser les paramètres sur un ensemble de validation indépendant.</li>
+<li>Comparer les descripteurs de Fourier à d’autres représentations, notamment les moments de Hu et les descripteurs HOG.</li>
+<li>Comparer la classification par plus proche voisin à des modèles tels que les SVM.</li>
+<li>Intégrer une stratégie de rejet des formes inconnues.</li>
+<li>Développer une interface interactive de Shifumi.</li>
+<li>Étendre la reconnaissance à des flux vidéo provenant d’une webcam.</li>
+</ul>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">12. Conclusion</h2>
+<p>Ce projet met en évidence l’intérêt des méthodes mathématiques de traitement du signal pour la résolution de problématiques de vision par ordinateur.</p>
+<p>L’utilisation de la transformée de Fourier permet de construire des représentations compactes et invariantes, puis de les exploiter dans une méthode de classification simple et interprétable.</p>
+<p>La réalisation d’un Shifumi automatique constitue une application concrète de cette démarche, reliant les fondements théoriques, le traitement des données, la construction de caractéristiques, l’évaluation expérimentale et la prise de décision.</p>
+<p>Ce travail illustre ainsi une démarche complète de Data Science appliquée à la reconnaissance d’images, depuis la formalisation mathématique du problème jusqu’au développement d’une application fonctionnelle.</p>
+</section>
+<section id="informations-complémentaires" class="level2">
+<h2 class="anchored" data-anchor-id="informations-complémentaires">13. Informations complémentaires</h2>
+<p><strong>Type de projet :</strong> Projet académique — Master Data Science</p>
+<p><strong>Domaines :</strong> Computer Vision, Signal Processing, Machine Learning, Applied Mathematics</p>
+<p><strong>Langage principal :</strong> Python</p>
+<p><strong>Support :</strong> Jupyter Notebook</p>
+<p><strong>Code source :</strong> <a href="https://github.com/jcgeorges/fourier-shape-recognition">Dépôt GitHub</a></p>
+</section>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Racine du site, déterminée par Quarto
+  const offset =
+    document.querySelector('meta[name="quarto:offset"]')
+      ?.getAttribute("content") || "./";
+
+  const siteRoot = new URL(offset, window.location.href);
+
+  // Correspondance entre les pages françaises et anglaises
+  const pages = {
+
+    "index.html": "en/index.html",
+    "about.html": "en/about.html",
+    "projects.html": "en/projects.html",
+    "research.html": "en/research.html",
+    "cv.html": "en/cv.html",
+    "contact.html": "en/contact.html",
+
+    "projets/adventureworks.html":
+      "en/projects/adventureworks.html",
+
+    "projets/enron.html":
+      "en/projects/enron.html",
+
+    "projets/immobilier.html":
+      "en/projects/real-estate.html",
+
+    "projets/deepsea.html":
+      "en/projects/deepsea.html",
+
+    "projets/cocktail.html":
+      "en/projects/cocktail.html",
+
+    "projets/pythonpedia.html":
+      "en/projects/pythonpedia.html",
+
+    "projets/nyc-taxi.html":
+      "en/projects/nyc-taxi.html",
+
+    "projets/fourier-shape-recognition.html":
+      "en/projects/fourier-shape-recognition.html",
+
+    "recherche/adaptation-domaine.html":
+      "en/research/domain-adaptation.html",
+
+    "recherche/graphes-parcimonieux.html":
+      "en/research/sparse-graph-inference.html",
+
+    "recherche/fractales.html":
+      "en/research/fractals.html"
+  };
+
+  // Chemin de la page actuellement affichée
+  let currentPage = decodeURIComponent(
+    window.location.pathname.slice(siteRoot.pathname.length)
+  );
+
+  if (!currentPage) {
+    currentPage = "index.html";
+  }
+
+  const isEnglish = currentPage.startsWith("en/");
+
+  // Correspondance inverse : anglais vers français
+  const reversePages = Object.fromEntries(
+    Object.entries(pages).map(([fr, en]) => [en, fr])
+  );
+
+  const frenchPage = isEnglish
+    ? (reversePages[currentPage] || "index.html")
+    : currentPage;
+
+  const englishPage = pages[frenchPage] || "en/index.html";
+
+  // Textes de navigation
+  const menu = [
+    ["Accueil", "Home", "index.html"],
+    ["À propos", "About", "about.html"],
+    ["Projets", "Projects", "projects.html"],
+    ["Recherche", "Research", "research.html"],
+    ["CV", "CV", "cv.html"],
+    ["Contact", "Contact", "contact.html"]
+  ];
+
+  // Mise à jour des liens dans la barre de navigation
+  const navLinks = document.querySelectorAll(
+    "#quarto-header .navbar-nav a.nav-link"
+  );
+
+  navLinks.forEach(function (link) {
+
+    const text = link.textContent.trim();
+
+    // Sélecteur français
+    if (text === "FR") {
+
+      link.href = new URL(frenchPage, siteRoot).href;
+
+      link.classList.toggle("active", !isEnglish);
+
+      if (!isEnglish) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+
+      return;
+    }
+
+    // Sélecteur anglais
+    if (text === "EN") {
+
+      link.href = new URL(englishPage, siteRoot).href;
+
+      link.classList.toggle("active", isEnglish);
+
+      if (isEnglish) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+
+      return;
+    }
+
+    // Traduction et redirection des menus principaux
+    menu.forEach(function ([fr, en, file]) {
+
+      if (text === fr || text === en) {
+
+        link.textContent = isEnglish ? en : fr;
+
+        const target = isEnglish
+          ? "en/" + file
+          : file;
+
+        link.href = new URL(target, siteRoot).href;
+
+      }
+
+    });
+
+  });
+
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jcgeorges\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Jean Georges</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Réalisé avec Quarto</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

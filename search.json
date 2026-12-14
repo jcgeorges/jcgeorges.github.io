@@ -168,6 +168,139 @@
     "text": "11. Ressources\nConsulter le tableau de bord sur GitHub ↗\nEnvironnement : Microsoft Power BI.\nTechnologies : Power Query, DAX, modélisation de données.\nDonnées : Jeu de données commercial AdventureWorks."
   },
   {
+    "objectID": "projets/nyc-taxi.html#contexte-métier",
+    "href": "projets/nyc-taxi.html#contexte-métier",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "1. Contexte métier",
+    "text": "1. Contexte métier\nLa prédiction de la durée des déplacements constitue un enjeu important pour les services de mobilité urbaine.\nUne estimation fiable peut notamment contribuer à améliorer l’information des voyageurs, la planification des déplacements et l’allocation des ressources.\nCependant, les déplacements urbains constituent une population hétérogène. Les trajets réalisés au sein d’une même zone géographique présentent des caractéristiques différentes de ceux reliant plusieurs arrondissements.\nUne approche prédictive globale peut donc masquer certaines spécificités propres aux différentes catégories de déplacements.\nCe projet étudie l’intérêt de la segmentation géographique et du calcul distribué pour répondre à cette problématique."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#problématique",
+    "href": "projets/nyc-taxi.html#problématique",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "2. Problématique",
+    "text": "2. Problématique\nDans quelle mesure les caractéristiques temporelles et géographiques disponibles avant le départ permettent-elles de prédire la durée des trajets de taxi à New York ?\nLa segmentation des déplacements, la régularisation des modèles et l’augmentation du volume des données d’entraînement permettent-elles d’améliorer les performances prédictives ?"
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#objectifs-du-projet",
+    "href": "projets/nyc-taxi.html#objectifs-du-projet",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "3. Objectifs du projet",
+    "text": "3. Objectifs du projet\n\nData Engineering\n\nConstruire une architecture Lakehouse avec Delta Lake.\nIngérer et traiter plus de 20 millions d’observations.\nAssurer la qualité, l’intégrité et la traçabilité des données.\nOrganiser les données selon les typologies de déplacements.\nÉtudier les mécanismes d’optimisation d’Apache Spark.\n\n\n\nData Analytics\n\nCaractériser les différents types de déplacements.\nComparer leurs distributions de durée et de distance.\nÉtudier les variations horaires et hebdomadaires.\nIdentifier les principales liaisons géographiques.\nAnalyser les relations entre durée, distance et vitesse.\n\n\n\nData Science\n\nMesurer le pouvoir prédictif des variables explicatives.\nConstruire des modèles globaux et spécialisés.\nÉtudier l’intérêt de la régularisation LASSO.\nÉvaluer l’effet du volume d’entraînement.\nComparer scikit-learn et Spark MLlib.\nIdentifier le meilleur compromis entre précision et coût informatique."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#présentation-des-données",
+    "href": "projets/nyc-taxi.html#présentation-des-données",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "4. Présentation des données",
+    "text": "4. Présentation des données\nLes données proviennent de la New York City Taxi and Limousine Commission (NYC TLC).\nSource officielle : https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page\n\n\n\nIndicateur\nValeur\n\n\n\n\nPériode étudiée\nJanvier à juin 2024\n\n\nFichiers Parquet\n6\n\n\nTrajets bruts\n20 332 093\n\n\nVariables métier initiales\n19\n\n\nEntrées du référentiel géographique\n265\n\n\nTrajets après nettoyage\n19 946 972\n\n\nObservations supprimées\n385 121\n\n\nTaux de conservation\n98,11 %\n\n\nVariables après enrichissement\n36\n\n\nTables Silver\n6\n\n\n\nLes données comprennent notamment les heures de départ et d’arrivée, les zones géographiques, les distances parcourues et les informations tarifaires."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#architecture-du-projet",
+    "href": "projets/nyc-taxi.html#architecture-du-projet",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "5. Architecture du projet",
+    "text": "5. Architecture du projet\nLe pipeline repose sur une architecture Medallion comportant trois couches.\n\nBronze — Ingestion\n\nChargement distribué des fichiers Parquet et CSV.\nConservation des données brutes.\nDéfinition et contrôle des schémas.\nAjout des informations de traçabilité.\nStockage transactionnel au format Delta Lake.\n\nDeux tables principales sont créées : bronze_trips et bronze_zones.\n\n\nSilver — Qualité et segmentation\n\nAudit des valeurs manquantes.\nDétection des doublons.\nContrôle des anomalies temporelles et numériques.\nValidation des identifiants géographiques.\nCalcul de la durée et de la vitesse moyenne.\nEnrichissement temporel et géographique.\nAdaptation des seuils de nettoyage aux populations.\nConstruction de six tables Silver spécialisées.\n\n\n\n\nTable\nNombre de trajets\n\n\n\n\nsilver_intra_zone\n820 739\n\n\nsilver_intra_borough\n16 448 881\n\n\nsilver_inter_borough\n2 439 846\n\n\nsilver_external\n50 155\n\n\nsilver_external_unspecified\n76 725\n\n\nsilver_unknown\n110 626\n\n\n\nUne vue globale réunit les six populations sans matérialiser une deuxième copie des données.\n\n\nGold — Exploitation analytique\nConstruction de tables agrégées consacrées aux statistiques descriptives, aux distributions, aux variations temporelles, aux liaisons géographiques et aux résultats expérimentaux.\n\n\nMachine Learning\nConstruction de pipelines prédictifs avec Spark MLlib, évaluation des modèles et comparaison des différentes stratégies d’apprentissage."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#démarche-de-qualité-des-données",
+    "href": "projets/nyc-taxi.html#démarche-de-qualité-des-données",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "6. Démarche de qualité des données",
+    "text": "6. Démarche de qualité des données\nL’audit initial a notamment identifié :\n\n364 322 trajets de distance nulle ;\n300 trajets de durée négative ;\n5 877 trajets de durée nulle ;\n229 405 trajets de durée positive inférieure à une minute ;\n20 211 trajets de durée supérieure à 120 minutes ;\n1 975 985 observations présentant simultanément cinq variables secondaires manquantes ;\nune ligne répétée sur l’ensemble des variables métier.\n\nCertaines distances et vitesses étaient manifestement incompatibles avec des déplacements en taxi.\nPlutôt que d’appliquer systématiquement les mêmes seuils à toutes les observations, les anomalies ont été étudiées selon les typologies géographiques.\nCette démarche permet de limiter les effets disproportionnés du nettoyage sur certaines populations."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#principaux-résultats-de-lanalyse-exploratoire",
+    "href": "projets/nyc-taxi.html#principaux-résultats-de-lanalyse-exploratoire",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "7. Principaux résultats de l’analyse exploratoire",
+    "text": "7. Principaux résultats de l’analyse exploratoire\n\n\n\n\n\n\n\n\n\nIndicateur\nIntra-zone\nIntra-arrondissement\nInter-arrondissements\n\n\n\n\nNombre de trajets\n820 739\n16 448 881\n2 439 846\n\n\nDurée moyenne (min)\n5,57\n13,41\n37,92\n\n\nDurée médiane (min)\n4,33\n11,67\n34,20\n\n\nÉcart-type (min)\n5,74\n8,10\n18,71\n\n\nDistance moyenne (miles)\n0,71\n2,13\n11,77\n\n\nCorrélation distance-durée\n0,7089\n0,6788\n0,5863\n\n\n\nLes déplacements inter-arrondissements durent en moyenne 6,8 fois plus longtemps que les déplacements intra-zone.\nLeur durée moyenne varie également d’environ 22 minutes pendant la nuit à 50 minutes en milieu d’après-midi.\nLes résultats mettent en évidence une forte hétérogénéité géographique et temporelle, motivant l’expérimentation de modèles spécialisés."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#optimisation-des-traitements-distribués",
+    "href": "projets/nyc-taxi.html#optimisation-des-traitements-distribués",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "8. Optimisation des traitements distribués",
+    "text": "8. Optimisation des traitements distribués\nLes expérimentations portent sur les mécanismes suivants :\n\nLazy Evaluation.\nBroadcast Hash Join.\nColumn Pruning.\nPredicate Pushdown.\nAdaptive Query Execution.\nShuffle.\nAgrégations partielles et finales.\nAnalyse des plans physiques.\nMoteur d’exécution Photon.\n\n\n\n\n\n\n\n\n\n\nExpérimentation\nTemps de référence\nTemps alternatif\nRéduction observée\n\n\n\n\nAccès direct à une table spécialisée\n0,6399 s\n0,4466 s\n30,21 %\n\n\nBroadcast explicite\n0,8035 s\n0,7569 s\n5,80 %\n\n\nLecture d’une colonne plutôt que six\n0,4736 s\n0,4193 s\n11,45 %\n\n\n\nL’analyse des plans physiques montre que Spark élimine automatiquement les branches non pertinentes de la vue globale et sélectionne, dans les configurations étudiées, une stratégie Broadcast adaptée.\nCes gains sont propres aux expérimentations réalisées et ne constituent pas une garantie générale de performance."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#méthodologie-machine-learning",
+    "href": "projets/nyc-taxi.html#méthodologie-machine-learning",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "9. Méthodologie Machine Learning",
+    "text": "9. Méthodologie Machine Learning\n\nVariable cible\nDurée réelle du trajet, exprimée en minutes.\n\n\nVariables explicatives\n\nHeure de départ.\nJour de la semaine.\nIdentifiant de la zone de départ.\nIdentifiant de la zone d’arrivée.\n\nLes modèles supposent que la destination est connue avant le départ.\nLa distance réellement parcourue, la vitesse moyenne, l’heure d’arrivée et les montants tarifaires sont exclus des variables explicatives afin d’éviter les fuites de données.\n\n\nPipeline de préparation\n\nStringIndexer.\nOneHotEncoder.\nVectorAssembler.\nLinearRegression.\n\n\n\nValidation temporelle\n\n\n\nEnsemble\nPériode\n\n\n\n\nEntraînement\nJanvier à avril 2024\n\n\nValidation\nMai 2024\n\n\nTest\nJuin 2024\n\n\n\nNombre maximal d’observations d’entraînement : 12 644 967.\nNombre d’observations dans l’échantillon de test final : 99 612.\n\n\nModèles expérimentés\n\nBaseline par prédiction constante.\nRégression utilisant uniquement les variables temporelles.\nRégression utilisant uniquement les variables géographiques.\nRégression linéaire globale.\nTrois régressions linéaires spécialisées.\nLASSO global.\nLASSO spécialisé.\nRégression linéaire avec scikit-learn.\nRégression linéaire avec Spark MLlib sur 1 % et 100 % des données.\n\n\n\nMétriques\n\nMean Absolute Error (MAE).\nRoot Mean Squared Error (RMSE).\nCoefficient de détermination (R²).\nTemps d’entraînement.\nParcimonie des coefficients."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#étude-dablation",
+    "href": "projets/nyc-taxi.html#étude-dablation",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "10. Étude d’ablation",
+    "text": "10. Étude d’ablation\n\n\n\nConfiguration\nMAE (min)\nR²\n\n\n\n\nBaseline\n9,5027\n-0,0157\n\n\nVariables temporelles\n9,4301\n0,0105\n\n\nVariables géographiques\n7,5779\n0,3671\n\n\nVariables temporelles et géographiques\n7,3843\n0,4011\n\n\n\nLes caractéristiques géographiques constituent la principale source d’information prédictive du modèle global.\nLa combinaison des informations temporelles et géographiques améliore néanmoins les performances."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#résultats-prédictifs-finaux",
+    "href": "projets/nyc-taxi.html#résultats-prédictifs-finaux",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "11. Résultats prédictifs finaux",
+    "text": "11. Résultats prédictifs finaux\n\n\n\nModèle\nMAE (min)\nRMSE (min)\nR²\nTemps (s)\n\n\n\n\nBaseline\n9,2876\n13,9076\n-0,0084\n—\n\n\nSpark global — 1 %\n7,2011\n10,7689\n0,3954\n4,10\n\n\nSpark global — 100 %\n7,1566\n10,6074\n0,4134\n20,93\n\n\nLASSO global\n7,1573\n10,6078\n0,4134\n85,29\n\n\nRégressions spécialisées\n6,1893\n8,8272\n0,5938\n28,88\n\n\nLASSO spécialisé\n6,1893\n8,8271\n0,5938\n94,52\n\n\n\nLa solution retenue repose sur trois régressions linéaires spécialisées sans pénalisation.\nLe LASSO spécialisé obtient des résultats pratiquement identiques, mais nécessite un temps d’entraînement environ 3,27 fois supérieur."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#apport-de-la-segmentation-géographique",
+    "href": "projets/nyc-taxi.html#apport-de-la-segmentation-géographique",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "12. Apport de la segmentation géographique",
+    "text": "12. Apport de la segmentation géographique\n\n\n\nType de déplacement\nMAE globale\nMAE spécialisée\nRéduction\n\n\n\n\nIntra-zone\n10,20\n3,19\n68,72 %\n\n\nIntra-arrondissement\n6,01\n5,78\n3,79 %\n\n\nInter-arrondissements\n13,50\n9,75\n27,80 %\n\n\n\nLes modèles spécialisés améliorent la MAE dans chacune des trois populations étudiées.\nLa segmentation constitue la principale amélioration prédictive observée dans le projet."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#comparaison-scikit-learn-et-spark-mllib",
+    "href": "projets/nyc-taxi.html#comparaison-scikit-learn-et-spark-mllib",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "13. Comparaison scikit-learn et Spark MLlib",
+    "text": "13. Comparaison scikit-learn et Spark MLlib\n\n\n\nConfiguration\nObservations\nMAE\nTemps d’entraînement\n\n\n\n\nScikit-learn — 1 %\n126 256\n7,2005\n1,33 s\n\n\nSpark MLlib — 1 %\n126 256\n7,2011\n4,10 s\n\n\nSpark MLlib — 100 %\n12 644 967\n7,1566\n20,93 s\n\n\n\nSur un même échantillon, les performances prédictives des deux bibliothèques sont quasiment identiques.\nScikit-learn présente un temps d’entraînement inférieur, tandis que Spark MLlib permet un apprentissage distribué sur plus de 12,6 millions d’observations.\nL’augmentation du volume d’entraînement améliore légèrement les performances, mais son apport reste inférieur à celui de la segmentation."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#résultats-clés-à-mettre-en-avant",
+    "href": "projets/nyc-taxi.html#résultats-clés-à-mettre-en-avant",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "14. Résultats clés à mettre en avant",
+    "text": "14. Résultats clés à mettre en avant\n\n20,3 millions de trajets traités.\n98,11 % des observations conservées.\n6 tables Silver spécialisées.\n12,6 millions d’observations d’entraînement.\n13,52 % de réduction de la MAE grâce à la segmentation.\n68,72 % de réduction de la MAE pour les déplacements intra-zone.\n27,80 % de réduction de la MAE pour les déplacements inter-arrondissements.\n33,36 % de réduction de la MAE par rapport à la baseline.\n6,19 minutes d’erreur absolue moyenne pour la solution retenue.\n0,594 de R² global.\n28,88 secondes de temps total d’entraînement observé."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#conclusion",
+    "href": "projets/nyc-taxi.html#conclusion",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "15. Conclusion",
+    "text": "15. Conclusion\nLes expérimentations montrent que la prise en compte de l’hétérogénéité des déplacements apporte, dans le cadre de cette étude, davantage de gains prédictifs que la seule augmentation du volume d’entraînement ou la régularisation des coefficients.\nLa segmentation géographique permet de construire des modèles adaptés aux caractéristiques des différentes populations.\nL’utilisation d’Apache Spark et de Delta Lake permet également de mettre en œuvre une chaîne complète de traitement, d’analyse et de modélisation sur plusieurs millions d’observations."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#limites",
+    "href": "projets/nyc-taxi.html#limites",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "16. Limites",
+    "text": "16. Limites\n\nDonnées limitées à six mois.\nDestination supposée connue avant le départ.\nModélisation limitée aux trois principales catégories internes à New York.\nFaible pouvoir explicatif du modèle intra-zone malgré l’amélioration de sa MAE.\nInfluence des règles de nettoyage sur la population étudiée.\nJeu de test imparfaitement indépendant des décisions de préparation.\nTemps d’entraînement mesurés sur une seule exécution.\nAbsence de comparaison scikit-learn sur l’intégralité des données.\nAbsence de déploiement en production."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#perspectives-damélioration",
+    "href": "projets/nyc-taxi.html#perspectives-damélioration",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "17. Perspectives d’amélioration",
+    "text": "17. Perspectives d’amélioration\n\nFeature Engineering à partir des statistiques historiques de liaisons.\nConstruction d’estimations de distance disponibles avant le départ.\nIntégration future de données météorologiques et de circulation.\nExpérimentation de Random Forest et Gradient Boosted Trees.\nOptimisation des hyperparamètres par catégorie.\nValidation sur de nouvelles périodes temporelles.\nAutomatisation et orchestration des traitements.\nSuivi des expérimentations avec MLflow.\nDéploiement d’une API de prédiction.\nMonitoring des données et des modèles.\n\nCes éléments constituent des perspectives et non des fonctionnalités déjà implémentées."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#compétences-mobilisées",
+    "href": "projets/nyc-taxi.html#compétences-mobilisées",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "18. Compétences mobilisées",
+    "text": "18. Compétences mobilisées\n\nData Engineering\nArchitecture Lakehouse, Delta Lake, ingestion distribuée, modélisation dimensionnelle, contrôle qualité, transformation des données, segmentation et optimisation Spark.\n\n\nData Science\nStatistiques descriptives, régression supervisée, régularisation L1, sélection d’hyperparamètres, encodage catégoriel, étude d’ablation, validation temporelle et évaluation prédictive.\n\n\nData Analytics\nAnalyse exploratoire, segmentation des populations, construction d’indicateurs, analyse des flux géographiques et visualisation des données.\n\n\nSoftware Engineering\nOrganisation modulaire des notebooks, fonctions réutilisables, contrôles automatiques, documentation technique, reproductibilité et gestion de versions Git."
+  },
+  {
+    "objectID": "projets/nyc-taxi.html#livrables",
+    "href": "projets/nyc-taxi.html#livrables",
+    "title": "NYC Taxi — Prédiction de la durée des trajets à grande échelle",
+    "section": "19. Livrables",
+    "text": "19. Livrables\nLe dépôt GitHub contient les cinq notebooks correspondant aux principales étapes du projet :\n\nBronze Ingestion.\nSilver Preparation.\nExploratory Analysis.\nSpark Performance.\nMachine Learning.\n\nLe projet dispose également d’une documentation technique et d’un rapport universitaire préparé en LaTeX.\nAccéder au dépôt GitHub ↗"
+  },
+  {
     "objectID": "projets/deepsea.html",
     "href": "projets/deepsea.html",
     "title": "Deep Sea Adventure — Développement d’un jeu en Python",
@@ -277,7 +410,7 @@
     "href": "projects.html",
     "title": "Mes projets",
     "section": "",
-    "text": "PORTFOLIO · RÉALISATIONS\n      \n\n      Mes projets\n\n      \n        Découvrez mes réalisations en Data Science,\n        Machine Learning, Intelligence Artificielle,\n        Business Intelligence et développement Python.\n      \n\n      \n        Chaque projet illustre une problématique,\n        une démarche technique et des compétences\n        appliquées à des cas concrets.\n      \n\n    \n\n  \n\n\n  \n\n    \n\n\n      \n\n      \n\n        \n          BUSINESS INTELLIGENCE\n        \n\n        AdventureWorks Sales\n\n        \n          Analyse des performances commerciales\n          et conception d'un tableau de bord\n          interactif avec Power BI.\n        \n\n        \n          Power BI\n          DAX\n          Power Query\n        \n\n        \n          Découvrir le projet →\n        \n\n      \n\n\n      \n\n      \n\n        \n          DATA ENGINEERING\n        \n\n        Enron Discovery\n\n        \n          Développement d'une application Django\n          pour importer, structurer et explorer\n          plus de 500 000 courriels.\n        \n\n        \n          Python\n          Django\n          PostgreSQL\n          Docker\n        \n\n        \n          Découvrir le projet →\n        \n\n      \n\n\n      \n\n      \n\n        \n          STATISTIQUES & MACHINE LEARNING\n        \n\n        Prédiction des prix immobiliers\n\n        \n          Analyse économétrique des prix immobiliers\n          et comparaison de méthodes de régression\n          classiques et régularisées.\n        \n\n        \n          R\n          MCO\n          PCR / PLS\n          Ridge / Lasso\n        \n\n        \n          Découvrir le projet →\n        \n\n      \n\n\n      \n\n      \n\n        \n          DÉVELOPPEMENT PYTHON\n        \n\n        Deep Sea Adventure\n\n        \n          Développement d'un jeu de stratégie\n          en Python avec un moteur de jeu\n          orienté objet et un joueur automatique.\n        \n\n        \n          Python\n          POO\n          Algorithmique\n          Tests unitaires\n        \n\n        \n          Découvrir le projet →\n        \n\n      \n\n\n      \n\n      \n\n        \n          PROGRAMMATION ASYNCHRONE\n        \n\n        Bar à cocktails\n\n        \n          Simulation d'un système de service\n          concurrent avec plusieurs employés,\n          gestion des commandes et synchronisation\n          des tâches en Python.\n        \n\n        \n          Python\n          asyncio\n          pytest\n          Concurrence\n        \n\n        \n          Découvrir le projet →\n        \n\n      \n\n\n      \n\n      \n\n        \n          SYSTÈMES DISTRIBUÉS\n        \n\n        Pythonpédia\n\n        \n          Développement d'une application web\n          distribuée avec Flask, API REST\n          et synchronisation de données\n          entre plusieurs serveurs.\n        \n\n        \n          Python\n          Flask\n          API REST\n          JSON\n        \n\n        \n          Découvrir le projet →"
+    "text": "PORTFOLIO · RÉALISATIONS\n      \n\n      Mes projets\n\n      \n        Découvrez mes réalisations en Data Science,\n        Machine Learning, Intelligence Artificielle,\n        Business Intelligence et développement Python.\n      \n\n      \n        Chaque projet illustre une problématique,\n        une démarche technique et des compétences\n        appliquées à des cas concrets.\n      \n\n    \n\n  \n\n\n  \n\n    \n\n\n      \n\n      \n\n        \n          BUSINESS INTELLIGENCE\n        \n\n        AdventureWorks Sales\n\n        \n          Analyse des performances commerciales\n          et conception d'un tableau de bord\n          interactif avec Power BI.\n        \n\n        \n          Power BI\n          DAX\n          Power Query\n        \n\n        \n          Découvrir le projet →\n        \n\n      \n\n\n      \n\n      \n\n        \n          DATA ENGINEERING\n        \n\n        Enron Discovery\n\n        \n          Développement d'une application Django\n          pour importer, structurer et explorer\n          plus de 500 000 courriels.\n        \n\n        \n          Python\n          Django\n          PostgreSQL\n          Docker\n        \n\n        \n          Découvrir le projet →\n        \n\n      \n\n\n      \n\n      \n\n        \n          STATISTIQUES & MACHINE LEARNING\n        \n\n        Prédiction des prix immobiliers\n\n        \n          Analyse économétrique des prix immobiliers\n          et comparaison de méthodes de régression\n          classiques et régularisées.\n        \n\n        \n          R\n          MCO\n          PCR / PLS\n          Ridge / Lasso\n        \n\n        \n          Découvrir le projet →\n        \n\n      \n\n\n\n      \n\n\n\n  \n    BIG DATA & MACHINE LEARNING\n  \n\n  NYC Taxi — Big Data\n\n  \n    Construction d'un pipeline Lakehouse avec\n    Apache Spark et Databricks pour analyser\n    plus de 20 millions de trajets de taxi\n    à New York et prédire leur durée.\n\n    La segmentation géographique a permis\n    de réduire l'erreur absolue moyenne\n    de 13,52 %.\n  \n\n  \n    PySpark\n    Databricks\n    Delta Lake\n    Machine Learning\n  \n\n  \n    Découvrir le projet →\n  \n\n\n\n\n\n\n\n\n\n\n  \n    COMPUTER VISION & MACHINE LEARNING\n  \n\n  Reconnaissance de formes par Fourier\n\n  \n    Développement d'une méthode de reconnaissance\n    automatique de formes fondée sur les\n    descripteurs de Fourier invariants.\n\n    Application à la classification des gestes\n    pierre, feuille et ciseaux avec Python.\n  \n\n  \n    Python\n    OpenCV\n    Fourier\n    Machine Learning\n  \n\n  \n    Découvrir le projet →\n  \n\n\n\n\n      \n\n      \n\n        \n          DÉVELOPPEMENT PYTHON\n        \n\n        Deep Sea Adventure\n\n        \n          Développement d'un jeu de stratégie\n          en Python avec un moteur de jeu\n          orienté objet et un joueur automatique.\n        \n\n        \n          Python\n          POO\n          Algorithmique\n          Tests unitaires\n        \n\n        \n          Découvrir le projet →\n        \n\n      \n\n\n      \n\n      \n\n        \n          PROGRAMMATION ASYNCHRONE\n        \n\n        Bar à cocktails\n\n        \n          Simulation d'un système de service\n          concurrent avec plusieurs employés,\n          gestion des commandes et synchronisation\n          des tâches en Python.\n        \n\n        \n          Python\n          asyncio\n          pytest\n          Concurrence\n        \n\n        \n          Découvrir le projet →\n        \n\n      \n\n\n      \n\n      \n\n        \n          SYSTÈMES DISTRIBUÉS\n        \n\n        Pythonpédia\n\n        \n          Développement d'une application web\n          distribuée avec Flask, API REST\n          et synchronisation de données\n          entre plusieurs serveurs.\n        \n\n        \n          Python\n          Flask\n          API REST\n          JSON\n        \n\n        \n          Découvrir le projet →"
   },
   {
     "objectID": "about.html",
@@ -453,6 +586,97 @@
     "title": "AdventureWorks Sales — Sales Performance Analysis",
     "section": "11. Resources",
     "text": "11. Resources\nView the dashboard on GitHub ↗\nEnvironment: Microsoft Power BI.\nTechnologies: Power Query, DAX, Data Modeling.\nDataset: AdventureWorks Sales Dataset."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#project-overview",
+    "href": "en/projects/fourier-shape-recognition.html#project-overview",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "1. Project Overview",
+    "text": "1. Project Overview\nThis project, carried out as part of the Data Science Master’s program at the University of Angers, explores the use of the Fourier transform to represent, analyze, and automatically recognize shapes in images.\nThe objective is to build a recognition method capable of identifying a shape regardless of its position, orientation, size, or the starting point used to traverse its contour.\nThe approach consists of constructing invariant frequency-domain descriptors, followed by nearest-neighbor classification. An extension using Generic Fourier Descriptors (GFD) also investigates a representation based on the entire silhouette rather than only its contour.\nThe final application is an automated rock-paper-scissors game that recognizes rock, paper, and scissors hand gestures and allows a user to play against the computer."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#context-and-problem-statement",
+    "href": "en/projects/fourier-shape-recognition.html#context-and-problem-statement",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "2. Context and Problem Statement",
+    "text": "2. Context and Problem Statement\nAutomatic shape recognition is an important computer vision problem. The same shape can appear under different geometric configurations without changing its class.\nDirect comparison of pixels or contour coordinates has several limitations: in particular, it is sensitive to translations, orientation changes, and size variations.\nThe central research question is:\nHow can we construct a compact and discriminative numerical representation of a shape that is independent of geometric transformations and enables automatic recognition?\nThe Fourier transform addresses this question by representing shapes in the frequency domain and using its mathematical properties to construct invariant features."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#project-objectives",
+    "href": "en/projects/fourier-shape-recognition.html#project-objectives",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "3. Project Objectives",
+    "text": "3. Project Objectives\n\nRepresent a geometric contour as a periodic complex-valued signal.\nImplement the discrete Fourier transform and its inverse, both mathematically and computationally.\nStudy shape reconstruction using a reduced number of harmonics.\nConstruct descriptors invariant to translation, rotation, scaling, and changes in contour starting point.\nImplement an image-processing pipeline including segmentation, contour extraction, and contour resampling.\nDevelop a classification method based on distances between descriptors.\nStudy the influence of parameters on representation compactness and recognition performance.\nCompare contour-based descriptors with Generic Fourier Descriptors.\nDevelop a functional automated rock-paper-scissors application.\nIdentify the method’s limitations and possible improvements."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#dataset",
+    "href": "en/projects/fourier-shape-recognition.html#dataset",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "4. Dataset",
+    "text": "4. Dataset\nThe dataset consists of six images representing three shape classes.\n\n\n\nClass\nReference images\nTest images\n\n\n\n\nRock\n1\n1\n\n\nPaper\n1\n1\n\n\nScissors\n1\n1\n\n\nTotal\n3\n3\n\n\n\nThe reference images serve as prototypes for classification, while the test images assess the recognition capability of the method.\nEach contour is resampled to 100 equally spaced points to ensure a consistent representation and make descriptors comparable.\nIn addition to the images, a synthetic geometric shape—a square—is used to validate the mathematical properties of the Fourier transform under controlled conditions."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#methodology",
+    "href": "en/projects/fourier-shape-recognition.html#methodology",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "5. Methodology",
+    "text": "5. Methodology\n\n5.1. Geometric Modeling and Complex Representation\nThe first step is to construct a synthetic square contour using 100 equally spaced points.\nEach contour point, initially represented by two spatial coordinates, is associated with a complex number:\n\\[\nz(n)=x(n)+jy(n)\n\\]\nThe two-dimensional contour is thus transformed into a one-dimensional periodic complex-valued signal:\n\\[\nZ=(z(0),z(1),\\ldots,z(N-1))\n\\]\nThis representation makes it possible to apply frequency-analysis tools directly to geometric shapes without losing the information contained in the original coordinates.\n\n\n5.2. Discrete Fourier Transform\nThe discrete Fourier transform decomposes the complex-valued signal into frequency components.\nThe coefficients are calculated using the convention:\n\\[\nC_p=\\frac{1}{N}\\sum_{n=0}^{N-1}\nz(n)e^{-j\\frac{2\\pi pn}{N}}\n\\]\nA manual implementation of this transform was developed with NumPy to understand the underlying mathematical mechanisms.\nSpectrum analysis distinguishes:\n\nThe zero-frequency component, which represents the mean position of the contour.\nLow frequencies, which describe its overall structure.\nHigh frequencies, which contribute to the representation of geometric details.\n\n\n\n5.3. Reconstruction and Dimensionality Reduction\nThe inverse Fourier transform reconstructs the contour from its frequency coefficients:\n\\[\nz(n)=\\sum_{p=0}^{N-1}\nC_pe^{j\\frac{2\\pi pn}{N}}\n\\]\nTo investigate how much information is needed to represent a shape, partial reconstruction retains only frequencies between \\(-K\\) and \\(K\\):\n\\[\nz_K(n)=\\sum_{p=-K}^{K}\nC_pe^{j\\frac{2\\pi pn}{N}}\n\\]\nSeveral values of \\(K\\) are studied to analyze the trade-off between reconstruction accuracy and the number of coefficients retained.\nThis experiment demonstrates how a complex shape can be approximated using a lower-dimensional frequency-domain representation.\n\n\n5.4. Constructing Invariant Descriptors\nThe mathematical properties of the Fourier transform are used to construct a representation invariant to four geometric transformations.\n\n\n\nTransformation\nMethod\n\n\n\n\nTranslation\nRemove the coefficient \\(C_0\\)\n\n\nRotation\nTake the magnitude of the coefficients\n\n\nScaling\nNormalize by the spectral norm\n\n\nChange of contour starting point\nRemove phase information\n\n\n\nThe invariant descriptor is defined as:\n\\[\nD_p=\n\\frac{|C_p|}\n{\\sqrt{\\sum_{q\\neq0}|C_q|^2}}\n\\]\nwith:\n\\[\np\\in\\{-K,\\ldots,-1,1,\\ldots,K\\}\n\\]\nThe dimension of the final descriptor is therefore:\n\\[\n\\dim(D)=2K\n\\]\nFor the project’s main configuration, \\(K=12\\), each shape is represented by a vector of 24 numerical features.\nThis step is the core of the feature-engineering process: transforming raw geometric data into compact, normalized, and invariant features.\n\n\n5.5. Image Preprocessing\nAn image-processing pipeline was developed using OpenCV to automatically convert images into complex-valued signals.\nIt includes:\n\nReading images in grayscale.\nAutomatic binarization using Otsu’s method when needed.\nApplying morphological operations to reduce noise.\nIdentifying the main connected component.\nExtracting the silhouette’s outer contour.\nNormalizing the contour traversal direction.\n\nThis stage isolates relevant geometric information before transforming it into the frequency domain.\n\n\n5.6. Contour Resampling\nContours extracted from images may contain different numbers of points.\nTo make representations comparable, regular arc-length resampling is performed through linear interpolation.\nThe cumulative distance along the contour is computed as:\n\\[\ns_i=\\sum_{j=0}^{i-1}\n\\sqrt{(x_{j+1}-x_j)^2+(y_{j+1}-y_j)^2}\n\\]\nCoordinates are then interpolated onto a regular grid of 100 points.\nThis produces complex-valued signals of equal dimension regardless of the initial contour length.\n\n\n5.7. Experimental Validation of Invariances\nInvariance properties are experimentally tested on a synthetic shape and then on contours extracted from images.\nThe transformations are applied separately and in combination.\nThe resulting descriptors are compared with those of the original shapes using Euclidean distance:\n\\[\nd(D,D')=\\sqrt{\\sum_{i=1}^{2K}(D_i-D'_i)^2}\n\\]\nAdditional experiments apply the transformations directly to images to study the effects of discretization, interpolation, and contour extraction.\nThis approach distinguishes exact mathematical invariance for complex-valued signals from approximate invariance for digital images.\n\n\n5.8. Automatic Shape Classification\nA nearest-neighbor classifier is implemented using Fourier descriptors.\nEach reference image is associated with an invariant feature vector.\nFor a new image, its descriptor is computed and compared with the descriptors of the three reference classes.\nThe predicted class is the one minimizing Euclidean distance:\n\\[\n\\hat{y}=\n\\underset{c\\in\\{\\text{Rock, Paper, Scissors}\\}}\n{\\arg\\min}\n\\ d(D_{\\text{test}},D_c)\n\\]\nThis is a 1-NN classification approach with one prototype per class.\nIt is interpretable and does not require optimizing the parameters of a complex model.\n\n\n5.9. Influence of the Number of Harmonics\nSeveral values of \\(K\\) are evaluated to determine how much frequency-domain information is needed for recognition.\nThe analysis considers:\n\nFeature-vector dimension.\nReconstruction accuracy.\nClassification accuracy.\nThe trade-off between compactness and performance.\nThe computational complexity of distance calculations.\n\nBecause comparing two descriptors requires work proportional to their dimension, the complexity is:\n\\[\n\\mathcal{O}(K)\n\\]\nThis experiment evaluates the benefits of dimensionality reduction for shape recognition.\n\n\n5.10. Extension to Generic Fourier Descriptors\nA second approach based on Generic Fourier Descriptors (GFD) is also studied.\nUnlike contour-based descriptors, this method uses the entire object silhouette.\nIt involves:\n\nCentering the silhouette.\nNormalizing radial coordinates.\nConverting Cartesian coordinates into polar coordinates.\nResampling on a radial and angular grid.\nApplying a two-dimensional Fourier transform.\nSelecting and normalizing frequency coefficients.\n\nParameters \\(P\\) and \\(Q\\), associated respectively with radial and angular frequencies, control the representation dimension.\nSeveral configurations are compared to assess their influence on shape recognition.\nThis extension compares two representation strategies: one based exclusively on the object’s boundary, and another that also uses its interior region.\n\n\n5.11. Developing the Automated Rock-Paper-Scissors Game\nThe recognition method is integrated into a rock-paper-scissors application.\nThe system receives an image of the player’s gesture, preprocesses it, computes its Fourier descriptors, and predicts its class.\nThe computer then randomly selects one of the three possible gestures.\nThe game outcome is automatically determined according to the rules.\nThis application demonstrates how a mathematical image-recognition method can be integrated into a complete prediction and decision-making system."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#experimental-results",
+    "href": "en/projects/fourier-shape-recognition.html#experimental-results",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "6. Experimental Results",
+    "text": "6. Experimental Results\n\nValidation of Invariances\nDistances between descriptors of original and transformed contours are on the order of \\(10^{-16}\\) to \\(10^{-14}\\), numerically confirming the studied invariance properties within floating-point precision.\nWhen transformations are applied directly to images, small differences may remain because of pixel discretization and preprocessing operations.\n\n\nClassification Performance\nAll three test images are correctly recognized, corresponding to 100% accuracy on the available test set.\nThe study of different \\(K\\) values gives the following results:\n\n\n\nNumber of harmonics \\(K\\)\nDescriptor dimension\nAccuracy\n\n\n\n\n1\n2\n100%\n\n\n3\n6\n100%\n\n\n8\n16\n100%\n\n\n12\n24\n100%\n\n\n20\n40\n100%\n\n\n\nFor the images considered, low-frequency components contain enough discriminative information to distinguish the three classes, even with just two features.\nThe different Generic Fourier Descriptor configurations studied also correctly recognize all three test images.\nThese results demonstrate the potential of compact frequency-domain representations for shape recognition in controlled settings."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#solution-architecture",
+    "href": "en/projects/fourier-shape-recognition.html#solution-architecture",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "7. Solution Architecture",
+    "text": "7. Solution Architecture\nThe main pipeline follows these steps:\nImage → Segmentation → Contour Extraction → Resampling → Complex Representation → Fourier Transform → Invariant Descriptors → Distance Calculation → Classification → Decision\nAll these operations are implemented as reusable Python functions, facilitating experimentation and application to new images."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#technologies-and-tools",
+    "href": "en/projects/fourier-shape-recognition.html#technologies-and-tools",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "8. Technologies and Tools",
+    "text": "8. Technologies and Tools\n\n\n\n\n\n\n\nTechnology\nPurpose\n\n\n\n\nPython\nDevelopment of the processing and classification pipeline\n\n\nNumPy\nMatrix operations, complex numbers, Fourier transforms, vector operations\n\n\nOpenCV\nSegmentation, morphological processing, and contour extraction\n\n\nPandas\nBuilding distance matrices and analyzing performance\n\n\nMatplotlib\nVisualizing contours, spectra, reconstructions, and experimental results\n\n\nJupyter Notebook\nExperimentation, mathematical documentation, and scientific programming\n\n\nGit\nProject version control\n\n\nGitHub\nHosting and sharing source code"
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#skills-applied",
+    "href": "en/projects/fourier-shape-recognition.html#skills-applied",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "9. Skills Applied",
+    "text": "9. Skills Applied\n\nApplied Mathematics\n\nDiscrete Fourier analysis.\nFrequency-domain analysis.\nComplex numbers and complex exponentials.\nGeometric transformations.\nVector norms and distances.\nNumerical interpolation.\nProof of invariance properties.\nAlgorithmic complexity analysis.\n\n\n\nComputer Vision and Image Processing\n\nImage preprocessing and segmentation.\nAutomatic thresholding.\nMorphological transformations.\nConnected-component analysis.\nContour extraction and representation.\nPolar-coordinate manipulation.\nAutomatic shape recognition.\n\n\n\nData Science and Machine Learning\n\nFeature engineering.\nFrequency-domain feature extraction.\nInvariant representation construction.\nData normalization.\nDimensionality reduction.\nSupervised nearest-neighbor classification.\nDistance-matrix analysis.\nPerformance evaluation.\nHyperparameter impact analysis.\nAssessment of generalization limitations.\n\n\n\nProgramming and Software Engineering\n\nScientific Python programming.\nModular programming.\nMultidimensional array manipulation.\nImplementation of mathematical algorithms.\nAutomation of a processing pipeline.\nNumerical validation.\nTechnical documentation.\nVersion control and reproducible experiments.\n\n\n\nScientific Analysis and Communication\n\nDefining a research problem.\nDesigning an experimental approach.\nComparing methods.\nVisualizing and interpreting results.\nCritically assessing performance.\nIdentifying methodological limitations."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#project-limitations",
+    "href": "en/projects/fourier-shape-recognition.html#project-limitations",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "10. Project Limitations",
+    "text": "10. Project Limitations\nDespite the results obtained, several limitations must be considered.\nRemoving phase information causes information loss: two different shapes may potentially have similar descriptors.\nThe invariances do not guarantee robustness to non-rigid deformations, perspective changes, or occlusions.\nRecognition quality also depends on image segmentation and the accuracy of the extracted contours.\nFinally, the main experimental limitation is dataset size. The 100% recognition rate was achieved on only three test images and does not establish generalization to new people or more challenging acquisition conditions."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#future-improvements",
+    "href": "en/projects/fourier-shape-recognition.html#future-improvements",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "11. Future Improvements",
+    "text": "11. Future Improvements\nPossible extensions include:\n\nBuilding a larger and more diverse dataset.\nCollecting images from different people.\nStudying robustness to lighting changes and complex backgrounds.\nApplying geometric data augmentation.\nTuning parameters on an independent validation set.\nComparing Fourier descriptors with alternative representations, including Hu moments and HOG descriptors.\nComparing nearest-neighbor classification with models such as SVMs.\nAdding a rejection strategy for unknown shapes.\nDeveloping an interactive rock-paper-scissors interface.\nExtending recognition to webcam video streams."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#conclusion",
+    "href": "en/projects/fourier-shape-recognition.html#conclusion",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "12. Conclusion",
+    "text": "12. Conclusion\nThis project highlights the value of mathematical signal-processing methods for solving computer vision problems.\nThe Fourier transform enables compact and invariant representations to be constructed and then used in a simple, interpretable classification method.\nThe automated rock-paper-scissors game is a concrete application that connects theoretical foundations, data processing, feature engineering, experimental evaluation, and decision-making.\nThe project illustrates a complete Data Science workflow applied to image recognition, from mathematical problem formulation to the development of a functional application."
+  },
+  {
+    "objectID": "en/projects/fourier-shape-recognition.html#additional-information",
+    "href": "en/projects/fourier-shape-recognition.html#additional-information",
+    "title": "Automatic Shape Recognition Using Fourier Descriptors",
+    "section": "13. Additional Information",
+    "text": "13. Additional Information\nProject type: Academic project — Master’s in Data Science\nFields: Computer Vision, Signal Processing, Machine Learning, Applied Mathematics\nPrimary language: Python\nFormat: Jupyter Notebook\nSource code: GitHub repository"
   },
   {
     "objectID": "en/projects/deepsea.html",
@@ -767,7 +991,140 @@
     "href": "en/projects.html",
     "title": "My Projects",
     "section": "",
-    "text": "PORTFOLIO · PROJECTS\n      \n\n      My projects\n\n      \n        Explore my projects in Data Science,\n        Machine Learning, Artificial Intelligence,\n        Business Intelligence, and Python development.\n      \n\n      \n        Each project highlights a specific problem,\n        a technical approach, and skills\n        applied to real-world use cases.\n      \n\n    \n\n  \n\n\n  \n\n    \n\n\n      \n\n      \n\n        \n          BUSINESS INTELLIGENCE\n        \n\n        AdventureWorks Sales\n\n        \n          Sales performance analysis\n          and development of an interactive\n          dashboard using Power BI.\n        \n\n        \n          Power BI\n          DAX\n          Power Query\n        \n\n        \n          Explore the project →\n        \n\n      \n\n\n      \n\n      \n\n        \n          DATA ENGINEERING\n        \n\n        Enron Discovery\n\n        \n          Development of a Django application\n          to import, structure, and explore\n          more than 500,000 emails.\n        \n\n        \n          Python\n          Django\n          PostgreSQL\n          Docker\n        \n\n        \n          Explore the project →\n        \n\n      \n\n\n      \n\n      \n\n        \n          STATISTICS & MACHINE LEARNING\n        \n\n        Real Estate Price Prediction\n\n        \n          Econometric analysis of real estate prices\n          and comparison of classical\n          and regularized regression methods.\n        \n\n        \n          R\n          OLS\n          PCR / PLS\n          Ridge / Lasso\n        \n\n        \n          Explore the project →\n        \n\n      \n\n\n      \n\n      \n\n        \n          PYTHON DEVELOPMENT\n        \n\n        Deep Sea Adventure\n\n        \n          Development of a strategy game\n          in Python with an object-oriented\n          game engine and an automated player.\n        \n\n        \n          Python\n          OOP\n          Algorithms\n          Unit Testing\n        \n\n        \n          Explore the project →\n        \n\n      \n\n\n      \n\n      \n\n        \n          ASYNCHRONOUS PROGRAMMING\n        \n\n        Cocktail Bar\n\n        \n          Simulation of a concurrent service\n          system with multiple employees,\n          order management, and task\n          synchronization in Python.\n        \n\n        \n          Python\n          asyncio\n          pytest\n          Concurrency\n        \n\n        \n          Explore the project →\n        \n\n      \n\n\n      \n\n      \n\n        \n          DISTRIBUTED SYSTEMS\n        \n\n        Pythonpedia\n\n        \n          Development of a distributed\n          web application using Flask,\n          REST APIs, and data synchronization\n          between multiple servers.\n        \n\n        \n          Python\n          Flask\n          REST API\n          JSON\n        \n\n        \n          Explore the project →"
+    "text": "PORTFOLIO · PROJECTS\n      \n\n      My projects\n\n      \n        Explore my projects in Data Science,\n        Machine Learning, Artificial Intelligence,\n        Business Intelligence, and Python development.\n      \n\n      \n        Each project highlights a specific problem,\n        a technical approach, and skills\n        applied to real-world use cases.\n      \n\n    \n\n  \n\n\n  \n\n    \n\n\n      \n\n      \n\n        \n          BUSINESS INTELLIGENCE\n        \n\n        AdventureWorks Sales\n\n        \n          Sales performance analysis\n          and development of an interactive\n          dashboard using Power BI.\n        \n\n        \n          Power BI\n          DAX\n          Power Query\n        \n\n        \n          Explore the project →\n        \n\n      \n\n\n      \n\n      \n\n        \n          DATA ENGINEERING\n        \n\n        Enron Discovery\n\n        \n          Development of a Django application\n          to import, structure, and explore\n          more than 500,000 emails.\n        \n\n        \n          Python\n          Django\n          PostgreSQL\n          Docker\n        \n\n        \n          Explore the project →\n        \n\n      \n\n\n      \n\n      \n\n        \n          STATISTICS & MACHINE LEARNING\n        \n\n        Real Estate Price Prediction\n\n        \n          Econometric analysis of real estate prices\n          and comparison of classical\n          and regularized regression methods.\n        \n\n        \n          R\n          OLS\n          PCR / PLS\n          Ridge / Lasso\n        \n\n        \n          Explore the project →\n        \n\n      \n\n\n\n\n\n      \n\n\n\n  \n    BIG DATA & MACHINE LEARNING\n  \n\n  NYC Taxi — Big Data\n\n  \n    Development of a Lakehouse pipeline using\n    Apache Spark and Databricks to analyze\n    more than 20 million NYC taxi trips\n    and predict their duration.\n\n    Geographic segmentation reduced\n    the mean absolute error by 13.52%.\n  \n\n  \n    PySpark\n    Databricks\n    Delta Lake\n    Machine Learning\n  \n\n  \n    Explore the project →\n  \n\n\n\n\n\n\n\n\n\n\n  \n    COMPUTER VISION & MACHINE LEARNING\n  \n\n  Fourier Shape Recognition\n\n  \n    Development of an automatic shape recognition\n    method using invariant Fourier descriptors.\n\n    Application to rock-paper-scissors gesture\n    classification using Python.\n  \n\n  \n    Python\n    OpenCV\n    Fourier\n    Machine Learning\n  \n\n  \n    Explore the project →\n  \n\n\n\n\n\n      \n\n      \n\n        \n          PYTHON DEVELOPMENT\n        \n\n        Deep Sea Adventure\n\n        \n          Development of a strategy game\n          in Python with an object-oriented\n          game engine and an automated player.\n        \n\n        \n          Python\n          OOP\n          Algorithms\n          Unit Testing\n        \n\n        \n          Explore the project →\n        \n\n      \n\n\n      \n\n      \n\n        \n          ASYNCHRONOUS PROGRAMMING\n        \n\n        Cocktail Bar\n\n        \n          Simulation of a concurrent service\n          system with multiple employees,\n          order management, and task\n          synchronization in Python.\n        \n\n        \n          Python\n          asyncio\n          pytest\n          Concurrency\n        \n\n        \n          Explore the project →\n        \n\n      \n\n\n      \n\n      \n\n        \n          DISTRIBUTED SYSTEMS\n        \n\n        Pythonpedia\n\n        \n          Development of a distributed\n          web application using Flask,\n          REST APIs, and data synchronization\n          between multiple servers.\n        \n\n        \n          Python\n          Flask\n          REST API\n          JSON\n        \n\n        \n          Explore the project →"
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#business-context",
+    "href": "en/projects/nyc-taxi.html#business-context",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "1. Business Context",
+    "text": "1. Business Context\nPredicting trip duration is an important challenge for urban mobility services.\nReliable estimates can help improve passenger information, travel planning, and resource allocation.\nHowever, urban trips form a heterogeneous population. Journeys within a single geographic zone have different characteristics from those connecting several boroughs.\nA single global predictive approach may therefore obscure the specific characteristics of different trip categories.\nThis project investigates the benefits of geographic segmentation and distributed computing in addressing this challenge."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#research-questions",
+    "href": "en/projects/nyc-taxi.html#research-questions",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "2. Research Questions",
+    "text": "2. Research Questions\nTo what extent can temporal and geographic information available before departure be used to predict NYC taxi trip durations?\nCan trip segmentation, model regularization, and increased training-data volume improve predictive performance?"
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#project-objectives",
+    "href": "en/projects/nyc-taxi.html#project-objectives",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "3. Project Objectives",
+    "text": "3. Project Objectives\n\nData Engineering\n\nBuild a Lakehouse architecture using Delta Lake.\nIngest and process over 20 million observations.\nEnsure data quality, integrity, and traceability.\nOrganize data by trip category.\nInvestigate Apache Spark optimization mechanisms.\n\n\n\nData Analytics\n\nCharacterize the different types of trips.\nCompare their duration and distance distributions.\nStudy hourly and weekly variations.\nIdentify the main geographic routes.\nAnalyze the relationships between duration, distance, and speed.\n\n\n\nData Science\n\nMeasure the predictive value of input features.\nBuild global and specialized models.\nInvestigate LASSO regularization.\nEvaluate the effect of training-data volume.\nCompare scikit-learn and Spark MLlib.\nIdentify the best trade-off between accuracy and computational cost."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#dataset",
+    "href": "en/projects/nyc-taxi.html#dataset",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "4. Dataset",
+    "text": "4. Dataset\nThe data comes from the New York City Taxi and Limousine Commission (NYC TLC).\nOfficial source: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page\n\n\n\nIndicator\nValue\n\n\n\n\nStudy period\nJanuary–June 2024\n\n\nParquet files\n6\n\n\nRaw trips\n20,332,093\n\n\nOriginal business variables\n19\n\n\nGeographic reference entries\n265\n\n\nTrips after cleaning\n19,946,972\n\n\nRemoved observations\n385,121\n\n\nRetention rate\n98.11%\n\n\nVariables after enrichment\n36\n\n\nSilver tables\n6\n\n\n\nThe dataset includes pickup and drop-off times, geographic zones, travel distances, and fare information."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#project-architecture",
+    "href": "en/projects/nyc-taxi.html#project-architecture",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "5. Project Architecture",
+    "text": "5. Project Architecture\nThe pipeline follows a three-layer Medallion architecture.\n\nBronze — Ingestion\n\nDistributed loading of Parquet and CSV files.\nPreservation of raw data.\nSchema definition and validation.\nAddition of data lineage fields.\nTransactional storage in Delta Lake format.\n\nTwo main tables are created: bronze_trips and bronze_zones.\n\n\nSilver — Data Quality and Segmentation\n\nMissing-value audits.\nDuplicate detection.\nChecks for temporal and numerical anomalies.\nValidation of geographic identifiers.\nCalculation of trip duration and average speed.\nTemporal and geographic enrichment.\nCleaning thresholds adapted to each population.\nCreation of six specialized Silver tables.\n\n\n\n\nTable\nNumber of trips\n\n\n\n\nsilver_intra_zone\n820,739\n\n\nsilver_intra_borough\n16,448,881\n\n\nsilver_inter_borough\n2,439,846\n\n\nsilver_external\n50,155\n\n\nsilver_external_unspecified\n76,725\n\n\nsilver_unknown\n110,626\n\n\n\nA global view combines all six populations without materializing another copy of the data.\n\n\nGold — Analytical Outputs\nAggregated tables were built for descriptive statistics, distributions, temporal variations, geographic routes, and experimental results.\n\n\nMachine Learning\nPredictive pipelines were built using Spark MLlib to evaluate models and compare learning strategies."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#data-quality-approach",
+    "href": "en/projects/nyc-taxi.html#data-quality-approach",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "6. Data Quality Approach",
+    "text": "6. Data Quality Approach\nThe initial audit identified, among other issues:\n\n364,322 zero-distance trips;\n300 trips with negative duration;\n5,877 zero-duration trips;\n229,405 trips with positive durations shorter than one minute;\n20,211 trips lasting more than 120 minutes;\n1,975,985 observations simultaneously missing five secondary variables;\none duplicate row across all business variables.\n\nSome distances and speeds were clearly incompatible with taxi journeys.\nInstead of applying identical thresholds to every observation, anomalies were analyzed separately for each geographic trip category.\nThis approach helps limit disproportionate cleaning effects on particular populations."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#main-exploratory-analysis-results",
+    "href": "en/projects/nyc-taxi.html#main-exploratory-analysis-results",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "7. Main Exploratory Analysis Results",
+    "text": "7. Main Exploratory Analysis Results\n\n\n\nIndicator\nWithin zone\nWithin borough\nBetween boroughs\n\n\n\n\nNumber of trips\n820,739\n16,448,881\n2,439,846\n\n\nMean duration (min)\n5.57\n13.41\n37.92\n\n\nMedian duration (min)\n4.33\n11.67\n34.20\n\n\nStandard deviation (min)\n5.74\n8.10\n18.71\n\n\nMean distance (miles)\n0.71\n2.13\n11.77\n\n\nDistance–duration correlation\n0.7089\n0.6788\n0.5863\n\n\n\nTrips between boroughs last, on average, 6.8 times as long as trips within a single zone.\nTheir mean duration also varies from approximately 22 minutes at night to 50 minutes in mid-afternoon.\nThese findings reveal strong geographic and temporal heterogeneity, motivating the use of specialized models."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#distributed-processing-optimization",
+    "href": "en/projects/nyc-taxi.html#distributed-processing-optimization",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "8. Distributed Processing Optimization",
+    "text": "8. Distributed Processing Optimization\nThe experiments investigated the following mechanisms:\n\nLazy Evaluation.\nBroadcast Hash Join.\nColumn Pruning.\nPredicate Pushdown.\nAdaptive Query Execution.\nShuffle.\nPartial and final aggregations.\nPhysical execution plan analysis.\nPhoton execution engine.\n\n\n\n\nExperiment\nReference time\nAlternative time\nObserved reduction\n\n\n\n\nDirect access to a specialized table\n0.6399 s\n0.4466 s\n30.21%\n\n\nExplicit broadcast\n0.8035 s\n0.7569 s\n5.80%\n\n\nReading one column rather than six\n0.4736 s\n0.4193 s\n11.45%\n\n\n\nPhysical execution plans show that Spark automatically prunes irrelevant branches of the global view and, in the tested configurations, selects an appropriate broadcast strategy.\nThese gains are specific to the experiments conducted and should not be interpreted as general performance guarantees."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#machine-learning-methodology",
+    "href": "en/projects/nyc-taxi.html#machine-learning-methodology",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "9. Machine Learning Methodology",
+    "text": "9. Machine Learning Methodology\n\nTarget Variable\nActual trip duration, expressed in minutes.\n\n\nInput Features\n\nPickup hour.\nDay of the week.\nPickup zone identifier.\nDrop-off zone identifier.\n\nThe models assume that the destination is known before departure.\nActual traveled distance, average speed, arrival time, and fare amounts are excluded from model inputs to prevent data leakage.\n\n\nPreprocessing Pipeline\n\nStringIndexer.\nOneHotEncoder.\nVectorAssembler.\nLinearRegression.\n\n\n\nTemporal Validation\n\n\n\nSplit\nPeriod\n\n\n\n\nTraining\nJanuary–April 2024\n\n\nValidation\nMay 2024\n\n\nTest\nJune 2024\n\n\n\nMaximum number of training observations: 12,644,967.\nNumber of observations in the final test sample: 99,612.\n\n\nModels Evaluated\n\nConstant-prediction baseline.\nRegression using temporal features only.\nRegression using geographic features only.\nGlobal linear regression.\nThree specialized linear regressions.\nGlobal LASSO.\nSpecialized LASSO.\nLinear regression with scikit-learn.\nLinear regression with Spark MLlib on 1% and 100% of the data.\n\n\n\nEvaluation Metrics\n\nMean Absolute Error (MAE).\nRoot Mean Squared Error (RMSE).\nCoefficient of determination (R²).\nTraining time.\nCoefficient sparsity."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#ablation-study",
+    "href": "en/projects/nyc-taxi.html#ablation-study",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "10. Ablation Study",
+    "text": "10. Ablation Study\n\n\n\nConfiguration\nMAE (min)\nR²\n\n\n\n\nBaseline\n9.5027\n-0.0157\n\n\nTemporal features\n9.4301\n0.0105\n\n\nGeographic features\n7.5779\n0.3671\n\n\nTemporal and geographic features\n7.3843\n0.4011\n\n\n\nGeographic features provide the main source of predictive information for the global model.\nCombining temporal and geographic features nevertheless improves performance."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#final-predictive-results",
+    "href": "en/projects/nyc-taxi.html#final-predictive-results",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "11. Final Predictive Results",
+    "text": "11. Final Predictive Results\n\n\n\n\n\n\n\n\n\n\nModel\nMAE (min)\nRMSE (min)\nR²\nTime (s)\n\n\n\n\nBaseline\n9.2876\n13.9076\n-0.0084\n—\n\n\nSpark global — 1%\n7.2011\n10.7689\n0.3954\n4.10\n\n\nSpark global — 100%\n7.1566\n10.6074\n0.4134\n20.93\n\n\nGlobal LASSO\n7.1573\n10.6078\n0.4134\n85.29\n\n\nSpecialized regressions\n6.1893\n8.8272\n0.5938\n28.88\n\n\nSpecialized LASSO\n6.1893\n8.8271\n0.5938\n94.52\n\n\n\nThe selected solution uses three specialized linear regressions without regularization.\nSpecialized LASSO achieves virtually identical predictive results but requires approximately 3.27 times more training time."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#benefits-of-geographic-segmentation",
+    "href": "en/projects/nyc-taxi.html#benefits-of-geographic-segmentation",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "12. Benefits of Geographic Segmentation",
+    "text": "12. Benefits of Geographic Segmentation\n\n\n\nTrip type\nGlobal MAE\nSpecialized MAE\nReduction\n\n\n\n\nWithin zone\n10.20\n3.19\n68.72%\n\n\nWithin borough\n6.01\n5.78\n3.79%\n\n\nBetween boroughs\n13.50\n9.75\n27.80%\n\n\n\nSpecialized models improve MAE for each of the three analyzed populations.\nSegmentation is the main source of predictive improvement observed in this project, yielding a 13.52% reduction in overall MAE relative to the global model."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#scikit-learn-versus-spark-mllib",
+    "href": "en/projects/nyc-taxi.html#scikit-learn-versus-spark-mllib",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "13. scikit-learn versus Spark MLlib",
+    "text": "13. scikit-learn versus Spark MLlib\n\n\n\nConfiguration\nObservations\nMAE\nTraining time\n\n\n\n\nscikit-learn — 1%\n126,256\n7.2005\n1.33 s\n\n\nSpark MLlib — 1%\n126,256\n7.2011\n4.10 s\n\n\nSpark MLlib — 100%\n12,644,967\n7.1566\n20.93 s\n\n\n\nOn the same sample, the two libraries achieve almost identical predictive performance.\nScikit-learn trains faster on the smaller sample, while Spark MLlib enables distributed training on more than 12.6 million observations.\nIncreasing training-data volume slightly improves performance, but its contribution remains smaller than that of segmentation."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#key-results",
+    "href": "en/projects/nyc-taxi.html#key-results",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "14. Key Results",
+    "text": "14. Key Results\n\n20.3 million taxi trips processed.\n98.11% of observations retained.\n6 specialized Silver tables.\n12.6 million training observations.\n13.52% reduction in MAE through segmentation.\n68.72% reduction in MAE for within-zone trips.\n27.80% reduction in MAE for between-borough trips.\n33.36% reduction in MAE relative to the baseline.\n6.19 minutes mean absolute error for the selected solution.\n0.594 overall R².\n28.88 seconds observed total training time."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#conclusion",
+    "href": "en/projects/nyc-taxi.html#conclusion",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "15. Conclusion",
+    "text": "15. Conclusion\nThe experiments show that accounting for trip heterogeneity provides greater predictive gains in this study than increasing training-data volume alone or applying coefficient regularization.\nGeographic segmentation makes it possible to build models tailored to different trip populations.\nApache Spark and Delta Lake also support an end-to-end processing, analysis, and modeling pipeline operating on millions of observations."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#limitations",
+    "href": "en/projects/nyc-taxi.html#limitations",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "16. Limitations",
+    "text": "16. Limitations\n\nData restricted to six months.\nDestination assumed known before departure.\nModeling restricted to the three main trip categories within NYC.\nLimited explanatory power of the within-zone model despite its lower MAE.\nInfluence of cleaning rules on the studied population.\nTest set not fully independent of data-preparation decisions.\nTraining times measured from a single run.\nNo full-data scikit-learn comparison.\nNo production deployment."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#future-improvements",
+    "href": "en/projects/nyc-taxi.html#future-improvements",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "17. Future Improvements",
+    "text": "17. Future Improvements\n\nFeature engineering from historical route statistics.\nPre-departure distance estimates.\nIntegration of weather and traffic information.\nRandom Forest and Gradient Boosted Trees experiments.\nHyperparameter tuning by trip category.\nValidation on additional time periods.\nAutomated pipeline orchestration.\nExperiment tracking with MLflow.\nPrediction API deployment.\nData and model monitoring.\n\nThese are proposed future improvements, not features already implemented."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#skills-applied",
+    "href": "en/projects/nyc-taxi.html#skills-applied",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "18. Skills Applied",
+    "text": "18. Skills Applied\n\nData Engineering\nLakehouse architecture, Delta Lake, distributed ingestion, dimensional modeling, quality control, transformations, segmentation, and Spark optimization.\n\n\nData Science\nDescriptive statistics, supervised regression, L1 regularization, hyperparameter selection, categorical encoding, ablation studies, temporal validation, and predictive evaluation.\n\n\nData Analytics\nExploratory analysis, population segmentation, KPI development, geographic flow analysis, and data visualization.\n\n\nSoftware Engineering\nModular notebook organization, reusable functions, automated checks, technical documentation, reproducibility, and Git version control."
+  },
+  {
+    "objectID": "en/projects/nyc-taxi.html#deliverables",
+    "href": "en/projects/nyc-taxi.html#deliverables",
+    "title": "NYC Taxi — Large-Scale Trip Duration Prediction",
+    "section": "19. Deliverables",
+    "text": "19. Deliverables\nThe GitHub repository contains five notebooks covering the main project stages:\n\nBronze Ingestion.\nSilver Preparation.\nExploratory Analysis.\nSpark Performance.\nMachine Learning.\n\nTechnical documentation and a university report written in LaTeX are also included.\nAccess the GitHub repository ↗"
   },
   {
     "objectID": "en/projects/real-estate.html#project-overview",
@@ -1244,6 +1601,97 @@
     "title": "Analyse et modélisation des prix immobiliers aux États-Unis",
     "section": "10. Ressources",
     "text": "10. Ressources\nProjet : Analyse et modélisation des prix immobiliers aux États-Unis.\nCadre : Projet universitaire — Université d’Angers.\nTechnologies : R, statistiques, économétrie et Machine Learning.\nLe dépôt GitHub contient les données, le code R, le rapport scientifique et les résultats des expérimentations.\nConsulter le projet sur GitHub ↗"
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#présentation-du-projet",
+    "href": "projets/fourier-shape-recognition.html#présentation-du-projet",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "1. Présentation du projet",
+    "text": "1. Présentation du projet\nCe projet, réalisé dans le cadre du Master Data Science à l’Université d’Angers, porte sur l’utilisation de la transformée de Fourier pour la représentation, l’analyse et la reconnaissance automatique de formes dans des images.\nL’objectif est de construire une méthode de reconnaissance capable d’identifier une forme indépendamment de sa position, de son orientation, de sa taille et du point de départ du parcours de son contour.\nL’approche repose sur la construction de descripteurs fréquentiels invariants, suivie d’une classification par la méthode du plus proche voisin. Une extension aux descripteurs de Fourier généralisés permet également d’étudier une représentation fondée sur l’ensemble de la silhouette plutôt que sur son seul contour.\nL’application finale consiste à développer un Shifumi automatique capable de reconnaître les gestes pierre, feuille et ciseaux et de faire jouer un utilisateur contre l’ordinateur."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#contexte-et-problématique",
+    "href": "projets/fourier-shape-recognition.html#contexte-et-problématique",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "2. Contexte et problématique",
+    "text": "2. Contexte et problématique\nLa reconnaissance automatique de formes constitue une problématique importante en vision par ordinateur. Une même forme peut apparaître sous différentes configurations géométriques sans que sa classe d’appartenance soit modifiée.\nUne comparaison directe des pixels ou des coordonnées des contours présente plusieurs limites : elle est notamment sensible aux déplacements, aux changements d’orientation et aux variations de taille des objets.\nLa problématique centrale du projet est donc la suivante :\nComment construire une représentation numérique compacte et discriminante d’une forme, indépendante des transformations géométriques, afin de permettre sa reconnaissance automatique ?\nLa transformée de Fourier apporte une réponse à cette problématique en permettant de représenter les formes dans le domaine fréquentiel et d’exploiter ses propriétés mathématiques pour construire des caractéristiques invariantes."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#objectifs-du-projet",
+    "href": "projets/fourier-shape-recognition.html#objectifs-du-projet",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "3. Objectifs du projet",
+    "text": "3. Objectifs du projet\n\nReprésenter un contour géométrique sous forme de signal complexe périodique.\nImplémenter mathématiquement et informatiquement la transformée de Fourier discrète et son inverse.\nÉtudier la reconstruction des formes à partir d’un nombre réduit d’harmoniques.\nConstruire des descripteurs invariants par translation, rotation, homothétie et changement d’origine.\nMettre en place une chaîne de traitement d’images comprenant la segmentation, l’extraction et le rééchantillonnage des contours.\nDévelopper une méthode de classification fondée sur les distances entre descripteurs.\nÉtudier l’influence des paramètres sur la compacité des représentations et les performances de reconnaissance.\nComparer les descripteurs de contour et les descripteurs de Fourier généralisés.\nDévelopper une application fonctionnelle de Shifumi automatique.\nIdentifier les limites de la méthode et ses perspectives d’amélioration."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#données-utilisées",
+    "href": "projets/fourier-shape-recognition.html#données-utilisées",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "4. Données utilisées",
+    "text": "4. Données utilisées\nLe jeu de données est constitué de six images représentant trois classes de formes.\n\n\n\nClasse\nImages de référence\nImages de test\n\n\n\n\nPierre\n1\n1\n\n\nFeuille\n1\n1\n\n\nCiseaux\n1\n1\n\n\nTotal\n3\n3\n\n\n\nLes images de référence servent de prototypes pour la classification, tandis que les images de test permettent d’évaluer la capacité de reconnaissance de la méthode.\nChaque contour est rééchantillonné sur 100 points régulièrement espacés afin de garantir une représentation homogène et de rendre les descripteurs comparables.\nEn complément des images, une forme géométrique synthétique, le carré, est utilisée pour valider les propriétés mathématiques de la transformée de Fourier dans un environnement contrôlé."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#méthodologie",
+    "href": "projets/fourier-shape-recognition.html#méthodologie",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "5. Méthodologie",
+    "text": "5. Méthodologie\n\n5.1. Modélisation géométrique et représentation complexe\nLa première étape consiste à construire un contour synthétique représentant un carré à partir de 100 points régulièrement espacés.\nChaque point du contour, initialement représenté par deux coordonnées spatiales, est associé à un nombre complexe :\n\\[\nz(n)=x(n)+jy(n)\n\\]\nLe contour bidimensionnel est ainsi transformé en un signal complexe unidimensionnel périodique :\n\\[\nZ=(z(0),z(1),\\ldots,z(N-1))\n\\]\nCette représentation permet d’appliquer directement les outils d’analyse fréquentielle aux formes géométriques, sans perdre l’information relative aux coordonnées initiales.\n\n\n5.2. Transformée de Fourier discrète\nLa transformée de Fourier discrète permet de décomposer le signal complexe en différentes composantes fréquentielles.\nLes coefficients sont calculés selon la convention :\n\\[\nC_p=\\frac{1}{N}\\sum_{n=0}^{N-1}\nz(n)e^{-j\\frac{2\\pi pn}{N}}\n\\]\nUne implémentation manuelle de cette transformation est réalisée avec NumPy afin de maîtriser les mécanismes mathématiques sous-jacents.\nL’analyse du spectre permet de distinguer :\n\nLa fréquence nulle, qui représente la position moyenne du contour.\nLes basses fréquences, qui décrivent sa structure globale.\nLes hautes fréquences, qui contribuent à la représentation des détails géométriques.\n\n\n\n5.3. Reconstruction et réduction de dimension\nLa transformée de Fourier inverse permet de reconstruire le contour à partir de ses coefficients fréquentiels.\n\\[\nz(n)=\\sum_{p=0}^{N-1}\nC_pe^{j\\frac{2\\pi pn}{N}}\n\\]\nAfin d’étudier la quantité d’information nécessaire à la représentation d’une forme, une reconstruction partielle est réalisée en conservant uniquement les fréquences comprises entre (-K) et (K).\n\\[\nz_K(n)=\\sum_{p=-K}^{K}\nC_pe^{j\\frac{2\\pi pn}{N}}\n\\]\nPlusieurs valeurs de (K) sont étudiées pour analyser le compromis entre la précision de la reconstruction et le nombre de coefficients utilisés.\nCette expérience montre comment une forme complexe peut être approximée à partir d’une représentation fréquentielle de dimension réduite.\n\n\n5.4. Construction des descripteurs invariants\nLes propriétés mathématiques de la transformée de Fourier sont exploitées pour construire une représentation indépendante de quatre transformations géométriques.\n\n\n\nTransformation\nMéthode utilisée\n\n\n\n\nTranslation\nSuppression du coefficient (C_0)\n\n\nRotation\nCalcul du module des coefficients\n\n\nHomothétie\nNormalisation par la norme spectrale\n\n\nChangement d’origine\nSuppression de l’information de phase\n\n\n\nLe descripteur invariant est défini par :\n\\[\nD_p=\n\\frac{|C_p|}\n{\\sqrt{\\sum_{q\\neq0}|C_q|^2}}\n\\]\navec :\n\\[\np\\in\\{-K,\\ldots,-1,1,\\ldots,K\\}\n\\]\nLa dimension du descripteur final est donc :\n\\[\n\\dim(D)=2K\n\\]\nPour la configuration principale du projet, (K=12), chaque forme est représentée par un vecteur de 24 caractéristiques numériques.\nCette étape constitue le cœur du processus de Feature Engineering : transformer des données géométriques brutes en caractéristiques compactes, normalisées et invariantes.\n\n\n5.5. Prétraitement des images\nUne chaîne de traitement d’images est développée avec OpenCV afin d’automatiser la transformation des images en signaux complexes.\nElle comprend :\n\nLa lecture des images en niveaux de gris.\nLa binarisation automatique par la méthode d’Otsu lorsque nécessaire.\nL’utilisation d’opérations morphologiques pour réduire le bruit.\nL’identification de la composante connexe principale.\nL’extraction du contour extérieur de la silhouette.\nLa normalisation du sens de parcours des contours.\n\nCette phase permet d’isoler les informations géométriques pertinentes avant leur transformation dans le domaine fréquentiel.\n\n\n5.6. Rééchantillonnage des contours\nLes contours extraits des images peuvent comporter des nombres de points différents.\nPour garantir la comparabilité des représentations, un rééchantillonnage à pas d’arc régulier est effectué par interpolation linéaire.\nLa distance cumulée le long du contour est calculée selon :\n\\[\ns_i=\\sum_{j=0}^{i-1}\n\\sqrt{(x_{j+1}-x_j)^2+(y_{j+1}-y_j)^2}\n\\]\nLes coordonnées sont ensuite interpolées sur une grille régulière de 100 points.\nCette étape permet d’obtenir des signaux complexes de même dimension, indépendamment de la longueur initiale des contours.\n\n\n5.7. Validation expérimentale des invariances\nLes propriétés d’invariance sont vérifiées expérimentalement sur une forme synthétique, puis sur des contours extraits d’images.\nLes transformations étudiées sont appliquées séparément et simultanément.\nLes descripteurs obtenus sont comparés à ceux des formes originales à l’aide de la distance euclidienne :\n\\[\nd(D,D')=\\sqrt{\\sum_{i=1}^{2K}(D_i-D'_i)^2}\n\\]\nDes expériences complémentaires sont réalisées en appliquant les transformations directement aux images afin d’étudier l’influence de la discrétisation, de l’interpolation et de l’extraction des contours.\nCette démarche permet de distinguer l’invariance mathématique exacte sur les signaux complexes de l’invariance approximative dans le contexte des images numériques.\n\n\n5.8. Classification automatique des formes\nUne méthode de classification par plus proche voisin est implémentée à partir des descripteurs de Fourier.\nChaque image de référence est associée à un vecteur de caractéristiques invariantes.\nPour une nouvelle image, son descripteur est calculé puis comparé aux descripteurs des trois classes de référence.\nLa classe prédite correspond à celle minimisant la distance euclidienne :\n\\[\n\\hat{y}=\n\\underset{c\\in\\{\\text{Pierre, Feuille, Ciseaux}\\}}\n{\\arg\\min}\n\\ d(D_{\\text{test}},D_c)\n\\]\nCette approche correspond à une classification de type 1-NN, avec un prototype par classe.\nElle présente l’avantage d’être interprétable et de ne nécessiter aucune optimisation des paramètres d’un modèle complexe.\n\n\n5.9. Étude de l’influence du nombre d’harmoniques\nPlusieurs configurations du paramètre (K) sont évaluées afin de déterminer la quantité d’information fréquentielle nécessaire à la reconnaissance.\nL’analyse porte sur :\n\nLa dimension des vecteurs de caractéristiques.\nLa précision de la reconstruction.\nLe taux de bonne classification.\nLe compromis entre compacité et performance.\nLa complexité du calcul des distances.\n\nLe coût de comparaison de deux descripteurs étant proportionnel à leur dimension, la complexité de cette opération est de l’ordre de :\n\\[\n\\mathcal{O}(K)\n\\]\nCette étude permet d’évaluer l’intérêt d’une réduction de dimension dans le processus de reconnaissance.\n\n\n5.10. Extension aux descripteurs de Fourier généralisés\nUne seconde approche, fondée sur les Generic Fourier Descriptors (GFD), est également étudiée.\nContrairement aux descripteurs de contour, cette méthode exploite l’ensemble de la silhouette de l’objet.\nElle repose sur :\n\nLe centrage de la silhouette.\nLa normalisation des coordonnées radiales.\nLe passage des coordonnées cartésiennes aux coordonnées polaires.\nLe rééchantillonnage sur une grille radiale et angulaire.\nL’application d’une transformée de Fourier bidimensionnelle.\nLa sélection et la normalisation des coefficients fréquentiels.\n\nLes paramètres (P) et (Q), associés respectivement aux fréquences radiales et angulaires, permettent de contrôler la dimension de la représentation.\nPlusieurs configurations sont comparées afin d’étudier leur influence sur la reconnaissance des formes.\nCette extension permet de confronter deux stratégies de représentation : une approche fondée uniquement sur la frontière de l’objet et une approche exploitant sa région intérieure.\n\n\n5.11. Développement du Shifumi automatique\nLa méthode de reconnaissance est finalement intégrée dans une application de Shifumi.\nLe système reçoit une image représentant le geste du joueur, effectue son prétraitement, calcule ses descripteurs de Fourier et prédit sa classe.\nL’ordinateur sélectionne ensuite aléatoirement l’un des trois gestes possibles.\nLe résultat de la partie est déterminé automatiquement selon les règles du jeu.\nCette application illustre l’intégration d’une méthode mathématique de reconnaissance d’images dans un système complet de prédiction et de décision."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#résultats-expérimentaux",
+    "href": "projets/fourier-shape-recognition.html#résultats-expérimentaux",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "6. Résultats expérimentaux",
+    "text": "6. Résultats expérimentaux\n\nValidation des invariances\nLes distances entre les descripteurs des contours originaux et transformés sont de l’ordre de (10^{-16}) à (10^{-14}), confirmant numériquement les propriétés d’invariance étudiées, à la précision des calculs près.\nLorsque les transformations sont appliquées directement aux images, de faibles différences peuvent subsister en raison de la discrétisation des pixels et des opérations de prétraitement.\n\n\nPerformances de classification\nLes trois images de test sont correctement reconnues, soit un taux de bonne classification de 100 % sur le jeu de test disponible.\nL’étude des différentes valeurs de (K) conduit aux résultats suivants :\n\n\n\nNombre d’harmoniques (K)\nDimension du descripteur\nAccuracy\n\n\n\n\n1\n2\n100 %\n\n\n3\n6\n100 %\n\n\n8\n16\n100 %\n\n\n12\n24\n100 %\n\n\n20\n40\n100 %\n\n\n\nSur les images étudiées, les basses fréquences contiennent suffisamment d’informations discriminantes pour distinguer les trois classes, même avec seulement deux caractéristiques.\nLes différentes configurations de descripteurs généralisés étudiées permettent également de reconnaître correctement les trois images de test.\nCes résultats illustrent le potentiel des représentations fréquentielles compactes pour des tâches de reconnaissance de formes en environnement contrôlé."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#architecture-de-la-solution",
+    "href": "projets/fourier-shape-recognition.html#architecture-de-la-solution",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "7. Architecture de la solution",
+    "text": "7. Architecture de la solution\nLa chaîne de traitement principale s’articule autour des étapes suivantes :\nImage → Segmentation → Extraction du contour → Rééchantillonnage → Représentation complexe → Transformée de Fourier → Descripteurs invariants → Calcul des distances → Classification → Décision\nL’ensemble de ces opérations est implémenté dans des fonctions Python réutilisables, facilitant l’expérimentation et l’application de la méthode à de nouvelles images."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#technologies-et-outils-utilisés",
+    "href": "projets/fourier-shape-recognition.html#technologies-et-outils-utilisés",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "8. Technologies et outils utilisés",
+    "text": "8. Technologies et outils utilisés\n\n\n\n\n\n\n\nTechnologie\nUtilisation\n\n\n\n\nPython\nDéveloppement de la chaîne de traitement et de classification\n\n\nNumPy\nCalcul matriciel, nombres complexes, transformées de Fourier, opérations vectorielles\n\n\nOpenCV\nSegmentation, traitement morphologique et extraction des contours\n\n\nPandas\nConstruction des matrices de distances et analyse des performances\n\n\nMatplotlib\nVisualisation des contours, spectres, reconstructions et résultats expérimentaux\n\n\nJupyter Notebook\nExpérimentation, documentation mathématique et programmation scientifique\n\n\nGit\nGestion des versions du projet\n\n\nGitHub\nHébergement et partage du code source"
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#compétences-mobilisées",
+    "href": "projets/fourier-shape-recognition.html#compétences-mobilisées",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "9. Compétences mobilisées",
+    "text": "9. Compétences mobilisées\n\nMathématiques appliquées\n\nAnalyse de Fourier discrète.\nAnalyse fréquentielle.\nNombres complexes et exponentielles complexes.\nTransformations géométriques.\nNormes et distances vectorielles.\nInterpolation numérique.\nDémonstration de propriétés d’invariance.\nAnalyse de complexité algorithmique.\n\n\n\nComputer Vision et traitement d’images\n\nPrétraitement et segmentation d’images.\nBinarisation par seuillage automatique.\nTransformations morphologiques.\nAnalyse des composantes connexes.\nExtraction et représentation des contours.\nManipulation des coordonnées polaires.\nReconnaissance automatique de formes.\n\n\n\nData Science et Machine Learning\n\nFeature Engineering.\nExtraction de caractéristiques fréquentielles.\nConstruction de représentations invariantes.\nNormalisation des données.\nRéduction de dimension.\nClassification supervisée par plus proche voisin.\nAnalyse des matrices de distances.\nÉvaluation des performances.\nÉtude de l’influence des hyperparamètres.\nAnalyse des limites de généralisation.\n\n\n\nProgrammation et ingénierie logicielle\n\nProgrammation scientifique en Python.\nProgrammation modulaire.\nManipulation de tableaux multidimensionnels.\nImplémentation d’algorithmes mathématiques.\nAutomatisation d’une chaîne de traitement.\nValidation numérique.\nDocumentation technique.\nGestion de versions et reproductibilité des expérimentations.\n\n\n\nAnalyse et communication scientifique\n\nFormalisation d’une problématique.\nConstruction d’une démarche expérimentale.\nComparaison de méthodes.\nVisualisation et interprétation des résultats.\nAnalyse critique des performances.\nIdentification des limites méthodologiques."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#limites-du-projet",
+    "href": "projets/fourier-shape-recognition.html#limites-du-projet",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "10. Limites du projet",
+    "text": "10. Limites du projet\nMalgré les résultats obtenus, plusieurs limites doivent être prises en compte.\nLa suppression de la phase entraîne une perte d’information : deux formes différentes peuvent potentiellement présenter des descripteurs similaires.\nLes invariances construites ne garantissent pas une robustesse aux déformations non rigides, aux changements de perspective ou aux occultations.\nLa qualité de la reconnaissance dépend également de la segmentation des images et de la précision des contours extraits.\nEnfin, la principale limite expérimentale concerne la taille du jeu de données. Le taux de reconnaissance de 100 % est obtenu sur seulement trois images de test et ne constitue pas une preuve de généralisation à de nouvelles personnes ou à des conditions d’acquisition plus complexes."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#perspectives-damélioration",
+    "href": "projets/fourier-shape-recognition.html#perspectives-damélioration",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "11. Perspectives d’amélioration",
+    "text": "11. Perspectives d’amélioration\nPlusieurs prolongements peuvent être envisagés :\n\nConstituer un jeu de données plus important et diversifié.\nCollecter des images provenant de différentes personnes.\nÉtudier la robustesse aux changements d’éclairage et aux arrière-plans complexes.\nMettre en place une augmentation de données par transformations géométriques.\nOptimiser les paramètres sur un ensemble de validation indépendant.\nComparer les descripteurs de Fourier à d’autres représentations, notamment les moments de Hu et les descripteurs HOG.\nComparer la classification par plus proche voisin à des modèles tels que les SVM.\nIntégrer une stratégie de rejet des formes inconnues.\nDévelopper une interface interactive de Shifumi.\nÉtendre la reconnaissance à des flux vidéo provenant d’une webcam."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#conclusion",
+    "href": "projets/fourier-shape-recognition.html#conclusion",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "12. Conclusion",
+    "text": "12. Conclusion\nCe projet met en évidence l’intérêt des méthodes mathématiques de traitement du signal pour la résolution de problématiques de vision par ordinateur.\nL’utilisation de la transformée de Fourier permet de construire des représentations compactes et invariantes, puis de les exploiter dans une méthode de classification simple et interprétable.\nLa réalisation d’un Shifumi automatique constitue une application concrète de cette démarche, reliant les fondements théoriques, le traitement des données, la construction de caractéristiques, l’évaluation expérimentale et la prise de décision.\nCe travail illustre ainsi une démarche complète de Data Science appliquée à la reconnaissance d’images, depuis la formalisation mathématique du problème jusqu’au développement d’une application fonctionnelle."
+  },
+  {
+    "objectID": "projets/fourier-shape-recognition.html#informations-complémentaires",
+    "href": "projets/fourier-shape-recognition.html#informations-complémentaires",
+    "title": "Reconnaissance automatique de formes par descripteurs de Fourier",
+    "section": "13. Informations complémentaires",
+    "text": "13. Informations complémentaires\nType de projet : Projet académique — Master Data Science\nDomaines : Computer Vision, Signal Processing, Machine Learning, Applied Mathematics\nLangage principal : Python\nSupport : Jupyter Notebook\nCode source : Dépôt GitHub"
   },
   {
     "objectID": "projets/enron.html#présentation-du-projet",
